@@ -18,7 +18,26 @@ Rails.application.routes.draw do
     end
   end
 
-
+  resources :client_types do
+    collection do
+      get :new_modal
+      get :edit_modal
+    end
+  end
+  
+  resources :orders do
+    collection do
+      get :new_modal
+      get :edit_modal
+    end
+  end
+    
+  resources :clients do
+    collection do
+      get :new_modal
+      get :edit_modal
+    end
+  end
     
   resources :tasks do
     collection do

@@ -94,11 +94,7 @@ module BreadcrumbsHelper
     },
     "users" => {
       field: [:first_name],
-      parents: ["companies"],
       append_title: false
-    },
-    "companies" => {
-      field: [:name]
     },
     "roles" => {
       field: [:name]

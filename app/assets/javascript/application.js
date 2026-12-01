@@ -4,6 +4,8 @@
 //= require jquery_ujs
 //= require actioncable
 
+//= require general
+
 //= require multiple_select
 //= require custom_toastr
 //= require confirmation_modal
@@ -16,10 +18,12 @@
 //= require flash_toastr
 //= require theme
 //= require popup
-
+//= require confetti
+//= require image_carousel
 
 //= require roles
-//= require confetti
 //= require tasks
-//= require image_carousel
+//= require orders
 //= require users
+//= require clients
+//= require client_types

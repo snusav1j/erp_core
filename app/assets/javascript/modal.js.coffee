@@ -44,8 +44,8 @@ $ ->
   $(document).on 'keydown.modal', (e) ->
     return unless e.key is 'Escape'
 
-    # Сначала попап или custom-select
-    return if $('.popup.is-open').length
-    return if $('.custom-select.is-open').length
+    # Сначала попап или custom-select внутри модалки
+    return if $('.modal.show .popup.is-open').length
+    return if $('.modal.show .custom-select.is-open').length
 
     $('.modal.show').last().modal('hide')

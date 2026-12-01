@@ -1,0 +1,7 @@
+<% if @updated %>
+  $("tr.order-row[data-order-id='<%= @order.id %>']").replaceWith("<%= j render partial: '/orders/item', locals: { order: @order } %>");
+  $('#order-modal').modal('hide');
+  toastr.primary({description: "<%= tm(Order, :order_updated) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

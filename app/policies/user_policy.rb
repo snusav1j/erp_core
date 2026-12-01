@@ -28,7 +28,7 @@ class UserPolicy < ApplicationPolicy
   end
 
   def show?
-    true
+    index?
   end
 
   def upload_image?

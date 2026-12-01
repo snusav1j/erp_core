@@ -1,0 +1,6 @@
+<% if @destroyed %>
+  $("tr.client-type-row[data-client-type-id='<%= @client_type.id %>']").remove()
+  toastr.warning({description: "<%= tm(ClientType, :client_type_destroyed) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>;
+<% end %>

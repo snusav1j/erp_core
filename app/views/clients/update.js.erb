@@ -1,0 +1,7 @@
+<% if @updated %>
+  $("tr.client-row[data-client-id='<%= @client.id %>']").replaceWith("<%= j render partial: '/clients/item', locals: { client: @client } %>");
+  $('#client-modal').modal('hide');
+  toastr.primary({description: "<%= tm(Client, :client_updated) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

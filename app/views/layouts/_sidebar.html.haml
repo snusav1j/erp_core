@@ -17,11 +17,11 @@
             = ph_icon(:gear)
             = tgm(:settings)
 
-          %button.text-default.theme-switcher.popup-btn{type: "button", onclick: "toggleTheme()"}
-            = ph_icon(:moon, 'theme-label-dark')
-            = ph_icon(:sun, 'theme-label-light')
-            %span.theme-label.theme-label-dark= tgm(:dark_theme)
-            %span.theme-label.theme-label-light= tgm(:light_theme)
+          -# %button.text-default.theme-switcher.popup-btn{type: "button", onclick: "toggleTheme()"}
+          -#   = ph_icon(:moon, 'theme-label-dark')
+          -#   = ph_icon(:sun, 'theme-label-light')
+          -#   %span.theme-label.theme-label-dark= tgm(:dark_theme)
+          -#   %span.theme-label.theme-label-light= tgm(:light_theme)
 
           %hr
           .user-actions
@@ -34,11 +34,17 @@
                   
   .sidebar-body
     .sidebar-group
-      - group_class = active_group_class([tasks_path])
+      - group_class = active_group_class([clients_path, client_types_path])
       .sidebar-group-header{ class: group_class }
-        = ts(:tasks)
-      .sidebar-group-body{ class: group_class }= render partial: '/layouts/sidebar_items/tasks'
+        = ts(:crm)
+      .sidebar-group-body{ class: group_class }= render partial: '/layouts/sidebar_items/crm'
 
+
+    .sidebar-group
+      - group_class = active_group_class([orders_path])
+      .sidebar-group-header{ class: group_class }
+        = ts(:sales)
+      .sidebar-group-body{ class: group_class }= render partial: '/layouts/sidebar_items/sales'
 
     - if policy(:user).index?
       .sidebar-group

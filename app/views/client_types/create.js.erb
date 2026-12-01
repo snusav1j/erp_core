@@ -1,0 +1,15 @@
+<% if @created %>
+  $("#client-types-list").prepend("<%= j render partial: '/client_types/item', locals: { client_type: @client_type } %>");
+  
+  option = $('<option>', { value: '<%= @client_type.id %>', text: '<%= @client_type.name %>' })
+  $('#client_client_type_id').append(option);
+
+  $('#client_client_type_id').val('<%= @client_type.id %>');
+  $('#client_client_type_id').customSelect()
+
+  $('#client-type-modal').modal('hide');
+  
+  toastr.success({description: "<%= tm(ClientType, :client_type_created) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

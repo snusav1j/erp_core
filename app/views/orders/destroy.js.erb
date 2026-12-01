@@ -1,0 +1,6 @@
+<% if @destroyed %>
+  $("tr.order-row[data-order-id='<%= @order.id %>']").remove()
+  toastr.warning({description: "<%= tm(Order, :order_destroyed) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>;
+<% end %>

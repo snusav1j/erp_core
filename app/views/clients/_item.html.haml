@@ -1,0 +1,26 @@
+%tr.client-row{ data: { client_id: client.id } }
+  %td.text-center
+    .text-muted= client.id
+  %td= client.name
+  %td= client.client_type&.name
+  %td= [client.last_name, client.first_name, client.middle_name].compact.join(' ')
+  %td= client.phone
+  %td
+    = popup(id: "client-order-buttons-#{client.id}", position: :right, class_name: 'btn btn-sm-flat btn-default') do
+      = link_to new_modal_orders_path(client_id: client.id), class: 'popup-btn text-default', remote: true do
+        = ph_bold_icon(:plus, 'text-primary')
+        = tm(Order, :new)
+        
+      = link_to edit_modal_clients_path(id: client.id), class: 'popup-btn text-default', remote: true do
+        = ph_bold_icon(:pencil_simple)
+        = tgm(:edit)
+
+      -# = link_to versions_modal_path(model: "Client", id: client.id), class: 'popup-btn text-default', remote: true do
+      -#   = ph_bold_icon(:clock_counter_clockwise)
+      -#   = tgm(:versions)
+
+      %hr 
+
+      = link_to client_path(client), method: :delete, class: 'popup-btn text-danger', remote: true, data: { confirm: tgm(:are_you_sure), disable_with: "#{disable_with_icon} #{tgm(:destroying)}".html_safe } do
+        = ph_bold_icon(:trash)
+        = tgm(:destroy)

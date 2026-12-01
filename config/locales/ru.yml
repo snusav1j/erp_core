@@ -24,7 +24,8 @@ ru:
     groups:
       tasks: Задачи
       system: Система
-
+      crm: Клиенты
+      sales: Продажи
  
   date:
     abbr_month_names:
@@ -48,6 +49,37 @@ ru:
       - :year
 
   controller:
+    users:
+      edit: Редактировать пользователя
+      new: Новый пользователь
+      show: Просмотр пользователя
+      update: Обновить пользователя
+      destroy: Удалить пользователя
+      create: Создать пользователя
+
+    clients:
+      edit: Редактировать клиента
+      update: Обновить клиента
+      destroy: Удалить клиента
+      create: Создать клиента
+      new: Новый клиент
+      show: Просмотр клиента
+
+    client_types:
+      edit: Редактировать тип клиента
+      new: Новый тип клиента
+      show: Просмотр типа клиента
+      update: Обновить тип клиента
+      destroy: Удалить тип клиента
+      create: Создать тип клиента
+      
+    orders:
+      edit: Редактировать заказ
+      new: Новый заказ
+      show: Просмотр заказа
+      update: Обновить заказ
+      destroy: Удалить заказ
+      create: Создать заказ
 
   global:
     date:
@@ -91,6 +123,7 @@ ru:
     destroy: Удалить
     destroying: Удаляем
     undo: Отменить
+    cancel: Отмена
     redo: Повторить
     add_row: Добавить строку
     add_column: Добавить столбец
@@ -130,7 +163,6 @@ ru:
     batch: Партия
     stock_item: Товар
     repeat: Повторить
-    cancel: Отменить
     created: Создано
     created_in: Создано в
     created_on: Создано на
@@ -250,6 +282,9 @@ ru:
       supplier: Поставщики
       version: История изменений
       user_setting: Настройки пользователя
+      client: Клиент
+      client_type: Тип клиента
+      order: Заказы
     attributes:
       task:
         statuses:
@@ -359,6 +394,73 @@ ru:
         event_destroy_record: Удалил запись
         records_changed_length: 'Изменено колонок: %{changed_length}'
         item_id: ID объекта
+      order:
+        title: Заказы
+        placeholder: Заказ
+        id: ID
+        client: Клиент
+        order_status: Статус заказа
+        order_type: Тип заказа
+        payment_status: Состояние оплаты
+
+        order_statuses:
+          calculation: Расчет
+          archived: Архив
+          in_progress: В работе
+          ready: Готов
+          shipped: Отгружен
+          completed: Установлен
+
+        order_types:
+          cashless: Безнал
+          cash: Нал
+
+        payment_statuses:
+          unpaid: Не оплачен
+          partially_paid: Частично оплачен
+          paid: Оплачен
+
+        order_created: Заказ создан
+        order_updated: Заказ обновлен
+        order_destroyed: Заказ удален
+
+        edit: Редактировать заказ
+        new: Новый заказ
+        show: Просмотр заказа
+      client:
+        title: Клиенты
+        id: ID
+        full_name: ФИО
+        name: Наименование
+        client_type_id: Тип клиента
+        client_type: Тип клиента
+        first_name: Имя
+        last_name: Фамилия
+        middle_name: Отчество
+        address: Адрес
+        phone: Телефон
+
+        client_created: Клиент создан
+        client_updated: Клиент обновлен
+        client_destroyed: Клиент удален
+
+        edit: Редактировать клиента
+        new: Новый клиент
+        show: Просмотр клиента
+      client_type:
+        title: Типы клиентов
+        placeholder: Дилер
+        id: ID
+        name: Название
+        
+        client_type_created: Тип клиента создан
+        client_type_updated: Тип клиента обновлен
+        client_type_destroyed: Тип клиента удален
+
+
+        edit: Редактировать тип клиента
+        new: Новый тип клиента
+        show: Просмотр типа клиента
       user:
         id: ID
         title: Пользователи
@@ -368,6 +470,7 @@ ru:
         password_confirmation: Подтверждение пароля
         remember_me: Запомнить меня
         role: Роль
+        role_id: Роль
         login: Войти
         authorization: Вход
         password_recovery: Восстановление пароля
@@ -383,8 +486,6 @@ ru:
         middle_name: Отчество
         birthday: Дата рождения
         phone: Телефон
-        telegram: Telegram
-        telegram_chat_id: Telegram Chat ID
         created_at: Создано
         updated_at: Обновлено
         role_ceo: Владелец
@@ -392,9 +493,15 @@ ru:
         role_manager: Менеджер
         access_denied: Доступ ограничен
         error_contact_administrator: Произошла ошибка доступа. Обратитесь к администратору
+
         user_created: Пользователь создан
         user_updated: Пользователь обновлен
         user_destroyed: Пользователь удален
+
+        edit: Редактировать пользователя
+        new: Новый пользователь
+        show: Просмотр пользователя
+
         encrypted_password: Зашифрованный пароль
         reset_password: Забыли пароль?
         reset_password_token: Токен сброса пароля

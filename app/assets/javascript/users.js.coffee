@@ -8,6 +8,10 @@ $(document).on 'dblclick', '#users-list tr.user-row', (e) ->
     data:
       id: user_id
 
+$(document).on 'keyup', '#user_password', ->
+  password = $(this).val()
+  $('#user_password_confirmation').val(password)
+
 $(document).on 'change', '.table-per-page', ->
   select = $(this)
   entity = select.data('entity')

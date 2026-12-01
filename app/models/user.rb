@@ -28,8 +28,6 @@ class User < ApplicationRecord
 
   has_many :clients, foreign_key: :manager_id
   has_many :orders, foreign_key: :manager_id
-  has_many :interactions, foreign_key: :manager_id
-  has_many :document_template_versions, foreign_key: :manager_id, dependent: :nullify
 
   has_many :task_assignees, dependent: :destroy
   has_many :tasks, through: :task_assignees
@@ -38,6 +36,8 @@ class User < ApplicationRecord
   has_one_attached :user_image
 
   belongs_to :role, optional: true
+
+  validates :email, :first_name, :last_name, presence: true
 
   scope :active, -> { where.not(banned: true) }
 

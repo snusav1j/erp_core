@@ -1,0 +1,20 @@
+.content-box
+  .content-box-header
+    %div
+      .align-center
+        .content-box-header-title.align-center
+          = link_to "#", class: "back-btn", data: { tooltip: tgm(:back), disable_with: disable_with_icon.html_safe } do
+            = ph_icon(:caret_left, 'text-default')
+          .page-icon= ph_duotone_icon(:article, 'text-primary')
+          = tm(ClientType, :title)
+        %span.content-box-header-count.text-muted= @client_types.length > 0 ? @client_types.length : ''
+      = render_breadcrumbs
+
+    .btn-group
+      = link_to new_modal_client_types_path, class: "btn btn-primary", data: { tooltip: tm(ClientType, :new) }, remote: true do
+        = ph_icon(:plus)
+
+  .content-box-body
+    #client-types-table= render partial: '/client_types/table', locals: { client_types: @client_types }
+
+#client-type-modal-outer

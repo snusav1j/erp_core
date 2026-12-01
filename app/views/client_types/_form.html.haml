@@ -1,0 +1,5 @@
+= simple_form_for @client_type, remote: true, html: { id: 'client-type-form', novalidate: false } do |f|
+  .form
+    .row
+      .col-md-12
+        = f.input :name, required: true, placeholder: tm(ClientType, :placeholder)

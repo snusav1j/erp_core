@@ -1,0 +1,12 @@
+%table.table.table-hover
+  %thead
+    %tr
+      %th.text-center ID
+      %th= tm(Order, :client)
+      %th= tm(Order, :order_status)
+      %th= tm(Order, :order_type)
+      %th= tm(Order, :payment_status)
+      %th
+  %tbody#orders-list
+    - @orders.each do |order|
+      = render 'item', order: order

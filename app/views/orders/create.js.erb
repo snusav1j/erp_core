@@ -1,0 +1,9 @@
+<% if @created %>
+  $("#orders-list").prepend("<%= j render partial: '/orders/item', locals: { order: @order } %>");
+
+  $('#order-modal').modal('hide');
+
+  toastr.success({description: "<%= tm(Order, :order_created) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

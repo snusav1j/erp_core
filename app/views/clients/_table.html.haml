@@ -1,0 +1,15 @@
+.table-responsive
+  %table.table
+    %thead
+      %tr
+        %th.text-center
+          .text-muted= tm(Client, :id)
+        %th= tm(Client, :name)
+        %th= tm(Client, :client_type)
+        %th= tm(Client, :full_name)
+        %th= tm(Client, :phone)
+        %th{ colspan: 2 }
+
+    %tbody#clients-list
+      - clients.each do |client|
+        = render partial: '/clients/item', locals: { client: client }

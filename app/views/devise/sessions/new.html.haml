@@ -20,8 +20,8 @@
               = f.label :remember_me
               = f.hidden_field :remember_me
               = f.check_box :remember_me, class: 'switch'
-          .col-md-6.text-right
-            = link_to tm(User, :reset_password), new_password_path(resource_name), class: 'remote-link btn-sm btn-default'
+          -# .col-md-6.text-right
+          -#   = link_to tm(User, :reset_password), new_password_path(resource_name), class: 'remote-link btn-sm btn-default'
     .authorization-footer
       .actions
         = button_tag type: :submit, form: 'new_user', class: 'btn btn-primary', style: "width: 100%; display: flex; justify-content: center; align-items: center;", data: { disable_with: "#{disable_with_icon}".html_safe } do

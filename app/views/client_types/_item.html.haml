@@ -1,0 +1,20 @@
+%tr.client-type-row{ data: { client_type_id: client_type.id } }
+  %td.text-center
+    .text-muted= client_type.id
+  %td= client_type.name
+
+  %td
+    = popup(id: "client-type-buttons-#{client_type.id}", position: :right, class_name: 'btn btn-sm-flat btn-default') do
+      = link_to edit_modal_client_types_path(id: client_type.id), class: 'popup-btn text-default', remote: true do
+        = ph_bold_icon(:pencil_simple)
+        = tgm(:edit)
+
+      -# = link_to versions_modal_path(model: "ClientType", id: client_type.id), class: 'popup-btn text-default', remote: true do
+      -#   = ph_bold_icon(:clock_counter_clockwise)
+      -#   = tgm(:versions)
+
+      %hr
+
+      = link_to client_type_path(client_type), method: :delete, class: 'popup-btn text-danger', remote: true, data: { confirm: tgm(:are_you_sure), disable_with: "#{disable_with_icon} #{tgm(:destroying)}".html_safe } do
+        = ph_bold_icon(:trash)
+        = tgm(:destroy)

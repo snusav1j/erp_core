@@ -302,13 +302,13 @@ button {
 }
 
 .btn-default:hover {
-  background: color-mix(in srgb, var(--border-color) 25%, var(--background-color)) !important;
-  border-color: color-mix(in srgb, var(--border-color) 12%, transparent) !important;
+  background: color-mix(in srgb, var(--border-color) 45%, var(--background-color)) !important;
+  border-color: color-mix(in srgb, var(--border-color) 55%, transparent) !important;
 }
 
 .btn-default:active {
-  background: color-mix(in srgb, var(--border-color) 30%, var(--border-color)) !important;
-  border-color: color-mix(in srgb, var(--border-color) 12%, transparent) !important;
+  background: color-mix(in srgb, var(--border-color) 65%, var(--border-color)) !important;
+  border-color: color-mix(in srgb, var(--border-color) 75%, transparent) !important;
 }
 
 .text-primary {

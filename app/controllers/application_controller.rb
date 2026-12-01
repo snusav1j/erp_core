@@ -5,8 +5,8 @@ class ApplicationController < ActionController::Base
 
   include ApplicationHelper
 
-  # include BreadcrumbsHelper
-  # helper BreadcrumbsHelper
+  include BreadcrumbsHelper
+  helper BreadcrumbsHelper
   
   helper_method :currency_logo_url
   
@@ -18,12 +18,12 @@ class ApplicationController < ActionController::Base
   before_action :update_last_seen_at, if: :user_signed_in?
   before_action :set_global_vars
 
-  # before_action :setup_breadcrumbs
+  before_action :setup_breadcrumbs
 
   after_action :save_last_page
 
   def root
-    redirect_to session[:last_page].presence || user_path(current_user)
+    redirect_to session[:last_page].presence || clients_path
   end
 
   def format_money(amount, currency_symbol = "")
