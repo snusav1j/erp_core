@@ -23,7 +23,7 @@ class ApplicationController < ActionController::Base
   after_action :save_last_page
 
   def root
-    redirect_to session[:last_page].presence
+    redirect_to session[:last_page].presence || user_path(current_user)
   end
 
   def format_money(amount, currency_symbol = "")
