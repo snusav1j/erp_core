@@ -7,6 +7,8 @@
   // border-radius: var(--md-border-radius);
   border: 1px solid var(--border-color-light);
   border-left: unset;
+  border-top: 0 !important;
+  padding-top: .5px;
 }
 .sidebar-body {
   display: flex;
@@ -120,10 +122,10 @@
 }
 
 
-.sidebar-header, #sidebar{
-    border-radius: 0 var(--md-border-radius) 0 0;
+// .sidebar-header, #sidebar{
+//     border-radius: 0 var(--md-border-radius) 0 0;
 
-}
+// }
 .sidebar-header {
   border-bottom: 1px solid var(--border-color-light);
   background: var(--background-color);
