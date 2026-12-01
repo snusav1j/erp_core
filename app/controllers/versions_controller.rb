@@ -1,5 +1,4 @@
 class VersionsController < ApplicationController
-  skip_before_action :load_table_data
 
   def modal
     model_class = EntityRegistry.get(params[:model])
