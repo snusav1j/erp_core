@@ -27,6 +27,8 @@ class Order < ApplicationRecord
     paid: 2
   }
 
+  validates :order_number, uniqueness: true
+  
   before_validation :set_default_statuses, on: :create
   after_update :set_contract_signing_status
 
