@@ -1,16 +1,28 @@
 = simple_form_for @order, remote: true, html: { id: 'order-form', novalidate: false } do |f|
-  .form
-    .row
-      .col-md-12
-        = f.input :client_id, collection: Client.all.map { |client| [client.name, client.id] }, include_blank: false
-
-    - if @order.persisted?
-      .row
-        .col-md-6
-          = f.input :order_status, collection: Order.order_statuses.keys.map { |name| [tm(Order, "order_statuses.#{name}"), name] }, include_blank: false
-        .col-md-6
-          = f.input :order_type, collection: Order.order_types.keys.map { |name| [tm(Order, "order_types.#{name}"), name] }, include_blank: false
-    - else
+  - if @edit_type.nil?
+    .form
       .row
         .col-md-12
-          = f.input :order_type, collection: Order.order_types.keys.map { |name| [tm(Order, "order_types.#{name}"), name] }, include_blank: false
+          = f.input :client_id, collection: Client.all.map { |client| [client.name, client.id] }, include_blank: false
+
+      - if @order.persisted?
+        .row
+          .col-md-6
+            = f.input :order_status, collection: Order.order_statuses.keys.map { |name| [tm(Order, "order_statuses.#{name}"), name] }, include_blank: false
+          .col-md-6
+            = f.input :order_type, collection: Order.order_types.keys.map { |name| [tm(Order, "order_types.#{name}"), name] }, include_blank: false
+      - else
+        .row
+          .col-md-12
+            = f.input :order_type, collection: Order.order_types.keys.map { |name| [tm(Order, "order_types.#{name}"), name] }, include_blank: false
+  - else
+    - if @edit_type == Order::EDIT_TYPE_ORDER_NUMBER
+      - if @order.calculation_confirmed? && @order.measurement_confirmed?
+        .row
+          .col-md-12
+            = f.input :order_number, required: true
+        .row
+          .col-md-12
+            = f.input :order_amount, required: true
+
+    

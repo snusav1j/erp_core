@@ -86,11 +86,11 @@ module BreadcrumbsHelper
     },
     "financial_operations" => {
       field: [:source, :name],
-      parents: ["bank_accounts"]
+      parents: ["orders"]
     },
     "financial_operation_payments" => {
       field: [:source, :name],
-      parents: ["bank_accounts", "financial_operations"]
+      parents: ["orders", "financial_operations"]
     },
     "users" => {
       field: [:first_name],

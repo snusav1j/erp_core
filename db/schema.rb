@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_04_044359) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_04_052730) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -78,6 +78,24 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_04_044359) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "financial_operation_payments", force: :cascade do |t|
+    t.bigint "financial_operation_id", null: false
+    t.decimal "amount", precision: 15, scale: 2, null: false
+    t.text "comment"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["financial_operation_id"], name: "index_financial_operation_payments_on_financial_operation_id"
+  end
+
+  create_table "financial_operations", force: :cascade do |t|
+    t.decimal "amount", precision: 15, scale: 2, null: false
+    t.string "source_type", null: false
+    t.bigint "source_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["source_type", "source_id"], name: "index_financial_operations_on_source"
   end
 
   create_table "orders", force: :cascade do |t|
@@ -182,6 +200,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_04_044359) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "client_cards", "clients"
+  add_foreign_key "financial_operation_payments", "financial_operations"
   add_foreign_key "orders", "clients"
   add_foreign_key "table_filter_values", "users"
   add_foreign_key "task_assignees", "tasks"

@@ -1,15 +1,32 @@
 %tr.order-row{ data: { order_id: order.id } }
   %td.text-center
     .text-muted
-      - if order.order_number
-        = order.order_number
+      - if order.calculation_confirmed? && order.measurement_confirmed?
+        - if order.order_number
+          = order.order_number
+        - else
+          = link_to edit_modal_orders_path(id: order.id, edit_type: Order::EDIT_TYPE_ORDER_NUMBER), class: 'text-primary text-center', remote: true do
+            = ph_bold_icon(:pencil_simple)
       - else
-        .text-muted.text-center= ph_icon(:minus)
+        - if order.order_number
+          = order.order_number
+        - else
+          .text-muted.text-center= ph_icon(:minus)
+
   %td= order.client.name
   %td= tm(Order, "order_types.#{order.order_type}")
-  %td= tm(Order, "order_statuses.#{order.order_status}")
+  %td
+    = tm(Order, "order_statuses.#{order.order_status}")
   %td= format_money(order.order_amount)
-  %td= tm(Order, "payment_statuses.#{order.payment_status}") if order.payment_status.present?
+  %td
+    - if order.partially_paid?
+      .flex.align-center
+        = tm(Order, "payment_statuses.#{order.payment_status}")
+        %span.flex{ data: { tooltip: "#{order.financial_operation.paid_amount}/#{order.financial_operation.amount}" } }= ph_icon(:info, 'text-primary')
+
+    - else
+      = tm(Order, "payment_statuses.#{order.payment_status}")
+
   %td= render partial: '/orders/calculation_file', locals: { order: order }
   %td
     - if order.calculation_confirmed?

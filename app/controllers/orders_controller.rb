@@ -14,6 +14,7 @@ class OrdersController < ApplicationController
   end
 
   def edit_modal
+    @edit_type = params[:edit_type]
     @order = Order.find(params[:id])
     respond_to :js
   end
@@ -61,7 +62,7 @@ class OrdersController < ApplicationController
   private
 
   def order_params
-    params.require(:order).permit(:order_status, :client_id, :order_type, :payment_status)
+    params.require(:order).permit(:order_status, :client_id, :order_type, :payment_status, :order_number, :order_amount)
   end
 
 end

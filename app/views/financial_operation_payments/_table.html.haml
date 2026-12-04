@@ -1,0 +1,13 @@
+.table-responsive
+  %table.table
+    %thead
+      %tr
+        %th.text-center
+          .text-muted= tm(FinancialOperationPayment, :id)
+        %th= tm(FinancialOperationPayment, :financial_operation)
+        %th= tm(FinancialOperationPayment, :amount)
+        %th= tm(FinancialOperationPayment, :comment)
+
+    %tbody#financial-operation-payments-list
+      - financial_operation_payments.each do |financial_operation_payment|
+        = render partial: '/financial_operation_payments/item', locals: { financial_operation_payment: financial_operation_payment }

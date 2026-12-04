@@ -1,0 +1,6 @@
+<% if @destroyed %>
+  $("tr.financial-operation-payment-row[data-financial-operation-payment-id='<%= @financial_operation_payment.id %>']").remove()
+  toastr.warning({description: "<%= tm(FinancialOperationPayment, :financial_operation_payment_destroyed) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>;
+<% end %>

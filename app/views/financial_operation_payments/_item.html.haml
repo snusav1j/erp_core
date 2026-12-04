@@ -1,0 +1,7 @@
+%tr.financial-operation-payment-row{ data: { financial_operation_payment_id: financial_operation_payment.id } }
+  %td.text-center
+    .text-muted= financial_operation_payment.id
+  %td= "#{financial_operation_payment.financial_operation.source_type} ##{financial_operation_payment.financial_operation.source_id}"
+  %td= financial_operation_payment.amount
+  %td= financial_operation_payment.comment
+

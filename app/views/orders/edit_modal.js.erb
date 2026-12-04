@@ -1,2 +1,4 @@
 $('#order-modal-outer').html("<%= j render partial: '/orders/order_modal', locals: { title: tc(:edit) } %>");
 $('#order-modal').modal('show');
+
+console.log('<%= @edit_type %>')

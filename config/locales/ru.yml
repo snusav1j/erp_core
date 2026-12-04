@@ -26,6 +26,7 @@ ru:
       system: Система
       crm: Клиенты
       sales: Продажи
+      finance: Финансы
  
   date:
     abbr_month_names:
@@ -473,6 +474,44 @@ ru:
 
         document_type_name_measurement: Замер
         document_type_name_calculation: Расчет
+      financial_operation:
+        title: Финансовые операции
+        title_single: Финансовая операция
+        financial_operations: Финансовые операции
+        id: ID
+        amount: Сумма
+        source: Источник
+        source_type: Тип источника
+        source_id: ID источника
+        paid_amount: Оплачено
+        remaining_amount: Осталось
+
+        financial_operation_created: Финансовая операция создана
+        financial_operation_updated: Финансовая операция обновлена
+        financial_operation_destroyed: Финансовая операция удалена
+
+        edit: Редактировать финансовую операцию
+        destroy: Удалить финансовую операцию
+        new: Новая финансовая операция
+        show: Просмотр финансовой операции
+      financial_operation_payment:
+        title: Платежи
+        title_single: Платеж
+        financial_operation_payments: Платежи
+        id: ID
+        financial_operation_id: Финансовая операция
+        financial_operation: Финансовая операция
+        amount: Сумма
+        comment: Комментарий
+
+        financial_operation_payment_created: Платеж создан
+        financial_operation_payment_updated: Платеж обновлен
+        financial_operation_payment_destroyed: Платеж удален
+
+        edit: Редактировать платеж
+        destroy: Удалить платеж
+        new: Новый платеж
+        show: Просмотр платежа
       client_card:
         title: Карточки клиентов
         title_single: Карточка клиента
@@ -670,6 +709,9 @@ ru:
               restrict_dependent_destroy:
                 has_many: Невозможно удалить запись, так как существуют связанные записи «%{record}».
                 has_one: Невозможно удалить запись, так как существует связанная запись «%{record}».
+        order:
+          restrict_dependent_destroy:
+            has_one: "Невозможно удалить заказ, так как с ним связана финансовая операция"
   devise:
     confirmations:
       confirmed: Ваш адрес электронной почты успешно подтверждён.

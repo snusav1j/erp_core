@@ -1,6 +1,8 @@
 class Order < ApplicationRecord
   belongs_to :client
+
   has_many :attachments, as: :source, dependent: :destroy
+  has_one :financial_operation, as: :source, dependent: :restrict_with_error
 
   enum :order_status, {
     preliminary_calculation: 0,
@@ -26,6 +28,9 @@ class Order < ApplicationRecord
   }
 
   before_validation :set_default_statuses, on: :create
+  after_update :set_contract_signing_status
+
+  EDIT_TYPE_ORDER_NUMBER = 'order_number'
 
   def measurement_confirmed?
     self.measurement_confirmed == true
@@ -51,10 +56,23 @@ class Order < ApplicationRecord
     self.update(calculation_confirmed: true, order_status: :calculation)
   end
 
+  def create_financial_operation!
+    FinancialOperation.create_financial_operation!(order: self)
+  end
+
   private
 
   def set_default_statuses
     self.order_status ||= :preliminary_calculation
     self.payment_status ||= :unpaid
+  end
+
+  def set_contract_signing_status
+    return unless self.calculation_confirmed? && self.measurement_confirmed?
+    return unless self.order_number.present? && self.order_amount.to_d > 0
+    return if self.financial_operation.present?
+
+    self.create_financial_operation!
+    self.update_column(:order_status, Order.order_statuses[:contract_signing])
   end
 end

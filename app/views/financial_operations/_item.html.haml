@@ -1,0 +1,14 @@
+%tr.financial-operation-row{ data: { financial_operation_id: financial_operation.id } }
+  %td.text-center= financial_operation.id
+  %td
+    - if financial_operation.source.present?
+      = link_to "#{financial_operation.source_type} ##{financial_operation.source_id}", financial_operation.source, target: "_blank"
+    - else
+      = "#{financial_operation.source_type} ##{financial_operation.source_id}"
+  %td= format_money(financial_operation.amount)
+  %td= format_money(financial_operation.paid_amount)
+  %td= format_money(financial_operation.remaining_amount)
+  %td
+    - if financial_operation.remaining_amount > 0
+      = link_to new_modal_financial_operation_payments_path(financial_operation_id: financial_operation.id), class: 'text-success', remote: true, data: { tooltip: tc(:payment) } do
+        = ph_icon(:plus)

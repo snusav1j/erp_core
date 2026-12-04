@@ -1,0 +1,13 @@
+.sidebar-item{ class: active_item_class(financial_operations_path) }
+  = link_to financial_operations_path do
+    .flex-row.align-center
+      = ph_duotone_icon(:credit_card, 'sidebar-item-icon')
+      = disable_with_icon('sidebar-item-loader').html_safe
+      .sidebar-title= tm(FinancialOperation, :title)
+
+.sidebar-item{ class: active_item_class(financial_operation_payments_path) }
+  = link_to financial_operation_payments_path do
+    .flex-row.align-center
+      = ph_duotone_icon(:receipt, 'sidebar-item-icon')
+      = disable_with_icon('sidebar-item-loader').html_safe
+      .sidebar-title= tm(FinancialOperationPayment, :title)

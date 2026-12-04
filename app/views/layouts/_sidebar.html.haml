@@ -46,6 +46,12 @@
         = ts(:sales)
       .sidebar-group-body{ class: group_class }= render partial: '/layouts/sidebar_items/sales'
 
+    .sidebar-group
+      - group_class = active_group_class([financial_operations_path, financial_operation_payments_path])
+      .sidebar-group-header{ class: group_class }
+        = ts(:finance)
+      .sidebar-group-body{ class: group_class }= render partial: '/layouts/sidebar_items/financial_operations'
+
     - if policy(:user).index?
       .sidebar-group
         - group_class = active_group_class([users_path, roles_path])

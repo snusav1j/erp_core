@@ -9,8 +9,8 @@
   %td= comment_icon(attachment.comment)
 
   %td.text-center
-    - if attachment.source_type == 'Order'
-      - if attachment.type_calculation? && !attachment.source.calculation_confirmed?
+    - if attachment.type_calculation?
+      - if attachment.source_type == 'Order' && !attachment.source.calculation_confirmed?
         .flex
           = link_to attachment_path(attachment), class: 'text-danger flex', remote: true, method: :delete, data: { tooltip: tm(Attachment, :destroy), confirm: tgm(:are_you_sure)} do
             = ph_icon(:trash)
@@ -18,7 +18,8 @@
           = link_to confirm_calculation_orders_path(id: attachment.source.id), class: 'text-success flex confirm-order-calculation-btn', remote: true, data: { tooltip: tm(Order, :confirm_calculation) } do
             = ph_icon(:check)
 
-      - if attachment.type_measurement? && !attachment.source.measurement_confirmed?
+    - elsif attachment.type_measurement?
+      - if attachment.source_type == 'Order' && !attachment.source.measurement_confirmed?
         .flex
           = link_to attachment_path(attachment), class: 'text-danger flex', remote: true, method: :delete, data: { tooltip: tm(Attachment, :destroy), confirm: tgm(:are_you_sure)} do
             = ph_icon(:trash)

@@ -1,0 +1,10 @@
+= simple_form_for @financial_operation_payment, remote: true, html: { id: 'financial-operation-payment-form', novalidate: false } do |f|
+  = f.hidden_field :financial_operation_id, value: @financial_operation.id
+  .form
+    .row
+      .col-md-12
+        = f.input :amount, required: true
+    %br
+    .row
+      .col-md-12
+        = f.input :comment
