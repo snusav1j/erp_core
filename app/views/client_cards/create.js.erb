@@ -1,0 +1,14 @@
+<% if @created %>
+  $('#client-card-block').html("<%= j render partial: '/client_cards/card', locals: { client_card: @client_card } %>");
+
+  $('#client-cards-nav').html("<%= j render partial: '/client_cards/cards_nav', locals: { client_cards: @client_cards } %>");
+
+  $('.client-cards-length').html('<%= "(#{@client_cards.length})" %>')
+  $(".client-card-nav-item").removeClass('active')
+  $(".client-card-nav-item[data-client-card-id='<%= @client_card.id %>']").addClass('active')
+
+  toastr.success({description: "<%= tm(ClientCard, :client_card_created) %>", life_time: 2000})
+  $('#client-card-modal').modal('hide');
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

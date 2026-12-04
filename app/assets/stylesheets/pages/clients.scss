@@ -1,0 +1,22 @@
+#client-card-nav{
+  display: flex;
+  gap: 5px;
+  width: 100%;
+  overflow-y: auto; 
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  .client-card-nav-item:hover{
+    background: var(--secondary-color-light);
+  }
+  .client-card-nav-item{
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 2px 5px;
+    white-space: nowrap;
+  }
+  .client-card-nav-item.active{
+    user-select: none;
+    pointer-events: none;
+    background: var(--secondary-color-light);
+  }
+}

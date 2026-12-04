@@ -33,6 +33,7 @@
  
  *= require pages/users
  *= require pages/tasks
+ *= require pages/clients
  
  *= require adaptive
  */

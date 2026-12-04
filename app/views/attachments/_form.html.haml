@@ -1,0 +1,22 @@
+= simple_form_for @attachment, remote: true, html: { id: 'attachment-form', novalidate: false, multipart: true } do |f|
+  = hidden_field_tag :source_type, @source_type
+  = hidden_field_tag :source_id, @source_id
+  = hidden_field_tag :document_type, @document_type || @attachment.document_type
+
+  .form
+    .row
+      .col-md-12
+        = f.input :name
+
+    .row
+      .col-md-12
+        = f.input :file, as: :file, required: !@attachment.has_file?
+
+    - if @attachment.has_file?
+      .row
+        .col-md-12
+          = link_to @attachment.file.filename, rails_blob_path(@attachment.file, disposition: 'attachment'), target: '_blank'
+
+    .row
+      .col-md-12
+        = f.input :comment

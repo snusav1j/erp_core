@@ -1,0 +1,21 @@
+.modal.fade#client-cards-modal
+  .modal-dialog.modal-sm
+    .modal-content
+      .modal-header
+        %h4.modal-title
+          
+          .inline-flex.align-center
+            = title
+            .text-muted.text-small.client-cards-length= "(#{@client_cards.length})"
+
+            = link_to new_modal_client_cards_path(client_id: @client.id), class: 'popup-btn text-default inline-flex', data: { tooltip: tm(ClientCard, :new) }, remote: true do
+              = ph_bold_icon(:plus, 'text-primary inline-flex align-center')
+
+        %button.close{ "aria-label" => "Close", "data-dismiss" => "modal", "type" => "button" }
+          %span{"aria-hidden" => "true"}= ph_icon('x')
+
+      .modal-body
+        #client-cards-nav{ style: "margin-bottom: 10px;" }= render partial: '/client_cards/cards_nav', locals: { client_cards: @client_cards }
+        #client-card-block= render partial: '/client_cards/card', locals: { client_card: @client_cards.first }
+      .modal-footer
+        %button.btn.btn-default.pull-left{"data-dismiss" => "modal", :type => "button"}= tgm(:close)

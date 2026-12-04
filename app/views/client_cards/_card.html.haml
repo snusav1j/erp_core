@@ -1,0 +1,12 @@
+- if client_card.present?
+  .client-card-controls
+    %strong.text-muted= "#{tm(ClientCard, :title_single)}:"
+    = client_card.short_full_name
+
+    = link_to edit_modal_client_cards_path(id: client_card.id), class: 'text-default', data: { tooltip: tm(ClientCard, :edit) }, remote: true do
+      = ph_bold_icon(:pencil, 'text-primary')
+
+    = link_to client_card_path(client_card), method: :delete, class: 'text-default', data: { tooltip: tm(ClientCard, :destroy), confirm: tgm(:are_you_sure) }, remote: true do
+      = ph_bold_icon(:trash, 'text-danger')
+
+  #client-card-table= render partial: '/client_cards/card_table', locals: { client_card: client_card }

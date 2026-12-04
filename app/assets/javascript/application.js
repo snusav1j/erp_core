@@ -26,4 +26,5 @@
 //= require orders
 //= require users
 //= require clients
+//= require attachments
 //= require client_types

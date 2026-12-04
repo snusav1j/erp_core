@@ -1,0 +1,21 @@
+%table.table.mw-table.client-card-table
+  %tbody
+    %tr
+      %td.bg-default{ style: "max-width: 100px; width: 100px !important;" }
+        %strong= tm(ClientCard, :full_name)
+      %td= client_card.full_name
+
+    %tr
+      %td.bg-default
+        %strong= tm(ClientCard, :client_type_id)
+      %td= client_card.client_type&.name
+      
+    %tr
+      %td.bg-default
+        %strong= tm(ClientCard, :phone)
+      %td= client_card.phone
+
+    %tr
+      %td.bg-default
+        %strong= tm(ClientCard, :address)
+      %td= client_card.address

@@ -5,7 +5,7 @@
         .content-box-header-title.align-center
           = link_to "#", class: "back-btn", data: { tooltip: tgm(:back), disable_with: disable_with_icon.html_safe } do
             = ph_icon(:caret_left, 'text-default')
-          .page-icon= ph_duotone_icon(:article, 'text-primary')
+          .page-icon= ph_duotone_icon(:invoice, 'text-primary')
           = tm(Order, :title)
         %span.content-box-header-count.text-muted= @orders.length > 0 ? @orders.length : ''
       = render_breadcrumbs

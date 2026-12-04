@@ -29,6 +29,8 @@ Rails.application.routes.draw do
     collection do
       get :new_modal
       get :edit_modal
+      get :confirm_measurement
+      get :confirm_calculation
     end
   end
     
@@ -36,6 +38,23 @@ Rails.application.routes.draw do
     collection do
       get :new_modal
       get :edit_modal
+    end
+  end
+
+  resources :attachments do
+    collection do
+      get :new_modal
+      get :show_modal
+      get :edit_modal
+    end
+  end
+    
+  resources :client_cards do
+    collection do
+      get :new_modal
+      get :edit_modal
+      get :show_modal
+      get :get_card
     end
   end
     

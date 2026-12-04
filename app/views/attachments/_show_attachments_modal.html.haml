@@ -1,0 +1,20 @@
+.modal.fade#show-attachments-modal
+  .modal-dialog.modal-auto{ style: 'max-width: 150px;' }
+    .modal-content
+      .modal-header
+        %h4.modal-title
+
+          .inline-flex.align-center
+            = title
+            %span.text-small.text-muted.attachments-length{ data: { source_id: @source.id } }= "(#{@source.attachments.size})"
+
+            = link_to new_modal_attachments_path(source_type: @source.class.name, source_id: @source.id), class: 'flex text-primary', remote: true do
+              = ph_bold_icon(:plus)
+
+
+        %button.close{ "aria-label" => "Close", "data-dismiss" => "modal", "type" => "button" }
+          %span{"aria-hidden" => "true"}= ph_icon('x')
+      .modal-body
+        = render partial: '/attachments/table', locals: { attachments: @source.attachments, source: @source }
+      .modal-footer
+        %button.btn.btn-default.pull-left{"data-dismiss" => "modal", :type => "button"}= tgm(:close)

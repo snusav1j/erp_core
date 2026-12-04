@@ -1,7 +1,6 @@
-class Client < ApplicationRecord
-  belongs_to :client_type, optional: true
-  
+class Client < ApplicationRecord  
   has_many :orders, dependent: :restrict_with_exception
+  has_many :client_cards, dependent: :destroy
 
-  validates :name, :client_type_id, presence: true
+  validates :name, presence: true
 end

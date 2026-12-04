@@ -5,7 +5,7 @@
         .content-box-header-title.align-center
           = link_to "#", class: "back-btn", data: { tooltip: tgm(:back), disable_with: disable_with_icon.html_safe } do
             = ph_icon(:caret_left, 'text-default')
-          .page-icon= ph_duotone_icon(:article, 'text-primary')
+          .page-icon= ph_duotone_icon(:identification_card, 'text-primary')
           = tm(Client, :title)
         %span.content-box-header-count.text-muted= @clients.length > 0 ? @clients.length : ''
       = render_breadcrumbs
@@ -18,4 +18,8 @@
     #clients-table= render partial: '/clients/table', locals: { clients: @clients }
 
 #client-modal-outer
+
 #client-type-modal-outer
+
+#client-cards-modal-outer
+#client-card-modal-outer

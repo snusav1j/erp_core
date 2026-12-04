@@ -9,6 +9,7 @@ class ApplicationController < ActionController::Base
   helper BreadcrumbsHelper
   
   helper_method :currency_logo_url
+  helper_method :format_money, :human_money
   
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
   rescue_from ActiveRecord::RecordNotFound, with: :record_not_found

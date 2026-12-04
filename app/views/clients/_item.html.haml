@@ -2,11 +2,14 @@
   %td.text-center
     .text-muted= client.id
   %td= client.name
-  %td= client.client_type&.name
-  %td= [client.last_name, client.first_name, client.middle_name].compact.join(' ')
-  %td= client.phone
   %td
     = popup(id: "client-order-buttons-#{client.id}", position: :right, class_name: 'btn btn-sm-flat btn-default') do
+
+      = link_to show_modal_client_cards_path(client_id: client.id), class: 'popup-btn text-default', remote: true do
+        = ph_bold_icon(:address_book_tabs, 'text-primary')
+        = tm(ClientCard, :client_cards)
+        .text-muted.text-small.client-cards-length= "(#{client.client_cards.length})"
+    
       = link_to new_modal_orders_path(client_id: client.id), class: 'popup-btn text-default', remote: true do
         = ph_bold_icon(:plus, 'text-primary')
         = tm(Order, :new)

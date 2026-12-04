@@ -1,0 +1,14 @@
+<% if @destroyed %> 
+  <% if @client_cards.present? %>
+    $('#client-card-block').html("<%= j render partial: '/client_cards/card', locals: { client_card: @client_cards.first } %>");
+  <% else %>
+    $('#client-card-block').html("");
+  <% end %>
+
+  $('#client-cards-nav').html("<%= j render partial: '/client_cards/cards_nav', locals: { client_cards: @client_cards } %>");
+  $('.client-cards-length').html('<%= "(#{@client_cards.length})" %>')
+  $('#client-card-modal').modal('hide');
+  toastr.danger({description: "<%= tm(ClientCard, :client_card_destroyed) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

@@ -3,13 +3,14 @@
     .row
       .col-md-12
         = f.input :client_id, collection: Client.all.map { |client| [client.name, client.id] }, include_blank: false
-    .row
-      .col-md-6
-        = f.input :order_status, collection: Order.order_statuses.keys.map { |name| [tm(Order, "order_statuses.#{name}"), name] }, include_blank: false
-      .col-md-6
-        = f.input :order_type, collection: Order.order_types.keys.map { |name| [tm(Order, "order_types.#{name}"), name] }, include_blank: false
 
     - if @order.persisted?
       .row
+        .col-md-6
+          = f.input :order_status, collection: Order.order_statuses.keys.map { |name| [tm(Order, "order_statuses.#{name}"), name] }, include_blank: false
+        .col-md-6
+          = f.input :order_type, collection: Order.order_types.keys.map { |name| [tm(Order, "order_types.#{name}"), name] }, include_blank: false
+    - else
+      .row
         .col-md-12
-          = f.input :payment_status, collection: Order.payment_statuses.keys.map { |name| [tm(Order, "payment_statuses.#{name}"), name] }, include_blank: true, required: true
+          = f.input :order_type, collection: Order.order_types.keys.map { |name| [tm(Order, "order_types.#{name}"), name] }, include_blank: false

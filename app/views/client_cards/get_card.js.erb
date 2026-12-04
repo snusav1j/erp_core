@@ -1,0 +1,3 @@
+$('#client-card-block').html("<%= j render partial: '/client_cards/card', locals: { client_card: @client_card } %>");
+$(".client-card-nav-item").removeClass('active')
+$(".client-card-nav-item[data-client-card-id='<%= @client_card.id %>']").addClass('active')

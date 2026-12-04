@@ -1,0 +1,12 @@
+<% if @destroyed %>
+  $('#attachments-table').html("<%= j render partial: '/attachments/table', locals: { attachments: @attachment.source.attachments, source: @attachment.source } %>");
+  $('.attachments-length[data-source-id="<%= @attachment.source.id %>"]').html("(<%= @attachment.source.attachments.size %>)");
+
+  <% if [Attachment::TYPE_MEASUREMENT, Attachment::TYPE_CALCULATION].include?(@attachment.document_type) && @attachment.source.is_a?(Order) %>
+    $("tr.order-row[data-order-id='<%= @attachment.source.id %>']").replaceWith("<%= j render partial: '/orders/item', locals: { order: @attachment.source } %>");
+  <% end %>
+
+  toastr.warning({description: "<%= tm(Attachment, :attachment_destroyed) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

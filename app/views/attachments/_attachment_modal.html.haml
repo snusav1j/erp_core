@@ -1,0 +1,13 @@
+.modal.fade#attachment-modal{ style: 'z-index: 99999;' }
+  .modal-dialog.modal-auto{ style: 'max-width: 250px;' }
+    .modal-content
+      .modal-header
+        %h4.modal-title= title
+        %button.close{ "aria-label" => "Close", "data-dismiss" => "modal", "type" => "button" }
+          %span{"aria-hidden" => "true"}= ph_icon('x')
+      .modal-body
+        = render partial: '/attachments/form'
+      .modal-footer
+        %button.btn.btn-default.pull-left{"data-dismiss" => "modal", :type => "button"}= tgm(:cancel)
+        %button.btn.btn-primary.pull-right{ type: "submit", form: "attachment-form", data: { disable_with: "#{tgm(:adding)} #{disable_with_icon}".html_safe } }
+          = tgm(:add)

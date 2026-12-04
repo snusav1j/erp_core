@@ -1,0 +1,10 @@
+<% if @calculation_confirmed && !@calculation_already_confirmed %>
+  $("tr.order-row[data-order-id='<%= @order.id %>']").replaceWith("<%= j render partial: '/orders/item', locals: { order: @order } %>");
+  toastr.success({description: "<%= tm(Order, :calculation_confirmed) %>", life_time: 2000})
+<% elsif @calculation_already_confirmed %>
+  toastr.warning({description: "<%= tm(Order, :calculation_already_confirmed) %>", life_time: 2000})
+  $("tr.order-row[data-order-id='<%= @order.id %>']").replaceWith("<%= j render partial: '/orders/item', locals: { order: @order } %>");
+<% end %>
+
+$('.confirm-order-calculation-btn').remove()
+  $('#show-attachments-modal').modal('hide');

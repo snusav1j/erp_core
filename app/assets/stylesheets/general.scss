@@ -165,6 +165,13 @@ select::-ms-expand {
 }
 .flex{
   display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.inline-flex{
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
 }
 .flex-column{
   display: flex;
@@ -327,6 +334,13 @@ strong{
   border-radius: 10px !important;
   height: 50px;
   background: var(--tertiary-color) !important;
+}
+.bg-default{
+  background: color-mix(in srgb, var(--border-color) 5%, var(--surface-color)) !important;;
+  
+}
+.ph{
+  display: inline-flex;
 }
 .ph, .ph-duotone, .ph-bold, .ph-fill{
   user-select: none;

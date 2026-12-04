@@ -1,0 +1,10 @@
+- if @client_cards.present?
+  #client-card-nav.scroll-hidden
+    - i = 1
+    - @client_cards.each do |client_card|
+      - first_card = @client_cards.first
+      
+      = link_to get_card_client_cards_path(id: client_card.id), class: 'client-card-nav-item text-default inline-flex' + "#{first_card == client_card ? ' active' : ''}", data: { client_card_id: client_card.id }, remote: true do
+        = client_card.short_full_name
+        -# = disable_with_icon
+      - i += 1

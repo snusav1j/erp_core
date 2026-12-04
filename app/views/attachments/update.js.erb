@@ -1,0 +1,7 @@
+<% if @updated %>
+  $('#attachments-table').html("<%= j render partial: '/attachments/table', locals: { attachments: @attachment.source, source: @attachment.source } %>");
+  $('#attachment-modal').modal('hide');
+  toastr.success({description: "<%= tm(Attachment, :attachment_updated) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

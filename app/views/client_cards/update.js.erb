@@ -1,0 +1,9 @@
+<% if @updated %>
+
+  $('#client-card-table').html("<%= j render partial: '/client_cards/card_table', locals: { client_card: @client_card } %>");
+  $('#client-card-modal').modal('hide');
+
+  toastr.primary({description: "<%= tm(ClientCard, :client_card_updated) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

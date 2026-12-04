@@ -1,0 +1,10 @@
+<% if @measurement_confirmed && !@measurement_already_confirmed %>
+  $("tr.order-row[data-order-id='<%= @order.id %>']").replaceWith("<%= j render partial: '/orders/item', locals: { order: @order } %>");
+  toastr.success({description: "<%= tm(Order, :measurement_confirmed) %>", life_time: 2000})
+<% elsif @measurement_already_confirmed %>
+  toastr.warning({description: "<%= tm(Order, :measurement_already_confirmed) %>", life_time: 2000})
+  $("tr.order-row[data-order-id='<%= @order.id %>']").replaceWith("<%= j render partial: '/orders/item', locals: { order: @order } %>");
+<% end %>
+
+$('.confirm-order-measurement-btn').remove()
+$('#show-attachments-modal').modal('hide');

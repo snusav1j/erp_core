@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_01_210517) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_04_044359) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -42,6 +42,31 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_01_210517) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "attachments", force: :cascade do |t|
+    t.string "source_type", null: false
+    t.bigint "source_id", null: false
+    t.string "name", null: false
+    t.text "comment"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "document_type"
+    t.index ["source_type", "source_id"], name: "index_attachments_on_source"
+  end
+
+  create_table "client_cards", force: :cascade do |t|
+    t.bigint "client_id", null: false
+    t.bigint "client_type_id"
+    t.string "first_name"
+    t.string "last_name"
+    t.string "middle_name"
+    t.string "address"
+    t.string "phone"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["client_id"], name: "index_client_cards_on_client_id"
+    t.index ["client_type_id"], name: "index_client_cards_on_client_type_id"
+  end
+
   create_table "client_types", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
@@ -50,16 +75,9 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_01_210517) do
   end
 
   create_table "clients", force: :cascade do |t|
-    t.bigint "client_type_id"
     t.string "name"
-    t.string "first_name"
-    t.string "last_name"
-    t.string "middle_name"
-    t.string "address"
-    t.string "phone"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["client_type_id"], name: "index_clients_on_client_type_id"
   end
 
   create_table "orders", force: :cascade do |t|
@@ -69,6 +87,10 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_01_210517) do
     t.integer "payment_status"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "measurement_confirmed", default: false, null: false
+    t.integer "order_number"
+    t.decimal "order_amount", precision: 15, scale: 2
+    t.boolean "calculation_confirmed", default: false, null: false
     t.index ["client_id"], name: "index_orders_on_client_id"
   end
 
@@ -159,7 +181,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_01_210517) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "clients", "client_types"
+  add_foreign_key "client_cards", "clients"
   add_foreign_key "orders", "clients"
   add_foreign_key "table_filter_values", "users"
   add_foreign_key "task_assignees", "tasks"

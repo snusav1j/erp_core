@@ -67,7 +67,7 @@ module ApplicationHelper
   end
 
   def disable_with_icon class_name=''
-    ph_bold_icon(:spinner, "spin #{class_name}")
+    ph_bold_icon(:spinner, "spin #{class_name} inline-flex")
   end
 
   def ph_icon icon_name='', class_name=''
@@ -121,7 +121,7 @@ module ApplicationHelper
     return nil unless comment.present?
 
     content_tag(:span, class: "flex", data: { tooltip: comment }) do
-      ph_duotone_icon(:chat_centered_text, 'text-primary')
+      ph_duotone_icon(:chat_centered_text, 'text-default')
     end
   end
 

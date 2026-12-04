@@ -1,0 +1,20 @@
+- attachment = order.attachments.find_by(document_type: Attachment::TYPE_CALCULATION)
+
+- if attachment.nil?
+  .flex
+    %span.text-danger= tm(Order, :calculation_required)
+    = link_to new_modal_attachments_path(source_type: order.class.name, source_id: order.id, document_type: Attachment::TYPE_CALCULATION), class: 'flex align-center justify-center', remote: true do
+      = ph_bold_icon(:plus_circle, 'flex text-default')
+
+- elsif attachment.has_file?
+  .flex.align-center
+    = link_to rails_blob_path(attachment.file, disposition: 'attachment'), class: 'flex align-center', target: '_blank' do
+      = attachment.full_file_name
+      = ph_bold_icon(:download, 'text-primary flex')
+
+    - if !order.calculation_confirmed?
+      = link_to attachment_path(attachment), class: 'text-danger flex', remote: true, method: :delete, data: { tooltip: tm(Order, :destroy_calculation), confirm: tgm(:are_you_sure) } do
+        = ph_icon(:trash)
+
+      = link_to confirm_calculation_orders_path(id: order.id), class: 'text-success flex', remote: true, data: { tooltip: tm(Order, :confirm_calculation) } do
+        = ph_icon(:check)

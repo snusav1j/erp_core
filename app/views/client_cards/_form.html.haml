@@ -1,0 +1,25 @@
+= simple_form_for @client_card, remote: true, html: { id: 'client-card-form', novalidate: false } do |f|
+  .form
+    = f.hidden_field :client_id
+    .row
+      .col-md-12
+        .custom-input-label
+          %abbr{ title: "required" } *
+          = f.label :client_type
+          = link_to new_modal_client_types_path, data: { tooltip: tm(ClientType, :new) }, remote: true do
+            %span.add-reference.flex
+              = ph_bold_icon(:plus, 'text-primary')
+        = f.input :client_type_id, as: :select, label: false, collection: ClientType.all.map { |ct| [ct.name, ct.id] }, required: false
+    %br
+    .row
+      .col-md-4
+        = f.input :last_name
+      .col-md-4
+        = f.input :first_name
+      .col-md-4
+        = f.input :middle_name
+    .row
+      .col-md-6
+        = f.input :address
+      .col-md-6
+        = f.input :phone

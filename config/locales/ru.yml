@@ -399,17 +399,31 @@ ru:
         placeholder: Заказ
         id: ID
         client: Клиент
+        client_id: Клиент
         order_status: Статус заказа
         order_type: Тип заказа
         payment_status: Состояние оплаты
+        measurement: Замер
+        measurement_file: Файл замера
+        calculation_file: Файл расчета
+        order_amount: Сумма договора
+        order_number: № договора
+        measurement_required: Требуется замер
+        calculation_required: Требуется расчет
 
         order_statuses:
+          preliminary_calculation: Предварительный расчет
           calculation: Расчет
           archived: Архив
           in_progress: В работе
           ready: Готов
           shipped: Отгружен
-          completed: Установлен
+          completed: Завершен
+          contract_signing: Договор заключается
+          contract_signed: Договор заключен
+          in_work: В работе
+          in_production: В производстве
+          measurement: Замер
 
         order_types:
           cashless: Безнал
@@ -427,6 +441,61 @@ ru:
         edit: Редактировать заказ
         new: Новый заказ
         show: Просмотр заказа
+
+        destroy_measurement: Удалить замер
+        confirm_measurement: Подтвердить замер
+        measurement_confirmed: Замер подтвержден
+        measurement_already_confirmed: Замер уже подтвержден
+
+        destroy_calculation: Удалить расчет
+        confirm_calculation: Подтвердить расчет
+        calculation_confirmed: Расчет подтвержден
+        calculation_already_confirmed: Расчет уже подтвержден
+      attachment:
+        id: ID
+        title: Файлы
+        attachment: Файл
+        attachments: Файлы
+        name: Имя файла
+        file: Файл
+        comment: Комментарий
+        company: Компания
+        company_id: Компания
+        created_at: Создано
+        updated_at: Обновлено
+        new: Добавить файл
+        edit: Редактировать файл
+        destroy: Удалить файл
+        
+        attachment_created: Файл добавлен
+        attachment_updated: Файл обновлён
+        attachment_destroyed: Файл удалён
+
+        document_type_name_measurement: Замер
+        document_type_name_calculation: Расчет
+      client_card:
+        title: Карточки клиентов
+        title_single: Карточка клиента
+        client_cards: Карточки клиента
+        id: ID
+        full_name: ФИО
+        client_id: Клиент
+        client_type_id: Тип клиента
+        client_type: Тип клиента
+        first_name: Имя
+        last_name: Фамилия
+        middle_name: Отчество
+        address: Адрес
+        phone: Телефон
+
+        client_card_created: Карточка клиента создана
+        client_card_updated: Карточка клиента обновлена
+        client_card_destroyed: Карточка клиента удалена
+
+        edit: Редактировать карточку клиента
+        destroy: Удалить карточку клиента
+        new: Новая карточка клиента
+        show: Просмотр карточки клиента
       client:
         title: Клиенты
         id: ID

@@ -26,6 +26,22 @@ class OrdersController < ApplicationController
     respond_to :js
   end
 
+  def confirm_measurement
+    @order = Order.find(params[:id])
+    
+    @measurement_already_confirmed = @order.measurement_confirmed?
+    @measurement_confirmed = @order.confirm_measurement!
+    respond_to :js
+  end
+  
+  def confirm_calculation
+    @order = Order.find(params[:id])
+
+    @calculation_already_confirmed = @order.calculation_confirmed?
+    @calculation_confirmed = @order.confirm_calculation!
+    respond_to :js
+  end
+
   def update
     @order = Order.find(params[:id])
     @updated = update_with_toastr(@order, order_params)
