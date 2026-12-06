@@ -1,5 +1,5 @@
 %tr.order-row{ data: { order_id: order.id } }
-  %td.text-center
+  %td
     .text-muted
       - if order.calculation_confirmed? && order.measurement_confirmed?
         - if order.order_number
@@ -17,15 +17,20 @@
   %td= tm(Order, "order_types.#{order.order_type}")
   %td
     = tm(Order, "order_statuses.#{order.order_status}")
-  %td= format_money(order.order_amount)
+  %td
+    - if order.order_amount
+      = order.order_amount
+    - else
+      .text-muted.text-center= ph_icon(:minus)
+
   %td
     - if order.partially_paid?
-      .flex.align-center
+      .flex.align-center{ class: order.paid_class }
         = tm(Order, "payment_statuses.#{order.payment_status}")
         %span.flex{ data: { tooltip: "#{order.financial_operation.paid_amount}/#{order.financial_operation.amount}" } }= ph_icon(:info, 'text-primary')
 
     - else
-      = tm(Order, "payment_statuses.#{order.payment_status}")
+      %span{ class: order.paid_class }= tm(Order, "payment_statuses.#{order.payment_status}")
 
   %td= render partial: '/orders/calculation_file', locals: { order: order }
   %td

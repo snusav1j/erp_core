@@ -1,0 +1,46 @@
+= simple_form_for @product, remote: true, html: { id: 'product-form', novalidate: false } do |f|
+  .form
+    .row
+      .col-md-12
+        = f.input :name, required: true
+
+    - if @product.new_record?
+      .row
+        .col-md-12
+          = f.input :article, required: true
+
+        .col-md-12
+          = f.input :warehouse_id, as: :select, collection: @warehouses.map { |warehouse| [warehouse.name, warehouse.id] }, include_blank: tgm(:select), required: true
+      .row
+        .col-md-8
+          = f.input :unit_id, as: :select, collection: @units.map { |unit| ["#{unit.name} (#{unit.short_name})", unit.id] }, include_blank: tgm(:select), required: true
+        .col-md-4
+          = f.input :count, as: :numeric, required: true, input_html: { min: 0, step: 0.001 }
+    -# - else
+    -#   .row
+    -#     .col-md-8
+    -#       = f.input :article, required: true, disabled: !@product.new_record?
+    -#     .col-md-4
+    -#       = f.input :unit_id, as: :select, collection: @units.map { |unit| ["#{unit.name} (#{unit.short_name})", unit.id] }, include_blank: tgm(:select), required: true
+    
+    %br
+    .row
+      .col-md-12
+        = tgm(:texture)
+
+    .row
+      .col-md-12
+        = f.input :texture_main
+      .col-md-12
+        = f.input :texture_internal
+      .col-md-12
+        = f.input :texture_external
+
+    %br
+    .row
+      .col-md-6
+      .col-md-6.justify-end
+        .flex{ style: 'gap: 10px;' }
+          - if @product.new_record?
+            = f.input :create_movement, as: :boolean, input_html: { class: 'switch' }
+          = f.input :material, as: :boolean, input_html: { class: 'switch' }, disabled: !@product.new_record?

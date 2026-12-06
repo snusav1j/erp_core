@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  article: MyString
+  name: MyString
+  quantity: 1
+  unit: one
+  texture: one
+  material: false
+
+two:
+  article: MyString
+  name: MyString
+  quantity: 1
+  unit: two
+  texture: two
+  material: false

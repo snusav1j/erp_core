@@ -1,0 +1,37 @@
+
+%tr.product-row{ data: { product_id: product.id } }
+  %td.text-center
+    .text-muted= product.id
+  %td= product.article
+  %td
+    = product.name
+    - if product.material?
+      %strong.text-small.text-primary{ data: { tooltip: tgm(:matrerial) } }= 'M'
+
+  %td
+    - if product.texture_main.present?
+      = product.texture_main
+    - else
+      .text-muted.text-center= ph_icon(:minus)
+  %td
+    - if product.texture_internal.present?
+      = product.texture_internal
+    - else
+      .text-muted.text-center= ph_icon(:minus)
+  %td
+    - if product.texture_external.present?
+      = product.texture_external
+    - else
+      .text-muted.text-center= ph_icon(:minus)
+
+  %td
+    = popup(id: "product-buttons-#{product.id}", position: :right, class_name: 'btn btn-sm-flat btn-default') do
+      = link_to edit_modal_products_path(id: product.id), class: 'popup-btn text-default', remote: true do
+        = ph_bold_icon(:pencil_simple)
+        = tgm(:edit)
+
+      %hr
+
+      = link_to product_path(product), method: :delete, class: 'popup-btn text-danger', remote: true, data: { confirm: tgm(:are_you_sure), disable_with: "#{disable_with_icon} #{tgm(:destroying)}".html_safe } do
+        = ph_bold_icon(:trash)
+        = tgm(:destroy)

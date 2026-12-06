@@ -360,7 +360,8 @@ $(document).ready ->
     description = $(this).data('description')
 
     navigator.clipboard.writeText(text)
-    toastr.success(message: message, description: description)
+
+    toastr.primary(message: 'Буфер обмена', description: 'Текст скопирован')
 
   $(document).on 'keyup change', 'input[min], input[max]', ->
     value = parseFloat($(this).val())

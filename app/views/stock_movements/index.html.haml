@@ -1,0 +1,15 @@
+
+.content-box
+  .content-box-header
+    %div
+      .align-center
+        .content-box-header-title.align-center
+          = link_to "#", class: "back-btn", data: { tooltip: tgm(:back), disable_with: disable_with_icon.html_safe } do
+            = ph_icon(:caret_left, 'text-default')
+          .page-icon= ph_duotone_icon(:arrows_left_right, 'text-primary')
+          = tm(StockMovement, :title)
+        %span.content-box-header-count.text-muted= @stock_movements.length > 0 ? @stock_movements.length : ''
+      = render_breadcrumbs
+
+  .content-box-body
+    #stock-movements-table= render partial: '/stock_movements/table', locals: { stock_movements: @stock_movements }

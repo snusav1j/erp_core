@@ -39,6 +39,17 @@
         = ts(:crm)
       .sidebar-group-body{ class: group_class }= render partial: '/layouts/sidebar_items/crm'
 
+    .sidebar-group
+      - group_class = active_group_class([products_path, units_path])
+      .sidebar-group-header{ class: group_class }
+        = ts(:products)
+      .sidebar-group-body{ class: group_class }= render partial: '/layouts/sidebar_items/products'
+
+    .sidebar-group
+      - group_class = active_group_class([warehouse_stocks_path, stock_movements_path])
+      .sidebar-group-header{ class: group_class }
+        = ts(:warehouse)
+      .sidebar-group-body{ class: group_class }= render partial: '/layouts/sidebar_items/warehouse'
 
     .sidebar-group
       - group_class = active_group_class([orders_path])

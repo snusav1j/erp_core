@@ -1,0 +1,17 @@
+%tr.unit-row{ data: { unit_id: unit.id } }
+  %td.text-center
+    .text-muted= unit.id
+  %td= unit.name
+  %td= unit.short_name
+
+  %td
+    = popup(id: "unit-buttons-#{unit.id}", position: :right, class_name: 'btn btn-sm-flat btn-default') do
+      = link_to edit_modal_units_path(id: unit.id), class: 'popup-btn text-default', remote: true do
+        = ph_bold_icon(:pencil_simple)
+        = tgm(:edit)
+
+      %hr
+
+      = link_to unit_path(unit), method: :delete, class: 'popup-btn text-danger', remote: true, data: { confirm: tgm(:are_you_sure), disable_with: "#{disable_with_icon} #{tgm(:destroying)}".html_safe } do
+        = ph_bold_icon(:trash)
+        = tgm(:destroy)

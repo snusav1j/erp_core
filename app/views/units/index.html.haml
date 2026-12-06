@@ -1,0 +1,20 @@
+.content-box
+  .content-box-header
+    %div
+      .align-center
+        .content-box-header-title.align-center
+          = link_to "#", class: "back-btn", data: { tooltip: tgm(:back), disable_with: disable_with_icon.html_safe } do
+            = ph_icon(:caret_left, 'text-default')
+          .page-icon= ph_duotone_icon(:ruler, 'text-primary')
+          = tm(Unit, :title)
+        %span.content-box-header-count.text-muted= @units.length > 0 ? @units.length : ''
+      = render_breadcrumbs
+
+    .btn-group
+      = link_to new_modal_units_path, class: "btn btn-primary", data: { tooltip: tm(Unit, :new) }, remote: true do
+        = ph_icon(:plus)
+
+  .content-box-body
+    #units-table= render partial: '/units/table', locals: { units: @units }
+
+#unit-modal-outer

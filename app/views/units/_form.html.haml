@@ -1,0 +1,7 @@
+= simple_form_for @unit, remote: true, html: { id: 'unit-form', novalidate: false } do |f|
+  .form
+    .row
+      .col-md-6
+        = f.input :name, required: false, placeholder: tm(Unit, :name)
+      .col-md-6
+        = f.input :short_name, required: true, placeholder: tm(Unit, :short_name)

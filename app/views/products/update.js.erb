@@ -1,0 +1,10 @@
+
+<% if @updated %>
+  $("tr.product-row[data-product-id='<%= @product.id %>']").replaceWith("<%= j render partial: '/products/item', locals: { product: @product } %>");
+
+  $('#product-modal').modal('hide');
+
+  toastr.primary({description: "Товар успешно обновлен", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

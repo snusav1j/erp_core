@@ -235,6 +235,7 @@
 }
 
 .color-badge-success {
+  width: fit-content;
   color: color-mix(in srgb, var(--success-color) 100%, var(--background-color)) !important;
 
   * {
@@ -250,6 +251,7 @@
 }
 
 .color-badge-primary {
+  width: fit-content;
   color: color-mix(in srgb, var(--primary-color) 100%, var(--background-color)) !important;
 
   * {
@@ -265,6 +267,7 @@
 }
 
 .color-badge-primary-light {
+  width: fit-content;
   color: color-mix(in srgb, var(--primary-color) 100%, var(--background-color)) !important;
 
   * {
@@ -280,13 +283,14 @@
 }
 
 .color-badge-warning {
+  width: fit-content;
   color: color-mix(in srgb, var(--warning-color) 100%, var(--background-color)) !important;
 
   * {
     color: color-mix(in srgb, var(--warning-color) 100%, var(--background-color)) !important;
   }
 
-  background: color-mix(in srgb, var(--warning-color) 10%, var(--surface-color)) !important;
+  background: color-mix(in srgb, var(--warning-color) 8%, var(--background-color)) !important;
 
   .status-dot {
     background: color-mix(in srgb, var(--warning-color) 70%, var(--background-color));
@@ -295,6 +299,7 @@
 }
 
 .color-badge-info {
+  width: fit-content;
   color: color-mix(in srgb, var(--info-color) 100%, var(--background-color)) !important;
 
   * {
@@ -310,6 +315,7 @@
 }
 
 .color-badge-danger {
+  width: fit-content;
   color: color-mix(in srgb, var(--danger-color) 100%, var(--background-color)) !important;
 
   * {
@@ -325,6 +331,7 @@
 }
 
 .color-badge-default {
+  width: fit-content;
   color: var(--text-color-muted) !important;
 
   * {

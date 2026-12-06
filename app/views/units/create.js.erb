@@ -1,0 +1,15 @@
+<% if @created %>
+  $("#units-list").prepend("<%= j render partial: '/units/item', locals: { unit: @unit } %>");
+
+  option = $('<option>', { value: '<%= @unit.id %>', text: '<%= @unit.name %> (<%= @unit.short_name %>)' })
+  $('#product_unit_id').append(option);
+
+  $('#product_unit_id').val('<%= @unit.id %>');
+  $('#product_unit_id').customSelect();
+
+  $('#unit-modal').modal('hide');
+
+  toastr.success({description: "<%= tm(Unit, :unit_created) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

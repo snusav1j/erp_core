@@ -1,0 +1,11 @@
+<% if @updated %>
+  $("tr.unit-row[data-unit-id='<%= @unit.id %>']").replaceWith("<%= j render partial: '/units/item', locals: { unit: @unit } %>");
+
+  $('#product_unit_id option[value="<%= @unit.id %>"]').text('<%= @unit.name %> (<%= @unit.short_name %>)');
+
+  $('#unit-modal').modal('hide');
+
+  toastr.primary({description: "<%= tm(Unit, :unit_updated) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

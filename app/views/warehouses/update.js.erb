@@ -1,0 +1,9 @@
+<% if @updated %>
+  $("tr.warehouse-row[data-warehouse-id='<%= @warehouse.id %>']").replaceWith("<%= j render partial: '/warehouses/item', locals: { warehouse: @warehouse } %>");
+
+  $('#warehouse-modal').modal('hide');
+
+  toastr.primary({description: "<%= tm(Warehouse, :warehouse_updated) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

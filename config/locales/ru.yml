@@ -27,6 +27,8 @@ ru:
       crm: Клиенты
       sales: Продажи
       finance: Финансы
+      warehouse: Склад
+      products: Товары
  
   date:
     abbr_month_names:
@@ -151,6 +153,8 @@ ru:
     cancel: Отмена
     only_latin: Только латинские буквы A-Z
     close: Закрыть
+    matrerial: Материал
+    texture: Текстура
     payment_status: Статус оплаты
     beta: бета
     soon: скоро
@@ -286,6 +290,10 @@ ru:
       client: Клиент
       client_type: Тип клиента
       order: Заказы
+      product: Товары
+      unit: Единицы измерения
+      warehouse_stock: Остатки на складах
+      stock_movement: Движения складов
     attributes:
       task:
         statuses:
@@ -494,6 +502,107 @@ ru:
         destroy: Удалить финансовую операцию
         new: Новая финансовая операция
         show: Просмотр финансовой операции
+      unit:
+        title: Единицы измерения
+        title_single: Единица измерения
+        units: Единицы измерения
+        id: ID
+        name: Название
+        short_name: Сокращение
+
+        unit_created: Единица измерения создана
+        unit_updated: Единица измерения обновлена
+        unit_destroyed: Единица измерения удалена
+
+        edit: Редактировать единицу измерения
+        destroy: Удалить единицу измерения
+        new: Новая единица измерения
+        show: Просмотр единицы измерения
+
+      warehouse:
+        title: Склады
+        title_single: Склад
+        warehouses: Склады
+        id: ID
+        name: Название
+        address: Адрес
+
+        warehouse_created: Склад создан
+        warehouse_updated: Склад обновлен
+        warehouse_destroyed: Склад удален
+
+        edit: Редактировать склад
+        destroy: Удалить склад
+        new: Новый склад
+        show: Просмотр склада
+
+      product:
+        title: Товары
+        title_single: Товар
+        products: Товары
+        id: ID
+        article: Артикул
+        name: Название
+        unit_id: Единица измерения
+        unit: Единица измерения
+        warehouse_id: Склад
+        warehouse: Склад
+        quantity: Кол-во
+        count: Кол-во
+        create_movement: Создать движение склада
+        material: Материал
+        texture_main: Основная текстура
+        texture_internal: Внутренняя текстура
+        texture_external: Наружная текстура
+
+        product_created: Товар создан
+        product_updated: Товар обновлен
+        product_destroyed: Товар удален
+
+        edit: Редактировать товар
+        destroy: Удалить товар
+        new: Новый товар
+        show: Просмотр товара
+      stock_movement:
+        title: Движения складов
+        title_single: Движение склада
+        id: ID
+        warehouse_id: Склад
+        warehouse: Склад
+        destination_warehouse_id: Склад назначения
+        destination_warehouse: Склад назначения
+        product_id: Товар
+        product: Товар
+        quantity: Количество
+        movement_type: Тип движения
+        note: Примечание
+        created_at: Дата операции
+
+        movement_types:
+          receipt: Приход
+          issue: Расход
+          transfer: Перемещение
+          adjustment: Корректировка
+
+      warehouse_stock:
+        title: Остатки на складах
+        title_single: Остаток на складе
+        warehouse_stocks: Остатки на складах
+        id: ID
+        warehouse_id: Склад
+        warehouse: Склад
+        product_id: Товар
+        product: Товар
+        quantity: Количество
+
+        warehouse_stock_created: Остаток создан
+        warehouse_stock_updated: Остаток обновлен
+        warehouse_stock_destroyed: Остаток удален
+
+        edit: Редактировать остаток
+        destroy: Удалить остаток
+        new: Новый остаток
+        show: Просмотр остатка
       financial_operation_payment:
         title: Платежи
         title_single: Платеж

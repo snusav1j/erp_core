@@ -23,7 +23,8 @@ module BreadcrumbsHelper
       field: [:name]
     },
     "products" => {
-      field: [:name]
+      field: [:name],
+      parents: ["warehouse_stocks"]
     },
     "product_categories" => {
       field: [:name],
@@ -61,7 +62,7 @@ module BreadcrumbsHelper
       parents: ["warehouses", "warehouse_stocks"]
     },
     "stock_movements" => {
-      parents: ["warehouses", "warehouse_stocks"]
+      parents: ["warehouses"]
     },
     "warehouse_stocks" => {
       parents: ["warehouses"]

@@ -1,0 +1,7 @@
+<% if @destroyed %>
+  $("tr.warehouse-row[data-warehouse-id='<%= @warehouse.id %>']").remove()
+
+  toastr.warning({description: "<%= tm(Warehouse, :warehouse_destroyed) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

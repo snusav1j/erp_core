@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_04_052730) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_06_104403) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -109,7 +109,23 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_04_052730) do
     t.integer "order_number"
     t.decimal "order_amount", precision: 15, scale: 2
     t.boolean "calculation_confirmed", default: false, null: false
+    t.date "estimated_date"
+    t.date "work_start_date"
+    t.date "final_date"
     t.index ["client_id"], name: "index_orders_on_client_id"
+  end
+
+  create_table "products", force: :cascade do |t|
+    t.string "article"
+    t.string "name"
+    t.bigint "unit_id", null: false
+    t.boolean "material"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "texture_main"
+    t.string "texture_internal"
+    t.string "texture_external"
+    t.index ["unit_id"], name: "index_products_on_unit_id"
   end
 
   create_table "roles", force: :cascade do |t|
@@ -118,6 +134,20 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_04_052730) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_roles_on_name", unique: true
+  end
+
+  create_table "stock_movements", force: :cascade do |t|
+    t.bigint "warehouse_id", null: false
+    t.bigint "destination_warehouse_id"
+    t.bigint "product_id", null: false
+    t.decimal "quantity", precision: 15, scale: 3, null: false
+    t.string "movement_type", null: false
+    t.text "note"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["destination_warehouse_id"], name: "index_stock_movements_on_destination_warehouse_id"
+    t.index ["product_id"], name: "index_stock_movements_on_product_id"
+    t.index ["warehouse_id"], name: "index_stock_movements_on_warehouse_id"
   end
 
   create_table "table_filter_values", force: :cascade do |t|
@@ -159,6 +189,13 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_04_052730) do
     t.index ["parent_id"], name: "index_tasks_on_parent_id"
   end
 
+  create_table "units", force: :cascade do |t|
+    t.string "name"
+    t.string "short_name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "user_settings", force: :cascade do |t|
     t.bigint "user_id"
     t.boolean "hide_sidebar", default: false
@@ -197,12 +234,36 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_04_052730) do
     t.index ["system_role"], name: "index_users_on_system_role"
   end
 
+  create_table "warehouse_stocks", force: :cascade do |t|
+    t.bigint "warehouse_id", null: false
+    t.bigint "product_id", null: false
+    t.decimal "quantity", precision: 15, scale: 3, default: "0.0", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["product_id"], name: "index_warehouse_stocks_on_product_id"
+    t.index ["warehouse_id", "product_id"], name: "index_warehouse_stocks_on_warehouse_id_and_product_id", unique: true
+    t.index ["warehouse_id"], name: "index_warehouse_stocks_on_warehouse_id"
+  end
+
+  create_table "warehouses", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "address"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "client_cards", "clients"
   add_foreign_key "financial_operation_payments", "financial_operations"
   add_foreign_key "orders", "clients"
+  add_foreign_key "products", "units"
+  add_foreign_key "stock_movements", "products"
+  add_foreign_key "stock_movements", "warehouses"
+  add_foreign_key "stock_movements", "warehouses", column: "destination_warehouse_id"
   add_foreign_key "table_filter_values", "users"
   add_foreign_key "task_assignees", "tasks"
   add_foreign_key "task_assignees", "users"
+  add_foreign_key "warehouse_stocks", "products"
+  add_foreign_key "warehouse_stocks", "warehouses"
 end

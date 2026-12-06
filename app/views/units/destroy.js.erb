@@ -1,0 +1,8 @@
+<% if @destroyed %>
+  $("tr.unit-row[data-unit-id='<%= @unit.id %>']").remove()
+  $('#product_unit_id option[value="<%= @unit.id %>"]').remove();
+
+  toastr.warning({description: "<%= tm(Unit, :unit_destroyed) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

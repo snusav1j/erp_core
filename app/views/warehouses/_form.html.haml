@@ -1,0 +1,7 @@
+= simple_form_for @warehouse, remote: true, html: { id: 'warehouse-form', novalidate: false } do |f|
+  .form
+    .row
+      .col-md-12
+        = f.input :name, required: true, placeholder: tm(Warehouse, :name)
+      .col-md-12
+        = f.input :address, placeholder: tm(Warehouse, :address)

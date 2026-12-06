@@ -42,6 +42,37 @@ Rails.application.routes.draw do
     end
   end
 
+  resources :units do
+    collection do
+      get :new_modal
+      get :edit_modal
+    end
+  end
+
+  resources :products do
+    collection do
+      get :new_modal
+      get :edit_modal
+    end
+  end
+
+  resources :warehouses do
+    collection do
+      get :new_modal
+      get :edit_modal
+    end
+  end
+
+  resources :warehouse_stocks do
+    collection do
+    end
+  end
+
+  resources :stock_movements do
+    collection do
+    end
+  end
+
   resources :clients do
     collection do
       get :new_modal

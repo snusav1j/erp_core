@@ -62,6 +62,18 @@ class Order < ApplicationRecord
     FinancialOperation.create_financial_operation!(order: self)
   end
 
+  def paid_class
+    if self.unpaid?
+      'color-badge-danger color-badge'
+    elsif self.partially_paid?
+      'color-badge-warning color-badge'
+    elsif self.paid?
+      'color-badge-success color-badge'
+    else
+      ''
+    end
+  end
+
   private
 
   def set_default_statuses

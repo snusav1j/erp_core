@@ -1,0 +1,17 @@
+
+.table-responsive
+  %table.table
+    %thead
+      %tr
+        %th.text-center
+          .text-muted= tm(Product, :id)
+        %th= tm(Product, :article)
+        %th= tm(Product, :name)
+        %th= tm(Product, :texture_main)
+        %th= tm(Product, :texture_internal)
+        %th= tm(Product, :texture_external)
+        %th{ colspan: 2 }
+
+    %tbody#products-list
+      - products.each do |product|
+        = render partial: '/products/item', locals: { product: product }

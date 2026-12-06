@@ -1,0 +1,17 @@
+%tr.warehouse-row{ data: { warehouse_id: warehouse.id } }
+  %td.text-center
+    .text-muted= warehouse.id
+  %td= warehouse.name
+  %td= warehouse.address
+
+  %td
+    = popup(id: "warehouse-buttons-#{warehouse.id}", position: :right, class_name: 'btn btn-sm-flat btn-default') do
+      = link_to edit_modal_warehouses_path(id: warehouse.id), class: 'popup-btn text-default', remote: true do
+        = ph_bold_icon(:pencil_simple)
+        = tgm(:edit)
+
+      %hr
+
+      = link_to warehouse_path(warehouse), method: :delete, class: 'popup-btn text-danger', remote: true, data: { confirm: tgm(:are_you_sure), disable_with: "#{disable_with_icon} #{tgm(:destroying)}".html_safe } do
+        = ph_bold_icon(:trash)
+        = tgm(:destroy)

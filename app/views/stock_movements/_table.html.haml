@@ -1,0 +1,18 @@
+
+.table-responsive
+  %table.table
+    %thead
+      %tr
+        %th.text-center
+          .text-muted= tm(StockMovement, :id)
+        %th= tm(StockMovement, :product)
+        %th= tm(StockMovement, :warehouse)
+        -# %th= tm(StockMovement, :destination_warehouse)
+        %th= tm(StockMovement, :movement_type)
+        %th= tm(StockMovement, :quantity)
+        -# %th= tm(StockMovement, :note)
+        %th= tm(StockMovement, :created_at)
+
+    %tbody#stock-movements-list
+      - stock_movements.each do |stock_movement|
+        = render partial: '/stock_movements/item', locals: { stock_movement: stock_movement }

@@ -1,0 +1,14 @@
+
+%tr.warehouse-stock-row{ data: { warehouse_stock_id: warehouse_stock.id } }
+  %td.text-center
+    .text-muted= warehouse_stock.id
+  %td= warehouse_stock.warehouse.name
+  %td
+    .flex
+      %span.copy-text.text-muted{ data: { tooltip: tm(Product, :article) } }= warehouse_stock.product.article
+      = warehouse_stock.product.name
+      - if warehouse_stock.product.material?
+        %strong.text-small.text-primary{ data: { tooltip: tgm(:matrerial) } }= 'M'
+  %td
+    = warehouse_stock.quantity
+    = warehouse_stock.product.unit&.short_name

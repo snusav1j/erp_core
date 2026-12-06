@@ -1,0 +1,9 @@
+<% if @created %>
+  $("#warehouses-list").prepend("<%= j render partial: '/warehouses/item', locals: { warehouse: @warehouse } %>");
+
+  $('#warehouse-modal').modal('hide');
+
+  toastr.success({description: "<%= tm(Warehouse, :warehouse_created) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

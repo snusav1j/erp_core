@@ -1,0 +1,20 @@
+.sidebar-item{ class: active_item_class(warehouses_path) }
+  = link_to warehouses_path do
+    .flex-row.align-center
+      = ph_duotone_icon(:warehouse, 'sidebar-item-icon')
+      = disable_with_icon('sidebar-item-loader').html_safe
+      .sidebar-title= tm(Warehouse, :title)
+
+.sidebar-item{ class: active_item_class(warehouse_stocks_path) }
+  = link_to warehouse_stocks_path do
+    .flex-row.align-center
+      = ph_duotone_icon(:dresser, 'sidebar-item-icon')
+      = disable_with_icon('sidebar-item-loader').html_safe
+      .sidebar-title= tm(WarehouseStock, :title)
+
+.sidebar-item{ class: active_item_class(stock_movements_path) }
+  = link_to stock_movements_path do
+    .flex-row.align-center
+      = ph_duotone_icon(:arrows_left_right, 'sidebar-item-icon')
+      = disable_with_icon('sidebar-item-loader').html_safe
+      .sidebar-title= tm(StockMovement, :title)

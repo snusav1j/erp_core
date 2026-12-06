@@ -1,0 +1,3 @@
+
+$('#product-modal-outer').html("<%= j render partial: '/products/product_modal', locals: { title: tm(Product, :new) } %>");
+$('#product-modal').modal('show');

@@ -1,0 +1,13 @@
+.sidebar-item{ class: active_item_class(products_path) }
+  = link_to products_path do
+    .flex-row.align-center
+      = ph_duotone_icon(:package, 'sidebar-item-icon')
+      = disable_with_icon('sidebar-item-loader').html_safe
+      .sidebar-title= tm(Product, :title)
+      
+.sidebar-item{ class: active_item_class(units_path) }
+  = link_to units_path do
+    .flex-row.align-center
+      = ph_duotone_icon(:ruler, 'sidebar-item-icon')
+      = disable_with_icon('sidebar-item-loader').html_safe
+      .sidebar-title= tm(Unit, :title)

@@ -1,0 +1,20 @@
+
+.content-box
+  .content-box-header
+    %div
+      .align-center
+        .content-box-header-title.align-center
+          = link_to "#", class: "back-btn", data: { tooltip: tgm(:back), disable_with: disable_with_icon.html_safe } do
+            = ph_icon(:caret_left, 'text-default')
+          .page-icon= ph_duotone_icon(:dresser, 'text-primary')
+          = tm(WarehouseStock, :title)
+        %span.content-box-header-count.text-muted= @warehouse_stocks.length > 0 ? @warehouse_stocks.length : ''
+      = render_breadcrumbs
+    .btn-group
+      = link_to new_modal_products_path, class: "btn btn-primary", data: { tooltip: tm(Product, :new) }, remote: true do
+        = ph_icon(:plus)
+
+  .content-box-body
+    #warehouse-stocks-table= render partial: '/warehouse_stocks/table', locals: { warehouse_stocks: @warehouse_stocks }
+
+#product-modal-outer

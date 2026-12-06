@@ -22,6 +22,9 @@
 //= require image_carousel
 
 //= require roles
+//= require warehouses
+//= require units
+//= require products
 //= require tasks
 //= require orders
 //= require users

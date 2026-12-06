@@ -1,0 +1,13 @@
+.table-responsive
+  %table.table
+    %thead
+      %tr
+        %th.text-center
+          .text-muted= tm(Unit, :id)
+        %th= tm(Unit, :name)
+        %th= tm(Unit, :short_name)
+        %th{ colspan: 2 }
+
+    %tbody#units-list
+      - units.each do |unit|
+        = render partial: '/units/item', locals: { unit: unit }

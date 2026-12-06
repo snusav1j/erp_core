@@ -1,0 +1,13 @@
+.table-responsive
+  %table.table
+    %thead
+      %tr
+        %th.text-center
+          .text-muted= tm(Warehouse, :id)
+        %th= tm(Warehouse, :name)
+        %th= tm(Warehouse, :address)
+        %th{ colspan: 2 }
+
+    %tbody#warehouses-list
+      - warehouses.each do |warehouse|
+        = render partial: '/warehouses/item', locals: { warehouse: warehouse }

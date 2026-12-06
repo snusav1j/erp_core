@@ -1,0 +1,10 @@
+<% if @created %>
+  $("#products-list").prepend("<%= j render partial: '/products/item', locals: { product: @product } %>");
+  $("#warehouse-stocks-list").prepend("<%= j render partial: '/warehouse_stocks/item', locals: { warehouse_stock: @product.warehouse_stocks.last } %>");
+
+  $('#product-modal').modal('hide');
+
+  toastr.success({description: "Товар успешно создан", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>
