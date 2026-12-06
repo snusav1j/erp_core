@@ -8,6 +8,8 @@
 /public/*/*
 !/public/*/.keep
 
+!/public/templates/
+!/public/templates/*
 # Ignore bundler config.
 /.bundle
 # Ignore all environment files.
