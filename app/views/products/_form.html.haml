@@ -15,7 +15,7 @@
         .col-md-6
           = f.input :count, as: :numeric, required: true, input_html: { min: 0, step: 0.001 }
         .col-md-6
-          = f.input :unit_id, as: :select, collection: @units.map { |unit| ["#{unit.name} (#{unit.short_name})", unit.id] }, include_blank: tgm(:select), required: true
+          = f.input :unit_id, as: :select, collection: @units.map { |unit| ["#{unit.short_name}", unit.id] }, include_blank: tgm(:select), required: true
     -# - else
     -#   .row
     -#     .col-md-8
