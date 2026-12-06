@@ -65,6 +65,39 @@ class OrdersController < ApplicationController
     respond_to :js
   end
 
+  def download_order_contract_modal
+    @order = Order.find(params[:id])
+    respond_to :js
+  end
+
+  def download_order_contract
+    order = Order.find(params[:id])
+    client_card = order.client.client_cards.find(params[:order_contract][:client_card_id])
+
+    template = Sablon.template(Rails.root.join("public/templates/order_contract.docx").to_s)
+
+    contract_date = date_to_russian(order.created_at)
+    order_amount = amount_with_words(order.order_amount)
+    order_prepayment_amount = amount_with_words(order.financial_operation.prepayment.amount)
+
+
+    context = {
+      order: order,
+      contract_date: contract_date,
+      client_card: client_card,
+      order_amount: order_amount,
+      order_prepayment_amount: order_prepayment_amount
+    }
+
+    Tempfile.create(["Договор_#{order.id}_", ".docx"], Rails.root.join("tmp")) do |file|
+      file.close
+
+      template.render_to_file(file.path, context)
+
+      send_data File.binread(file.path), filename: "Договор_#{order.id}.docx", type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", disposition: "attachment"
+    end
+  end
+  
   private
 
   def order_params

@@ -2,6 +2,14 @@ class FinancialOperation < ApplicationRecord
   belongs_to :source, polymorphic: true
   has_many :financial_operation_payments, dependent: :destroy
 
+  def prepayment
+    return if self.fully_paid?
+    financial_operation_payment = self.financial_operation_payments.order(:created_at, :id).first
+    return unless financial_operation_payment
+
+    financial_operation_payment
+  end
+
   def paid_amount
     self.financial_operation_payments.sum(:amount)
   end

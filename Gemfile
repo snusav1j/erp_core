@@ -49,6 +49,8 @@ gem "devise"
 gem 'haml-rails'
 gem 'html2haml'
 gem 'roo'
+gem 'sablon'
+gem 'ru_propisju'
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 

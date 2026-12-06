@@ -85,6 +85,10 @@ class Order < ApplicationRecord
     end
   end
 
+  def can_download_contract?
+    !self.preliminary_calculation? && !self.calculation? && !self.measurement?
+  end
+
   def measurement_stage?
     self.calculation_confirmed? && self.measurement_confirmed?
   end

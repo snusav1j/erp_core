@@ -1,6 +1,25 @@
 module ApplicationHelper
   include TranslateHelper
   
+  def amount_with_words(amount)
+    rubles = RuPropisju.rublej(amount)
+    words = rubles.sub(/\s+руб(?:ль|ля|лей)\s*.*$/i, '').capitalize
+    ruble_word = rubles[/руб(?:ль|ля|лей)/i]
+    "#{number_with_precision(amount, precision: 2, delimiter: ' ', separator: ',')} (#{words}) #{ruble_word} #{format('%02d', (amount.to_d * 100).round % 100)} копеек."
+  end
+
+  def amount_words(amount)
+    RuPropisju.rublej(amount).capitalize
+  end
+
+  def amount_formatted(amount)
+    number_with_precision(amount, precision: 2, delimiter: ' ', separator: ',')
+  end
+
+  def date_to_russian(date)
+    I18n.l(date, format: :contract, locale: :ru)
+  end
+
   def product_main_image(product, class_name = nil)
     image = if product&.main_image_id.present?
       product.images.find { |img| img.blob_id == product.main_image_id } || product.images.first

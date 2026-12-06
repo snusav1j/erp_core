@@ -32,6 +32,10 @@ Rails.application.routes.draw do
       get :confirm_measurement
       get :confirm_calculation
       get :in_work
+      get :download_order_contract_modal
+    end
+    member do
+      get :download_order_contract
     end
   end
     
@@ -97,6 +101,7 @@ Rails.application.routes.draw do
       get :edit_modal
       get :show_modal
       get :get_card
+      get :preview
     end
   end
     
