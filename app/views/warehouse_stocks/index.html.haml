@@ -11,7 +11,6 @@
         %span.content-box-header-count.text-muted= @warehouse_stocks.length > 0 ? @warehouse_stocks.length : ''
       = render_breadcrumbs
 
-
   .content-box-body
     #warehouse-stocks-table= render partial: '/warehouse_stocks/table', locals: { warehouse_stocks: @warehouse_stocks }
 
