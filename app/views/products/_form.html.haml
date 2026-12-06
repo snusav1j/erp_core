@@ -12,9 +12,9 @@
         .col-md-6
           = f.input :warehouse_id, as: :select, collection: @warehouses.map { |warehouse| [warehouse.name, warehouse.id] }, include_blank: tgm(:select), required: true
       .row
-        .col-md-10
+        .col-md-8
           = f.input :count, as: :numeric, required: true, input_html: { min: 0, step: 0.001 }
-        .col-md-2
+        .col-md-4
           = f.input :unit_id, as: :select, collection: @units.map { |unit| ["#{unit.name} (#{unit.short_name})", unit.id] }, include_blank: tgm(:select), required: true
     -# - else
     -#   .row
