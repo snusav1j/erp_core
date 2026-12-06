@@ -78,7 +78,7 @@ class OrdersController < ApplicationController
 
     contract_date = date_to_russian(order&.created_at)
     order_amount = amount_with_words(order&.order_amount)
-    order_prepayment_amount = amount_with_words(order.financial_operation.prepayment&.amount)
+    order_prepayment_amount = order.financial_operation.prepayment ? amount_with_words(order.financial_operation.prepayment&.amount) : nil
 
 
     context = {
