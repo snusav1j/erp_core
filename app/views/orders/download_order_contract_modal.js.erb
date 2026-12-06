@@ -1,2 +1,6 @@
-$('#download-order-contract-modal-outer').html("<%= j render partial: '/orders/download_order_contract_modal', locals: { title: "#{tgm(:order_contract_download)} №#{@order.order_number} от #{date_to_russian(@order.created_at)}" } %>");
-$('#download-order-contract-modal').modal('show');
+<% if @order.client.client_cards.present? %>
+  $('#download-order-contract-modal-outer').html("<%= j render partial: '/orders/download_order_contract_modal', locals: { title: "#{tgm(:order_contract_download)} №#{@order.order_number} от #{date_to_russian(@order.created_at)}" } %>");
+  $('#download-order-contract-modal').modal('show');
+<% else %>
+  toastr.danger({description: "<%= tgm(:client_card_missing) %>", life_time: 2000})
+<% end %>

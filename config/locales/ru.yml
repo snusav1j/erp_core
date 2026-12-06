@@ -172,6 +172,7 @@ ru:
     cancel: Отмена
     only_latin: Только латинские буквы A-Z
     close: Закрыть
+    client_card_missing: Нет карточек клиента
     order_contract_download: Скачать договор
     matrerial: Материал
     texture: Текстура

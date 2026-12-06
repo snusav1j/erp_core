@@ -65,10 +65,16 @@
         = ph_bold_icon(:paperclip)
         = tm(Attachment, :title)
         %span.text-small.text-muted.attachments-length{ data: { source_id: order.id } }= "(#{order.attachments.size})"
+
       - if order.can_download_contract?
-        = link_to download_order_contract_modal_orders_path(id: order.id), class: 'popup-btn text-default', remote: true do
-          = ph_bold_icon(:download, 'text-success')
-          = tgm(:order_contract_download)
+        - if order.client.client_cards.length > 1
+          = link_to download_order_contract_modal_orders_path(id: order.id), class: 'popup-btn text-default', remote: true do
+            = ph_bold_icon(:download, 'text-success')
+            = tgm(:order_contract_download)
+        - else
+          = link_to download_order_contract_order_path(id: order.id, client_card_id: order.client.client_cards.first.id), class: 'popup-btn text-default' do
+            = ph_bold_icon(:download, 'text-success')
+            = tgm(:order_contract_download)
 
       -# = link_to versions_modal_path(model: "Order", id: order.id), class: 'popup-btn text-default', remote: true do
       -#   = ph_bold_icon(:clock_counter_clockwise)

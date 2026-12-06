@@ -72,7 +72,8 @@ class OrdersController < ApplicationController
 
   def download_order_contract
     order = Order.find(params[:id])
-    client_card = order.client.client_cards.find(params[:order_contract][:client_card_id])
+    client_card_id = params.dig(:order_contract, :client_card_id) || params[:client_card_id]
+    client_card = order.client.client_cards.find(client_card_id)
 
     template = Sablon.template(Rails.root.join("public/templates/order_contract.docx").to_s)
 
