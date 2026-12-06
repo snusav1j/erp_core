@@ -27,6 +27,12 @@ class OrdersController < ApplicationController
     respond_to :js
   end
 
+  def in_work
+    @order = Order.find(params[:id])
+    
+    @in_work = @order.take_in_work!
+  end
+
   def confirm_measurement
     @order = Order.find(params[:id])
     
@@ -62,7 +68,7 @@ class OrdersController < ApplicationController
   private
 
   def order_params
-    params.require(:order).permit(:order_status, :client_id, :order_type, :payment_status, :order_number, :order_amount)
+    params.require(:order).permit(:order_status, :client_id, :order_type, :payment_status, :order_number, :order_amount, :estimated_date, :work_start_date, :final_date)
   end
 
 end

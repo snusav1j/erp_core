@@ -48,7 +48,7 @@ gem "dotenv-rails"
 gem "devise"
 gem 'haml-rails'
 gem 'html2haml'
-
+gem 'roo'
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 

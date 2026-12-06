@@ -1,7 +1,7 @@
 = simple_form_for @order, remote: true, html: { id: 'order-form', novalidate: false } do |f|
   - if @edit_type.nil?
     .form
-      - if @order.calculation_confirmed? && @order.measurement_confirmed?
+      - if @order.measurement_stage?
         .row
           .col-md-6
             = f.input :order_number, required: true
@@ -24,11 +24,31 @@
 
   - else
     - if @edit_type == Order::EDIT_TYPE_ORDER_NUMBER
-      - if @order.calculation_confirmed? && @order.measurement_confirmed?
+      - if @order.measurement_stage?
         .row
-          .col-md-6
+          .col-md-12
             = f.input :order_number, required: true
-          .col-md-6
+
+    - if @edit_type == Order::EDIT_TYPE_ORDER_AMOUNT
+      - if @order.measurement_stage?
+        .row
+          .col-md-12
             = f.input :order_amount, required: true
 
-    
+    - if @edit_type == Order::EDIT_TYPE_ESTIMATED_DATE
+      - if @order.measurement_stage?
+        .row
+          .col-md-12
+            = f.input :estimated_date, as: :date, html5: true, required: true
+
+    - if @edit_type == Order::EDIT_TYPE_WORK_START_DATE
+      - if @order.measurement_stage?
+        .row
+          .col-md-12
+            = f.input :work_start_date, as: :date, html5: true, required: true
+
+    - if @edit_type == Order::EDIT_TYPE_FINAL_DATE
+      - if @order.measurement_stage?
+        .row
+          .col-md-12
+            = f.input :final_date, as: :date, html5: true, required: true

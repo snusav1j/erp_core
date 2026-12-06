@@ -1,2 +1,2 @@
-$('#warehouse-modal-outer').html("<%= j render partial: '/warehouses/warehouse_modal', locals: { title: tc(:new) } %>");
+$('#warehouse-modal-outer').html("<%= j render partial: '/warehouses/warehouse_modal', locals: { title: tm(Warehouse, :new) } %>");
 $('#warehouse-modal').modal('show');

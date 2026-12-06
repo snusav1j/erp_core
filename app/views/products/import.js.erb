@@ -1,0 +1,13 @@
+<% @imported_products.each do |product| %>
+  $('#products-list').append('<%= j(render partial: "/products/item", locals: { product: product }) %>');
+<% end %>
+
+<% @imported_warehouse_stocks.each do |warehouse_stock| %>
+  $('#warehouse-stocks-list').append('<%= j(render partial: "/warehouse_stocks/item", locals: { warehouse_stock: warehouse_stock }) %>');
+<% end %>
+
+<% if @created_count > 0 %>
+  toastr.success('Создано товаров: <%= @created_count %>');
+<% end %>
+
+$('#import-products-modal').modal('hide');

@@ -1,0 +1,13 @@
+- if order.measurement_stage?
+  - if order.order_number
+    %span.text-muted= order.order_number
+    = link_to edit_modal_orders_path(id: order.id, edit_type: Order::EDIT_TYPE_ORDER_NUMBER), class: 'text-primary text-center edit-cell-data-btn', remote: true do
+      = ph_bold_icon(:pencil_simple)
+  - else
+    = link_to edit_modal_orders_path(id: order.id, edit_type: Order::EDIT_TYPE_ORDER_NUMBER), class: 'text-primary text-center edit-cell-data-btn', remote: true do
+      = ph_bold_icon(:pencil_simple)
+- else
+  - if order.order_number
+    = order.order_number
+  - else
+    .text-muted.text-center= ph_icon(:minus)

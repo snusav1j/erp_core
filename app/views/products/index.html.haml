@@ -12,6 +12,8 @@
       = render_breadcrumbs
 
     .btn-group
+      = link_to import_modal_products_path, class: "btn btn-success", data: { tooltip: tm(Product, :import_products) }, remote: true do
+        = ph_icon(:file_xls)
       = link_to new_modal_products_path, class: "btn btn-primary", data: { tooltip: tm(Product, :new) }, remote: true do
         = ph_icon(:plus)
 
@@ -19,3 +21,4 @@
     #products-table= render partial: '/products/table', locals: { products: @products }
 
 #product-modal-outer
+#import-products-modal-outer

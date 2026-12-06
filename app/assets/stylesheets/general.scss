@@ -621,3 +621,10 @@ hr {
   justify-content: center;
   cursor: pointer;
 }
+
+.edit-cell-data .edit-cell-data-btn{
+  display: none;
+}
+.edit-cell-data:hover .edit-cell-data-btn{
+  display: inline-block;
+}

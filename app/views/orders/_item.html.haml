@@ -1,32 +1,14 @@
 %tr.order-row{ data: { order_id: order.id } }
-  %td
-    .text-muted
-      - if order.calculation_confirmed? && order.measurement_confirmed?
-        - if order.order_number
-          = order.order_number
-        - else
-          = link_to edit_modal_orders_path(id: order.id, edit_type: Order::EDIT_TYPE_ORDER_NUMBER), class: 'text-primary text-center', remote: true do
-            = ph_bold_icon(:pencil_simple)
-      - else
-        - if order.order_number
-          = order.order_number
-        - else
-          .text-muted.text-center= ph_icon(:minus)
-
+  %td.edit-cell-data= render partial: 'orders/order_number_cell', locals: { order: order }
   %td= order.client.name
   %td= tm(Order, "order_types.#{order.order_type}")
   %td
     = tm(Order, "order_statuses.#{order.order_status}")
-  %td
-    - if order.order_amount
-      = order.order_amount
-    - else
-      .text-muted.text-center= ph_icon(:minus)
-
+  %td.edit-cell-data= render partial: 'orders/order_amount_cell', locals: { order: order }
   %td
     - if order.partially_paid?
-      .flex.align-center{ class: order.paid_class }
-        = tm(Order, "payment_statuses.#{order.payment_status}")
+      .flex.align-center
+        %span{ class: order.paid_class }= tm(Order, "payment_statuses.#{order.payment_status}")
         %span.flex{ data: { tooltip: "#{order.financial_operation.paid_amount}/#{order.financial_operation.amount}" } }= ph_icon(:info, 'text-primary')
 
     - else
@@ -38,6 +20,38 @@
       = render partial: '/orders/measurement_file', locals: { order: order }
     - else
       .text-muted.text-center= ph_icon(:minus)
+
+  %td.edit-cell-data
+    = small_date(order.estimated_date)
+    - if order.can_set_estimated_date?
+      = link_to edit_modal_orders_path(id: order.id, edit_type: Order::EDIT_TYPE_ESTIMATED_DATE), class: 'text-primary text-center edit-cell-data-btn', remote: true do
+        = ph_bold_icon(:pencil_simple)
+    - else
+      - if !order.estimated_date.present?
+        .text-muted.text-center= ph_icon(:minus)
+
+  %td.edit-cell-data
+    = small_date(order.work_start_date)
+    - if order.can_set_work_start_date?
+      = link_to edit_modal_orders_path(id: order.id, edit_type: Order::EDIT_TYPE_WORK_START_DATE), class: 'text-primary text-center edit-cell-data-btn', remote: true do
+        = ph_bold_icon(:pencil_simple)
+    - else
+      - if !order.work_start_date.present?
+        .text-muted.text-center= ph_icon(:minus)
+
+  %td.edit-cell-data
+    = small_date(order.final_date)
+    - if order.can_set_final_date?
+      = link_to edit_modal_orders_path(id: order.id, edit_type: Order::EDIT_TYPE_FINAL_DATE), class: 'text-primary text-center edit-cell-data-btn', remote: true do
+        = ph_bold_icon(:pencil_simple)
+    - else
+      - if !order.final_date.present?
+        .text-muted.text-center= ph_icon(:minus)
+
+  %td
+    - if order.can_take_in_work?
+      = link_to in_work_orders_path(id: order.id), class: 'btn-sm-flat btn-success flex', remote: true, data: { tooltip: tm(Order, :take_in_work) } do
+        = ph_icon(:check)
   %td
     = link_to show_modal_attachments_path(source_type: order.class.name, source_id: order.id), data: { tooltip: tm(Attachment, :title) }, class: 'flex', remote: true do
       = ph_bold_icon(:paperclip)

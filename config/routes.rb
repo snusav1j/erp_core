@@ -31,6 +31,7 @@ Rails.application.routes.draw do
       get :edit_modal
       get :confirm_measurement
       get :confirm_calculation
+      get :in_work
     end
   end
     
@@ -53,6 +54,8 @@ Rails.application.routes.draw do
     collection do
       get :new_modal
       get :edit_modal
+      get :import_modal
+      post :import
     end
   end
 

@@ -419,6 +419,11 @@ ru:
         order_number: № договора
         measurement_required: Требуется замер
         calculation_required: Требуется расчет
+        estimated_date: Ориентировочная дата
+        work_start_date: Дата отдачи в работу
+        final_date: Окончательная дата
+        take_in_work: Взять заказ в работу
+        
 
         order_statuses:
           preliminary_calculation: Предварительный расчет
@@ -446,6 +451,7 @@ ru:
         order_created: Заказ создан
         order_updated: Заказ обновлен
         order_destroyed: Заказ удален
+        order_in_work: Заказ взят в работу
 
         edit: Редактировать заказ
         new: Новый заказ
@@ -558,6 +564,7 @@ ru:
         product_created: Товар создан
         product_updated: Товар обновлен
         product_destroyed: Товар удален
+        import_products: Загрузить товары
 
         edit: Редактировать товар
         destroy: Удалить товар

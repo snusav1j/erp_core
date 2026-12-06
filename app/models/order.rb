@@ -30,9 +30,16 @@ class Order < ApplicationRecord
   validates :order_number, uniqueness: true
   
   before_validation :set_default_statuses, on: :create
+  
   after_update :set_contract_signing_status
-
+  after_update :advance_status_by_dates
+  
   EDIT_TYPE_ORDER_NUMBER = 'order_number'
+  EDIT_TYPE_ORDER_AMOUNT = 'order_amount'
+
+  EDIT_TYPE_ESTIMATED_DATE = 'estimated_date'
+  EDIT_TYPE_WORK_START_DATE = 'work_start_date'
+  EDIT_TYPE_FINAL_DATE = 'final_date'
 
   def measurement_confirmed?
     self.measurement_confirmed == true
@@ -44,6 +51,10 @@ class Order < ApplicationRecord
 
   def measurement_attached?
     self.attachments.exists?(document_type: Attachment::TYPE_MEASUREMENT)
+  end
+
+  def take_in_work!
+    self.update(order_status: :in_work) if can_take_in_work?
   end
 
   def confirm_measurement!
@@ -74,6 +85,26 @@ class Order < ApplicationRecord
     end
   end
 
+  def measurement_stage?
+    self.calculation_confirmed? && self.measurement_confirmed?
+  end
+
+  def can_take_in_work?
+    self.contract_signed? && self.estimated_date.present?
+  end
+
+  def can_set_estimated_date?
+    self.contract_signed?
+  end
+
+  def can_set_work_start_date?
+    self.in_work?
+  end
+  
+  def can_set_final_date?
+    self.in_production?
+  end
+
   private
 
   def set_default_statuses
@@ -81,8 +112,16 @@ class Order < ApplicationRecord
     self.payment_status ||= :unpaid
   end
 
+  def advance_status_by_dates
+    if self.in_work? && self.saved_change_to_work_start_date? && self.work_start_date_before_last_save.nil? && self.work_start_date.present?
+      self.update_column(:order_status, Order.order_statuses[:in_production])
+    # elsif self.in_production? && self.saved_change_to_final_date? && self.final_date_before_last_save.nil? && self.final_date.present?
+    #   self.update_column(:order_status, Order.order_statuses[:completed])
+    end
+  end
+
   def set_contract_signing_status
-    return unless self.calculation_confirmed? && self.measurement_confirmed?
+    return unless self.measurement_stage?
     return unless self.order_number.present? && self.order_amount.to_d > 0
     return if self.financial_operation.present?
 
