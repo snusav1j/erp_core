@@ -39,7 +39,7 @@ class Product < ApplicationRecord
       self.warehouse_stocks.create!(warehouse_id: warehouse_id, quantity: count)
 
       if ActiveModel::Type::Boolean.new.cast(create_movement)
-        self.stock_movements.create!(warehouse_id: warehouse_id, quantity: count, movement_type: "receipt") if count > 0
+        self.stock_movements.create!(warehouse_id: warehouse_id, quantity: count, movement_type: "receipt") if count.to_d > 0
       end
     end
 
