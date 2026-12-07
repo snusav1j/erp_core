@@ -28,12 +28,14 @@ class Order < ApplicationRecord
   }
 
   validates :order_number, uniqueness: true
-  
+  validate :order_amount_not_less_than_paid_amount, if: :will_save_change_to_order_amount?
+
   before_validation :set_default_statuses, on: :create
-  
+
   after_update :set_contract_signing_status
   after_update :advance_status_by_dates
-  
+  after_update :update_financial_operation_amount
+
   EDIT_TYPE_ORDER_NUMBER = 'order_number'
   EDIT_TYPE_ORDER_AMOUNT = 'order_amount'
 
@@ -54,7 +56,7 @@ class Order < ApplicationRecord
   end
 
   def take_in_work!
-    self.update(order_status: :in_work) if can_take_in_work?
+    self.update(order_status: :in_work) if self.can_take_in_work?
   end
 
   def confirm_measurement!
@@ -104,7 +106,7 @@ class Order < ApplicationRecord
   def can_set_work_start_date?
     self.in_work?
   end
-  
+
   def can_set_final_date?
     self.in_production?
   end
@@ -116,12 +118,30 @@ class Order < ApplicationRecord
     self.payment_status ||= :unpaid
   end
 
+  def order_amount_not_less_than_paid_amount
+    return unless self.financial_operation.present?
+
+    paid_amount = self.financial_operation.paid_amount
+
+    if self.order_amount.to_d < paid_amount
+      errors.add(:order_amount, "не может быть меньше уже оплаченной суммы (#{paid_amount})")
+    end
+  end
+
   def advance_status_by_dates
     if self.in_work? && self.saved_change_to_work_start_date? && self.work_start_date_before_last_save.nil? && self.work_start_date.present?
       self.update_column(:order_status, Order.order_statuses[:in_production])
     # elsif self.in_production? && self.saved_change_to_final_date? && self.final_date_before_last_save.nil? && self.final_date.present?
     #   self.update_column(:order_status, Order.order_statuses[:completed])
     end
+  end
+
+  def update_financial_operation_amount
+    return unless self.saved_change_to_order_amount?
+    return unless self.financial_operation.present?
+
+    self.financial_operation.update!(amount: self.order_amount)
+    self.financial_operation.update_order_status!
   end
 
   def set_contract_signing_status

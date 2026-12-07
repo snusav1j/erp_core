@@ -27,6 +27,8 @@
 //= require products
 //= require tasks
 //= require orders
+//= require financial_operation_payments
+//= require financial_operations
 //= require users
 //= require clients
 //= require attachments

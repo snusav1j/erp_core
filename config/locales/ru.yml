@@ -19,6 +19,8 @@ ru:
       minute_short: мин
       second_short: сек
   model_errors:
+    financial_operation_payment:
+      amount_exceeds_remaining: платежа превышает сумму договора
     
   sidebar:
     groups:
@@ -172,6 +174,7 @@ ru:
     cancel: Отмена
     only_latin: Только латинские буквы A-Z
     close: Закрыть
+    update: Обновить
     client_card_missing: Нет карточек клиента
     order_contract_download: Скачать договор
     matrerial: Материал
@@ -529,6 +532,9 @@ ru:
         destroy: Удалить финансовую операцию
         new: Новая финансовая операция
         show: Просмотр финансовой операции
+
+        source_types:
+          order: Заказ
       unit:
         title: Единицы измерения
         title_single: Единица измерения

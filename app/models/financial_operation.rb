@@ -1,9 +1,11 @@
+
 class FinancialOperation < ApplicationRecord
   belongs_to :source, polymorphic: true
   has_many :financial_operation_payments, dependent: :destroy
 
   def prepayment
     return if self.fully_paid?
+
     financial_operation_payment = self.financial_operation_payments.order(:created_at, :id).first
     return unless financial_operation_payment
 
@@ -24,13 +26,18 @@ class FinancialOperation < ApplicationRecord
 
   def update_order_status!
     return unless self.source.is_a?(Order)
-    return unless self.paid_amount > 0
 
-    if self.fully_paid?
-      self.source.update(order_status: :contract_signed, payment_status: :paid)
+    if self.paid_amount == 0
+      self.source.update(payment_status: :unpaid)
+    elsif self.fully_paid?
+      self.source.update(payment_status: :paid)
     else
-      self.source.update(order_status: :contract_signed, payment_status: :partially_paid)
+      self.source.update(payment_status: :partially_paid)
     end
+  end
+
+  def source_type_name
+    I18n.t("activerecord.attributes.financial_operation.source_types.#{self.source_type.downcase}")
   end
 
   def self.create_financial_operation!(order:)

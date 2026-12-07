@@ -41,9 +41,10 @@ Rails.application.routes.draw do
     
   resources :financial_operations, only: [:index]
 
-  resources :financial_operation_payments, only: [:index, :show, :create, :destroy] do
+  resources :financial_operation_payments, only: [:index, :show, :create, :update, :destroy] do
     collection do
       get :new_modal
+      get :edit_modal
     end
   end
 

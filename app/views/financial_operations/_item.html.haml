@@ -1,8 +1,14 @@
-%tr.financial-operation-row{ data: { financial_operation_id: financial_operation.id } }
-  %td.text-center= financial_operation.id
+- show_tr = local_assigns[:expanded] == true
+%tr.financial-operation-row{ class: "#{('is-expanded' if show_tr)}" + "#{financial_operation.financial_operation_payments.present? ? 'clickable' : ''}", data: { financial_operation_id: financial_operation.id } }
+  %td
+    - if financial_operation.financial_operation_payments.present?
+      %span.financial-operation-toggle
+        %span.caret-right= ph_bold_icon(:caret_right, 'text-primary flex')
+        %span.caret-down= ph_bold_icon(:caret_down, 'text-primary flex')
+  %td.text-center.text-muted= financial_operation.id
   %td
     - if financial_operation.source.present?
-      = link_to "#{financial_operation.source_type} ##{financial_operation.source_id}", financial_operation.source, target: "_blank"
+      = "#{financial_operation.source_type_name} ##{financial_operation.source_id}"
     - else
       = "#{financial_operation.source_type} ##{financial_operation.source_id}"
   %td= financial_operation.amount
@@ -10,5 +16,16 @@
   %td= financial_operation.remaining_amount
   %td
     - if financial_operation.remaining_amount > 0
-      = link_to new_modal_financial_operation_payments_path(financial_operation_id: financial_operation.id), class: 'text-success', remote: true, data: { tooltip: tc(:payment) } do
+      = link_to new_modal_financial_operation_payments_path(financial_operation_id: financial_operation.id), class: 'text-success', remote: true, data: { tooltip: tm(FinancialOperationPayment, :new)} do
         = ph_icon(:plus)
+
+- financial_operation.financial_operation_payments.each do |payment|
+  %tr.financial-operation-payment-row.nested-tr{ class: ('is-visible' if show_tr), data: { financial_operation_payment_id: payment.id, financial_operation_id: financial_operation.id } }
+    %td.text-center.text-muted{ colspan: 2 }= payment.id
+    %td{ colspan: 2 }
+      .break-all= payment.comment
+    %td= payment.amount
+    %td
+    %td
+      = link_to edit_modal_financial_operation_payments_path(id: payment.id), class: 'text-default', remote: true, data: { tooltip: tm(FinancialOperationPayment, :edit)} do
+        = ph_icon(:pencil)

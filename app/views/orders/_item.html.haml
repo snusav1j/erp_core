@@ -1,4 +1,5 @@
 %tr.order-row{ data: { order_id: order.id } }
+  %td.text-center.text-muted= order.id
   %td.edit-cell-data= render partial: 'orders/order_number_cell', locals: { order: order }
   %td= order.client.name
   %td= tm(Order, "order_types.#{order.order_type}")

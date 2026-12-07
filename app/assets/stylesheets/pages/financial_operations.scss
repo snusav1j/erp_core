@@ -1,0 +1,25 @@
+tr.financial-operation-payment-row {
+  display: none;
+
+  &.is-visible {
+    display: table-row;
+  }
+}
+
+.financial-operation-toggle {
+  .caret-down {
+    display: none;
+  }
+}
+
+tr.financial-operation-row.is-expanded {
+  .financial-operation-toggle {
+    .caret-right {
+      display: none;
+    }
+
+    .caret-down {
+      display: inline;
+    }
+  }
+}

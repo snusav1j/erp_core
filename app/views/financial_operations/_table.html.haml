@@ -2,7 +2,8 @@
   %table.table
     %thead
       %tr
-        %th.text-center= tm(FinancialOperation, :id)
+        %th
+        %th.text-center.text-muted= tm(FinancialOperation, :id)
         %th
         %th= tm(FinancialOperation, :amount)
         %th= tm(FinancialOperation, :paid_amount)

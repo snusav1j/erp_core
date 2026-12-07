@@ -9,4 +9,8 @@
         = render partial: '/financial_operation_payments/form'
       .modal-footer
         %button.btn.btn-default.pull-left{"data-dismiss" => "modal", :type => "button"}= tgm(:cancel)
-        %button.btn.btn-primary.pull-right{:type => "submit", form: 'financial-operation-payment-form', data: { disable_with: "#{tgm(:adding)} #{disable_with_icon}".html_safe }}= tgm(:add)
+        %button.btn.btn-primary.pull-right{:type => "submit", form: 'financial-operation-payment-form'}
+          - if @financial_operation_payment.persisted?
+            = tgm(:update)
+          - else
+            = tgm(:add)

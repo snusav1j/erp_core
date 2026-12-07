@@ -11,21 +11,26 @@ table.table {
     text-align: left;
     border: unset !important;
   }
-  tfoot td{
+
+  tfoot td {
     background: color-mix(in srgb, var(--surface-color) 30%, var(--background-color)) !important;
   }
+
   th {
     background: var(--surface-color);
     white-space: nowrap;
     color: color-mix(in srgb, var(--text-color) 60%, var(--text-color-muted));
-    *{
+
+    * {
       color: color-mix(in srgb, var(--text-color) 60%, var(--text-color-muted));
     }
   }
-  th:first-child{
+
+  th:first-child {
     border-radius: var(--md-border-radius) 0 0 0 !important;
   }
-  th:last-child{
+
+  th:last-child {
     border-radius: 0 var(--md-border-radius) 0 0 !important;
   }
 
@@ -33,6 +38,7 @@ table.table {
     white-space: nowrap;
     max-width: 500px;
   }
+
   tfoot tr:first-child > th,
   tfoot tr:first-child > td {
     border-top: 1px solid var(--border-color) !important;
@@ -59,16 +65,23 @@ table.table {
       border-radius: 0 0 var(--md-border-radius) 0 !important;
     }
   }
+
   thead th:not(:last-child),
   tbody td:not(:last-child) {
     border-right: 1px solid var(--border-color) !important;
   }
 
   thead tr:not(:last-child) > th,
-  thead tr:not(:last-child) > td,
-  tbody tr:not(:last-child) > th,
-  tbody tr:not(:last-child) > td {
+  thead tr:not(:last-child) > td {
     border-bottom: 1px solid var(--border-color) !important;
+  }
+
+  tbody tr:has(~ tr:not(.financial-operation-payment-row)),
+  tbody tr:has(~ tr.financial-operation-payment-row.is-visible) {
+    > th,
+    > td {
+      border-bottom: 1px solid var(--border-color) !important;
+    }
   }
 
   thead + tbody > tr:first-child > th,
@@ -80,7 +93,7 @@ table.table {
     // background: var(--surface-color);
   }
 
-  tr:last-child {
+  tbody > tr:not(:has(~ tr:not([style*="display: none"]))) {
     td:first-child {
       border-radius: 0 0 0 var(--md-border-radius) !important;
     }
@@ -94,6 +107,18 @@ table.table {
     td {
       background: color-mix(in srgb, var(--surface-color) 50%, var(--background-color));
     }
+  }
+
+  tbody tr.nested-tr:hover {
+    td {
+      background: color-mix(in srgb, var(--surface-color) 100%, var(--surface-color));
+    }
+  }
+}
+
+.nested-tr {
+  td {
+    background: color-mix(in srgb, var(--surface-color) 70%, var(--background-color));
   }
 }
 
@@ -116,6 +141,7 @@ table.table {
 .table-responsive::-webkit-scrollbar {
   display: none;
 }
+
 .pagination-wrapper {
   display: flex;
   justify-content: start;
@@ -170,6 +196,7 @@ table.table {
 
   .pagination-item.active {
     color: #eeeeee;
+
     a {
       background: var(--primary-color);
       pointer-events: none;
@@ -190,25 +217,30 @@ table.table {
 
   .pagination-item:first-child,
   .pagination-btn:first-child {
-    .ph{
+    .ph {
       color: var(--text-color-muted);
     }
+
     border-radius: var(--md-border-radius) 0 0 var(--md-border-radius) !important;
   }
 
   .pagination-item:last-child,
   .pagination-btn:last-child {
-    .ph{
+    .ph {
       color: var(--text-color-muted);
     }
+
     border-radius: 0 var(--md-border-radius) var(--md-border-radius) 0 !important;
   }
 }
+
 .pagination-item.gap {
   cursor: text;
-  .ph-bold{
+
+  .ph-bold {
     color: var(--text-color-disabled) !important;
   }
+
   .pagination-page-input {
     display: none;
     width: 40px;
@@ -249,19 +281,19 @@ table.table {
     }
   }
 }
-.pagination-gap-loader{
+
+.pagination-gap-loader {
   display: none;
 }
-.mw-table{
+
+.mw-table {
   width: 100%;
   table-layout: auto;
-
 }
 
 td:has(> .popup-btn) {
   width: 40px;
 }
-
 
 div:has(> .table-responsive) {
   max-width: fit-content;

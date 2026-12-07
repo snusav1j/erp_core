@@ -2,6 +2,7 @@
   %table.table.table-hover
     %thead
       %tr
+        %th.text-center.text-muted= tm(Order, :id)
         %th= tm(Order, :order_number)
         %th= tm(Order, :client)
         %th= tm(Order, :order_type)
