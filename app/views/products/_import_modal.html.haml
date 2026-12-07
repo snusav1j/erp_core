@@ -20,7 +20,7 @@
             .col-md-6.justify-end
               .flex{ style: 'gap: 10px;' }
                 = f.input :material, as: :boolean, label: tm(Product, :material), input_html: { class: 'switch' }
-                = f.input :create_movement, as: :boolean, label: tm(Product, :create_movement), input_html: { class: 'switch' }
+                = f.input :create_movement, as: :boolean, label: tm(Product, :create_movement), input_html: { class: 'switch', checked: true }
 
       .modal-footer
         %button.btn.btn-default.pull-left{"data-dismiss" => "modal", :type => "button"}= tgm(:cancel)
