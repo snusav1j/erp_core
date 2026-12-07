@@ -95,7 +95,7 @@ class OrdersController < ApplicationController
 
       template.render_to_file(file.path, context)
 
-      send_data File.binread(file.path), filename: "Договор_#{order.id}_#{client_card.short_full_name}.docx", type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", disposition: "attachment"
+      send_data File.binread(file.path), filename: "Договор_#{client_card.short_full_name}_#{order.order_number}.docx", type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", disposition: "attachment"
     end
   end
   
