@@ -5,7 +5,7 @@ module ApplicationHelper
     rubles = RuPropisju.rublej(amount)
     words = rubles.sub(/\s+руб(?:ль|ля|лей)\s*.*$/i, '').capitalize
     ruble_word = rubles[/руб(?:ль|ля|лей)/i]
-    "#{number_with_precision(amount, precision: 2, delimiter: ' ', separator: ',')} (#{words}) #{ruble_word} #{format('%02d', (amount.to_d * 100).round % 100)} копеек."
+    "#{number_with_precision(amount, precision: 2, delimiter: ' ', separator: ',')} (#{words}) #{ruble_word} #{format('%02d', (amount.to_d * 100).round % 100)} копеек"
   end
 
   def amount_words(amount)
