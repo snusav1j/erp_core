@@ -16,6 +16,14 @@ class ClientCardsController < ApplicationController
     respond_to :js
   end
 
+  def set_main
+    @client_card = ClientCard.find(params[:id])
+    @client = @client_card.client
+    @client_cards = @client.client_cards
+    @setted = @client_card.set_main!
+    respond_to :js
+  end
+
   def preview
     @client_card = ClientCard.find(params[:id])
     respond_to :js

@@ -1,0 +1,16 @@
+.order-block{
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  justify-content: space-between;
+  .order-info{
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+}
+@media screen and (max-width: 767px){
+  .order-block{
+    flex-direction: column;
+  }
+}

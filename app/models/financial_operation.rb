@@ -12,6 +12,10 @@ class FinancialOperation < ApplicationRecord
     financial_operation_payment
   end
 
+  def order?
+    self.source_type == 'Order'
+  end
+
   def paid_amount
     self.financial_operation_payments.sum(:amount)
   end
@@ -33,6 +37,10 @@ class FinancialOperation < ApplicationRecord
       self.source.update(payment_status: :paid)
     else
       self.source.update(payment_status: :partially_paid)
+    end
+
+    if self.financial_operation_payments.count == 1
+      self.source.update(order_status: :contract_signed, contract_signed_date: Time.current)
     end
   end
 

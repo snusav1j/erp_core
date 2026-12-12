@@ -5,6 +5,11 @@
         %th.text-center
           .text-muted= tm(Client, :id)
         %th= tm(Client, :name)
+        %th= tm(ClientCard, :client_type)
+        %th= tm(ClientCard, :full_name)
+        %th= tm(ClientCard, :phone)
+        %th= tm(ClientCard, :address)
+        %th= tm(Client, :manager_id)
         %th{ colspan: 2 }
 
     %tbody#clients-list

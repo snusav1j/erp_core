@@ -1,0 +1,98 @@
+.content-box
+  .content-box-header{ data: { entity: @entity } }
+    .justify-space-between
+      %div
+        .align-center
+          .content-box-header-title.align-center
+            = link_to "#", class: "back-btn", data: { tooltip: tgm(:back), disable_with: disable_with_icon.html_safe } do
+              = ph_icon(:caret_left, 'text-default')
+            .page-icon= ph_duotone_icon(:invoice, 'text-primary')
+            = tm(Order, :title_single)
+
+            - if @order.order_number.present?
+              %span.text-muted= "##{@order.order_number}"
+
+            - if @order.partially_paid?
+              .flex.align-center
+                %span{ class: @order.paid_class }= tm(Order, "payment_statuses.#{@order.payment_status}")
+                %span.flex{ data: { tooltip: "#{@order.financial_operation.paid_amount}/#{@order.financial_operation.amount}" } }= ph_icon(:info, 'text-primary text-small')
+
+            - else
+              %span{ class: @order.paid_class }= tm(Order, "payment_statuses.#{@order.payment_status}")
+
+        = render_breadcrumbs
+      .flex-column.hide-on-mobile
+        .justify-end
+          .align-center
+            .text-muted= tgm(:created)
+            = small_datetime(@order.created_at)
+        .align-center.justify-end
+          .text-muted= "#{tm(Order, :manager)}:"
+          = user_image(user: @order.manager, class_name: 'sm-icon', title: true)
+
+  .order-content-box-body
+    .order-block
+      .order-info
+        %div
+          .align-center
+            %span.text-muted= "#{tm(Order, :client_id)}:"
+            %span= @order.client.name
+          %br
+
+          .align-center
+            %span.text-muted= "#{tm(Order, :order_type)}:"
+            %span= tm(Order, "order_types.#{@order.order_type}")
+
+          .align-center
+            %span.text-muted= "#{tm(Order, :order_status)}:"
+            %span= tm(Order, "order_statuses.#{@order.order_status}")
+
+          .align-center
+            %span.text-muted= "#{tm(Order, :order_amount)}:"
+            %span= @order.order_amount
+
+          %br
+
+          .align-center
+            %span.text-muted= "#{tm(Order, :estimated_date)}:"
+            %span.align-center
+              - if @order.estimated_date
+                = small_date(@order.estimated_date)
+              - else
+                = ph_icon(:minus, 'text-center text-muted flex')
+          .align-center
+            %span.text-muted= "#{tm(Order, :work_start_date)}:"
+            %span.align-center
+              - if @order.work_start_date
+                = small_date(@order.work_start_date)
+              - else
+                = ph_icon(:minus, 'text-center text-muted flex')
+          .align-center
+            %span.text-muted= "#{tm(Order, :final_date)}:"
+            %span.align-center
+              - if @order.final_date
+                = small_date(@order.final_date)
+              - else
+                = ph_icon(:minus, 'text-center text-muted flex')
+        
+        .order-files
+          = render partial: '/attachments/table', locals: { source: @order, attachments: @order.attachments, edit: true }
+      
+        - if @order.financial_operation.present?
+          .order-payments
+            .align-center{ style: "margin-bottom: 5px;" }= tm(FinancialOperation, :title_single)
+            .table-responsive
+              %table.table
+                %thead
+                  %tr
+                    %th
+                    -# %th.text-center.text-muted= tm(FinancialOperation, :id)
+                    %th
+                    %th
+                    %th
+                    %th= tm(FinancialOperation, :amount)
+                    %th= tm(FinancialOperation, :paid_amount)
+                    %th= tm(FinancialOperation, :remaining_amount)
+                    %th
+
+                %tbody#financial-operations-list= render partial: '/financial_operations/item', locals: { financial_operation: @order.financial_operation, expanded: true }

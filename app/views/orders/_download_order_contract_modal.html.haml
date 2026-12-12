@@ -8,7 +8,7 @@
 
       .modal-body
         = simple_form_for :order_contract, url: download_order_contract_order_path(@order), method: :get, html: { id: 'download-order-contract-form' } do |f|
-          = f.input :client_card_id, as: :select, collection: @order.client.client_cards.map { |cc| [cc.short_full_name, cc.id] }, label: "#{tm(ClientCard, :title_single)} (#{@order.client.name})", include_blank: false, selected: @order.client.client_cards.first.id
+          = f.input :client_card_id, as: :select, collection: @order.client.client_cards.map { |cc| [cc.short_full_name, cc.id] }, label: "#{tm(ClientCard, :title_single)} (#{@order.client.name})", include_blank: false, selected: @order.client.main_client_card&.id
         %br
         #client-card-preview-block= render partial: '/client_cards/preview', locals: { client_card: @order.client.client_cards.first }
         

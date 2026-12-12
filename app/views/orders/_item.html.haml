@@ -4,7 +4,11 @@
   %td= order.client.name
   %td= tm(Order, "order_types.#{order.order_type}")
   %td
-    = tm(Order, "order_statuses.#{order.order_status}")
+    .align-center
+      = tm(Order, "order_statuses.#{order.order_status}")
+      - if order.contract_signed?
+        .flex{ data: { tooltip: "#{tm(Order, :contract_signed_date)}: #{small_date(order.contract_signed_date)}" } }= ph_icon(:calendar, 'text-muted flex')
+
   %td.edit-cell-data= render partial: 'orders/order_amount_cell', locals: { order: order }
   %td
     - if order.partially_paid?
@@ -48,7 +52,10 @@
     - else
       - if !order.final_date.present?
         .text-muted.text-center= ph_icon(:minus)
-
+  %td
+    .align-center
+      = user_image(user: order.manager, class_name: 'sm-icon', title: true)
+      = order.manager&.last_name
   %td
     - if order.can_take_in_work?
       = link_to in_work_orders_path(id: order.id), class: 'btn-sm-flat btn-success flex', remote: true, data: { tooltip: tm(Order, :take_in_work) } do
@@ -58,6 +65,11 @@
       = ph_bold_icon(:paperclip)
   %td
     = popup(id: "order-buttons-#{order.id}", position: :right, class_name: 'btn btn-sm-flat btn-default') do
+
+      = link_to order_path(order), class: 'popup-btn text-default remote-link', data: { disable_with: "#{disable_with_icon} #{tc(:show)}".html_safe } do
+        = ph_bold_icon(:eye, 'text-primary')
+        = tc(:show)
+
       = link_to edit_modal_orders_path(id: order.id), class: 'popup-btn text-default', remote: true do
         = ph_bold_icon(:pencil_simple)
         = tgm(:edit)
@@ -72,7 +84,7 @@
           = link_to download_order_contract_modal_orders_path(id: order.id), class: 'popup-btn text-default', remote: true do
             = ph_bold_icon(:download, 'text-success')
             = tgm(:order_contract_download)
-        - else
+        - elsif order.client.client_cards.present?
           = link_to download_order_contract_order_path(id: order.id, client_card_id: order.client.client_cards.first.id), class: 'popup-btn text-default' do
             = ph_bold_icon(:download, 'text-success')
             = tgm(:order_contract_download)

@@ -18,8 +18,10 @@ class ClientsController < ApplicationController
     respond_to :js
   end
 
+
   def create
     @client = Client.new(client_params)
+    @client.manager_id = current_user.id
     @created = save_with_toastr(@client)
 
     @clients = Client.all if @created

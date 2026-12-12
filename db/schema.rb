@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_06_104403) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_12_120845) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -63,6 +63,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_06_104403) do
     t.string "phone"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "main", default: false
     t.index ["client_id"], name: "index_client_cards_on_client_id"
     t.index ["client_type_id"], name: "index_client_cards_on_client_type_id"
   end
@@ -78,6 +79,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_06_104403) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "manager_id"
+    t.index ["manager_id"], name: "index_clients_on_manager_id"
   end
 
   create_table "financial_operation_payments", force: :cascade do |t|
@@ -112,7 +115,10 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_06_104403) do
     t.date "estimated_date"
     t.date "work_start_date"
     t.date "final_date"
+    t.datetime "contract_signed_date"
+    t.bigint "manager_id"
     t.index ["client_id"], name: "index_orders_on_client_id"
+    t.index ["manager_id"], name: "index_orders_on_manager_id"
   end
 
   create_table "products", force: :cascade do |t|
@@ -255,8 +261,10 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_06_104403) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "client_cards", "clients"
+  add_foreign_key "clients", "users", column: "manager_id"
   add_foreign_key "financial_operation_payments", "financial_operations"
   add_foreign_key "orders", "clients"
+  add_foreign_key "orders", "users", column: "manager_id"
   add_foreign_key "products", "units"
   add_foreign_key "stock_movements", "products"
   add_foreign_key "stock_movements", "warehouses"

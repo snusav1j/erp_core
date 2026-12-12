@@ -6,6 +6,9 @@ class OrdersController < ApplicationController
 
   def show
     @order = Order.find(params[:id])
+    setup_crud_breadcrumbs(@order)
+  rescue StandardError => e
+    flash.now[:alert] = e.message
   end
 
   def new_modal
@@ -21,6 +24,7 @@ class OrdersController < ApplicationController
 
   def create
     @order = Order.new(order_params)
+    @order.manager_id = current_user.id
     @created = save_with_toastr(@order)
 
     @orders = Order.all if @created
@@ -70,6 +74,27 @@ class OrdersController < ApplicationController
     respond_to :js
   end
 
+  def update_attribute
+    @order = current_company.orders.find(params[:id])
+    @attribute = params[:attribute]
+    @value = params[:value]
+    setup_crud_breadcrumbs(@order)
+
+    allowed_attributes = %w[warehouse_id currency_id bank_account_id comment self_pickup vehicle_id]
+
+    unless allowed_attributes.include?(@attribute)
+      head :forbidden
+      return
+    end
+
+    @updated = update_with_toastr(@order, { @attribute => @value })
+
+    respond_to :js
+  rescue StandardError => e
+    flash.now[:alert] = e.message
+    respond_to :js
+  end
+
   def download_order_contract
     order = Order.find(params[:id])
     client_card_id = params.dig(:order_contract, :client_card_id) || params[:client_card_id]
@@ -77,7 +102,7 @@ class OrdersController < ApplicationController
 
     template = Sablon.template(Rails.root.join("public/templates/order_contract.docx").to_s)
 
-    contract_date = date_to_russian(order&.created_at)
+    contract_date = date_to_russian(order&.contract_signed_date)
     order_amount = amount_with_words(order&.order_amount)
     order_prepayment_amount = order.financial_operation.prepayment ? amount_with_words(order.financial_operation.prepayment&.amount) : nil
 

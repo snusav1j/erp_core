@@ -1,16 +1,20 @@
 - show_tr = local_assigns[:expanded] == true
-%tr.financial-operation-row{ class: "#{('is-expanded' if show_tr)}" + "#{financial_operation.financial_operation_payments.present? ? 'clickable' : ''}", data: { financial_operation_id: financial_operation.id } }
+%tr.financial-operation-row{ class: [ ('is-expanded' if show_tr), ('clickable' if financial_operation.financial_operation_payments.present?) ].compact.join(' '), data: { financial_operation_id: financial_operation.id } }
   %td
     - if financial_operation.financial_operation_payments.present?
       %span.financial-operation-toggle
         %span.caret-right= ph_bold_icon(:caret_right, 'text-primary flex')
         %span.caret-down= ph_bold_icon(:caret_down, 'text-primary flex')
-  %td.text-center.text-muted= financial_operation.id
+  -# %td.text-center.text-muted= financial_operation.id
+  %td= financial_operation.source_type_name
   %td
-    - if financial_operation.source.present?
-      = "#{financial_operation.source_type_name} ##{financial_operation.source_id}"
-    - else
-      = "#{financial_operation.source_type} ##{financial_operation.source_id}"
+    - if financial_operation.order?
+      = financial_operation.source.order_number
+
+  %td
+    - if financial_operation.order?
+      = financial_operation.source.client.main_client_card.full_name
+      
   %td= financial_operation.amount
   %td= financial_operation.paid_amount
   %td= financial_operation.remaining_amount
@@ -21,11 +25,16 @@
 
 - financial_operation.financial_operation_payments.each do |payment|
   %tr.financial-operation-payment-row.nested-tr{ class: ('is-visible' if show_tr), data: { financial_operation_payment_id: payment.id, financial_operation_id: financial_operation.id } }
-    %td.text-center.text-muted{ colspan: 2 }= payment.id
-    %td{ colspan: 2 }
-      .break-all= payment.comment
+
+    %td.text-right{ colspan: 4 }
+      %strong= "#{tgm(:payment)}:"
     %td= payment.amount
-    %td
+    %td{ colspan: 2 }
+      - if payment.comment.present?
+        .break-all{ data: { tooltip: payment.comment } }
+          .text-muted.flex
+            = ph_icon(:chat_centered_text)
+            = payment.comment
     %td
       = link_to edit_modal_financial_operation_payments_path(id: payment.id), class: 'text-default', remote: true, data: { tooltip: tm(FinancialOperationPayment, :edit)} do
         = ph_icon(:pencil)

@@ -16,6 +16,6 @@
 
       .modal-body
         #client-cards-nav{ style: "margin-bottom: 10px;" }= render partial: '/client_cards/cards_nav', locals: { client_cards: @client_cards }
-        #client-card-block= render partial: '/client_cards/card', locals: { client_card: @client_cards.first }
+        #client-card-block= render partial: '/client_cards/card', locals: { client_card: @client.main_client_card }
       .modal-footer
         %button.btn.btn-default.pull-left{"data-dismiss" => "modal", :type => "button"}= tgm(:close)

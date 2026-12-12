@@ -1,6 +1,6 @@
 <% if @created %>
   $("#clients-list").prepend("<%= j render partial: '/clients/item', locals: { client: @client } %>");
-
+  
   $('#client-modal').modal('hide');
 
   toastr.success({description: "<%= tm(Client, :client_created) %>", life_time: 2000})

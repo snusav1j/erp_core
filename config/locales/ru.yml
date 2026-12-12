@@ -174,6 +174,8 @@ ru:
     cancel: Отмена
     only_latin: Только латинские буквы A-Z
     close: Закрыть
+    paid: Оплачено
+    payment: Платеж
     update: Обновить
     client_card_missing: Нет карточек клиента
     order_contract_download: Скачать договор
@@ -429,6 +431,7 @@ ru:
         item_id: ID объекта
       order:
         title: Заказы
+        title_single: Заказ
         placeholder: Заказ
         id: ID
         client: Клиент
@@ -447,7 +450,9 @@ ru:
         work_start_date: Дата отдачи в работу
         final_date: Окончательная дата
         take_in_work: Взять заказ в работу
-        
+        manager_id: Менеджер
+        manager: Менеджер
+        contract_signed_date: Дата подписания
 
         order_statuses:
           preliminary_calculation: Предварительный расчет
@@ -479,7 +484,7 @@ ru:
 
         edit: Редактировать заказ
         new: Новый заказ
-        show: Просмотр заказа
+        show: Открыть заказ
 
         destroy_measurement: Удалить замер
         confirm_measurement: Подтвердить замер
@@ -670,6 +675,9 @@ ru:
         address: Адрес
         phone: Телефон
 
+        set_main: Выбрать как основную
+        main: Основная
+        setted_main: Выбрана как основная
         client_card_created: Карточка клиента создана
         client_card_updated: Карточка клиента обновлена
         client_card_destroyed: Карточка клиента удалена
@@ -689,6 +697,7 @@ ru:
         last_name: Фамилия
         middle_name: Отчество
         address: Адрес
+        manager_id: Менеджер
         phone: Телефон
 
         client_created: Клиент создан
@@ -704,9 +713,9 @@ ru:
         id: ID
         name: Название
         
-        client_type_created: Тип клиента создан
-        client_type_updated: Тип клиента обновлен
-        client_type_destroyed: Тип клиента удален
+        created: Тип клиента создан
+        updated: Тип клиента обновлен
+        destroyed: Тип клиента удален
 
 
         edit: Редактировать тип клиента

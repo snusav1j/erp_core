@@ -2,6 +2,14 @@
   %td.text-center
     .text-muted= client.id
   %td= client.name
+  %td= client.main_client_card&.client_type&.name
+  %td= client.main_client_card&.full_name
+  %td= client.main_client_card&.phone
+  %td= client.main_client_card&.address
+  %td
+    .align-center
+      = user_image(user: client.manager, class_name: 'sm-icon', title: true)
+      = client.manager&.last_name
   %td
     = popup(id: "client-order-buttons-#{client.id}", position: :right, class_name: 'btn btn-sm-flat btn-default') do
 

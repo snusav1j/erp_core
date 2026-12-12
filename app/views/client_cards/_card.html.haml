@@ -2,11 +2,18 @@
   .client-card-controls
     %strong.text-muted= "#{tm(ClientCard, :title_single)}:"
     = client_card.short_full_name
+    = client_card.main?
 
     = link_to edit_modal_client_cards_path(id: client_card.id), class: 'text-default', data: { tooltip: tm(ClientCard, :edit) }, remote: true do
       = ph_bold_icon(:pencil, 'text-primary')
 
     = link_to client_card_path(client_card), method: :delete, class: 'text-default', data: { tooltip: tm(ClientCard, :destroy), confirm: tgm(:are_you_sure) }, remote: true do
       = ph_bold_icon(:trash, 'text-danger')
+
+    = link_to set_main_client_card_path(client_card), class: client_card.main? ? 'disabled' : '', data: { tooltip: client_card.main? ? tm(ClientCard, :main) : tm(ClientCard, :set_main) }, remote: true do
+      - if client_card.main?
+        = ph_fill_icon(:star, 'text-warning')
+      - else
+        = ph_icon(:star)
 
   #client-card-table= render partial: '/client_cards/card_table', locals: { client_card: client_card }

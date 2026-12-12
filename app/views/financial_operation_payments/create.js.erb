@@ -1,6 +1,5 @@
 <% if @created %>
-  $("tr.financial-operation-row[data-financial-operation-id='<%= @financial_operation.id %>']").replaceWith("<%= j render partial: '/financial_operations/item', locals: { financial_operation: @financial_operation } %>");
-
+  $("#financial-operations-list").html("<%= j render partial: '/financial_operations/item', locals: { financial_operation: @financial_operation, expanded: true } %>");
   $('#financial-operation-payment-modal').modal('hide');
 
   toastr.success({description: "<%= tm(FinancialOperationPayment, :financial_operation_payment_created) %>", life_time: 2000})
