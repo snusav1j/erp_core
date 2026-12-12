@@ -24,7 +24,7 @@ class ApplicationController < ActionController::Base
   after_action :save_last_page
 
   def root
-    clients_path
+    redirect_to clients_path
   end
 
   def format_money(amount, currency_symbol = "")
