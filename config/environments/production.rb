@@ -10,7 +10,8 @@ Rails.application.configure do
   config.eager_load = true
   
   config.hosts << "erpcore.ru"
-
+  config.hosts << "83.222.13.23"
+  
   # Full error reports are disabled.
   config.consider_all_requests_local = false
 
