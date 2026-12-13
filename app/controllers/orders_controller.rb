@@ -102,7 +102,7 @@ class OrdersController < ApplicationController
 
     template = Sablon.template(Rails.root.join("public/templates/order_contract.docx").to_s)
 
-    contract_date = date_to_russian(order&.contract_signed_date)
+    contract_date = order.contract_signed_date.present? ? date_to_russian(order&.contract_signed_date) : date_to_russian(order&.created_at)
     order_amount = amount_with_words(order&.order_amount)
     order_prepayment_amount = order.financial_operation.prepayment ? amount_with_words(order.financial_operation.prepayment&.amount) : nil
 
