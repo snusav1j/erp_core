@@ -67,7 +67,7 @@ class ClientCardsController < ApplicationController
   private
 
   def client_card_params
-    params.require(:client_card).permit(:client_id, :client_type_id, :first_name, :last_name, :middle_name, :address, :phone, :inn, :kpp, :director_first_name, :director_last_name, :director_middle_name, :checking_account, :correspondent_account, :city)
+    params.require(:client_card).permit(:client_id, :client_type_id, :first_name, :last_name, :middle_name, :address, :phone, :inn, :kpp, :director_first_name, :director_last_name, :director_middle_name, :checking_account, :correspondent_account, :city, :bik)
   end
 
 end
