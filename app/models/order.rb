@@ -19,7 +19,9 @@ class Order < ApplicationRecord
 
   enum :order_type, {
     cashless: 0,
-    cash: 1
+    cashless_purchase_and_sale: 1,
+    cashless_contracting: 2,
+    cash: 3
   }
 
   enum :payment_status, {
@@ -28,7 +30,9 @@ class Order < ApplicationRecord
     paid: 2
   }
 
-  validates :order_number, uniqueness: true
+  # validates :order_number, uniqueness: true
+  validates :order_type, presence: true
+  validates :client_id, presence: true
   validate :order_amount_not_less_than_paid_amount, if: :will_save_change_to_order_amount?
 
   before_validation :set_default_statuses, on: :create

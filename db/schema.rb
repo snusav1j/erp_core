@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_12_120845) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_16_145742) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -64,6 +64,15 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_12_120845) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "main", default: false
+    t.string "inn"
+    t.string "kpp"
+    t.string "bik"
+    t.string "checking_account"
+    t.string "correspondent_account"
+    t.string "city"
+    t.string "director_first_name"
+    t.string "director_last_name"
+    t.string "director_middle_name"
     t.index ["client_id"], name: "index_client_cards_on_client_id"
     t.index ["client_type_id"], name: "index_client_cards_on_client_type_id"
   end

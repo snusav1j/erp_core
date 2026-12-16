@@ -23,6 +23,21 @@ class ClientCard < ApplicationRecord
     full_name.compact.join(' ')
   end
 
+  def director_full_name
+    [self.director_last_name, self.director_first_name, self.director_middle_name].compact.join(' ')
+  end
+
+  def director_short_full_name
+    short_first_name = self.director_first_name&.first&.upcase
+    short_middle_name = self.director_middle_name&.first&.upcase
+
+    full_name = [self.director_last_name]
+    full_name << "#{short_first_name}." if short_first_name.present?
+    full_name << "#{short_middle_name}." if short_middle_name.present?
+
+    full_name.compact.join(' ')
+  end
+
   def set_main!
     return if self.main?
 

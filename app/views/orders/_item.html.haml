@@ -6,7 +6,7 @@
   %td
     .align-center
       = tm(Order, "order_statuses.#{order.order_status}")
-      - if order.contract_signed?
+      - if order.contract_signed? && order.contract_signed_date.present?
         .flex{ data: { tooltip: "#{tm(Order, :contract_signed_date)}: #{small_date(order.contract_signed_date)}" } }= ph_icon(:calendar, 'text-muted flex')
 
   %td.edit-cell-data= render partial: 'orders/order_amount_cell', locals: { order: order }

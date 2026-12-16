@@ -100,30 +100,57 @@ class OrdersController < ApplicationController
     client_card_id = params.dig(:order_contract, :client_card_id) || params[:client_card_id]
     client_card = order.client.client_cards.find(client_card_id)
 
-    template = Sablon.template(Rails.root.join("public/templates/order_contract.docx").to_s)
+    contract_date = order.contract_signed_date.present? ? date_to_russian(order.contract_signed_date) : date_to_russian(order.created_at)
 
-    contract_date = order.contract_signed_date.present? ? date_to_russian(order&.contract_signed_date) : date_to_russian(order&.created_at)
-    order_amount = amount_with_words(order&.order_amount)
-    order_prepayment_amount = order.financial_operation.prepayment ? amount_with_words(order.financial_operation.prepayment&.amount) : nil
+    tax_percent = 22
+    contracting_percent = 70
 
+    order_amount = order.order_amount || 0
+    order_amount_tax = order_amount * tax_percent / 100
+    order_amount_contracting = order_amount * contracting_percent / 100
+    order_amount_contracting_tax = order_amount_contracting * tax_percent / 100
+
+    order_prepayment_amount = order.financial_operation&.prepayment&.amount || 0
+    order_prepayment_amount_tax = order_prepayment_amount * tax_percent / 100
+    order_prepayment_amount_contracting = order_amount_contracting
+    order_prepayment_amount_contracting_tax = order_prepayment_amount_contracting * tax_percent / 100
 
     context = {
       order: order,
       contract_date: contract_date,
       client_card: client_card,
-      order_amount: order_amount,
-      order_prepayment_amount: order_prepayment_amount
+      tax_percent: tax_percent,
+      order_amount: amount_with_words(order_amount),
+      order_amount_tax: amount_with_words(order_amount_tax),
+      order_amount_contracting: amount_with_words(order_amount_contracting),
+      order_prepayment_amount: amount_with_words(order_prepayment_amount),
+      order_prepayment_amount_tax: amount_with_words(order_prepayment_amount_tax),
+      order_prepayment_amount_contracting: amount_with_words(order_prepayment_amount_contracting),
+      order_prepayment_amount_contracting_tax: amount_with_words(order_prepayment_amount_contracting_tax)
     }
+
+    if order.cashless? || order.cash?
+      template = Sablon.template(Rails.root.join("public/templates/order_contract.docx").to_s)
+      document_name = "Договор_#{client_card.last_name}_#{order.order_number}.docx"
+
+    elsif order.cashless_purchase_and_sale?
+      template = Sablon.template(Rails.root.join("public/templates/order_contract_purchase_and_sale.docx").to_s)
+      document_name = "Договор_#{client_card.last_name}_#{order.order_number}.docx"
+
+    elsif order.cashless_contracting?
+      template = Sablon.template(Rails.root.join("public/templates/order_contract_contracting.docx").to_s)
+      document_name = "Договор_#{client_card.last_name}_#{order.order_number}.docx"
+    end
 
     Tempfile.create(["Договор_#{order.id}_", ".docx"], Rails.root.join("tmp")) do |file|
       file.close
 
       template.render_to_file(file.path, context)
 
-      send_data File.binread(file.path), filename: "Договор_#{client_card.last_name}_#{order.order_number}.docx", type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", disposition: "attachment"
+      send_data File.binread(file.path), filename: document_name, type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", disposition: "attachment"
     end
   end
-  
+
   private
 
   def order_params

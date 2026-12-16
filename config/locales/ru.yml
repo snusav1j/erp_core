@@ -470,6 +470,8 @@ ru:
 
         order_types:
           cashless: Безнал
+          cashless_purchase_and_sale: Безнал К-П
+          cashless_contracting: Безнал подряда
           cash: Нал
 
         payment_statuses:
@@ -664,6 +666,16 @@ ru:
         title: Карточки клиентов
         title_single: Карточка клиента
         client_cards: Карточки клиента
+        inn: ИНН
+        kpp: КПП
+        bik: БИК
+        city: Город
+        checking_account: Р/С
+        correspondent_account: К/С
+        director_full_name: ФИО директора
+        director_first_name: Имя директора
+        director_last_name: Фамилия директора
+        director_middle_name: Отчество директора
         id: ID
         full_name: ФИО
         client_id: Клиент
@@ -672,8 +684,10 @@ ru:
         first_name: Имя
         last_name: Фамилия
         middle_name: Отчество
-        address: Адрес
+        address: Юр. дрес
         phone: Телефон
+
+
 
         set_main: Выбрать как основную
         main: Основная

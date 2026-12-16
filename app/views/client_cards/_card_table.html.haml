@@ -9,7 +9,37 @@
       %td.bg-default
         %strong= tm(ClientCard, :client_type_id)
       %td= client_card.client_type&.name
-      
+
+    %tr
+      %td.bg-default
+        %strong= tm(ClientCard, :inn)
+      %td= client_card.inn
+
+    %tr
+      %td.bg-default
+        %strong= tm(ClientCard, :kpp)
+      %td= client_card.kpp
+
+    %tr
+      %td.bg-default
+        %strong= tm(ClientCard, :bik)
+      %td= client_card.bik
+
+    %tr
+      %td.bg-default
+        %strong= tm(ClientCard, :checking_account)
+      %td= client_card.checking_account
+
+    %tr
+      %td.bg-default
+        %strong= tm(ClientCard, :correspondent_account)
+      %td= client_card.correspondent_account
+
+    %tr
+      %td.bg-default
+        %strong= tm(ClientCard, :director_full_name)
+      %td= client_card.director_full_name
+
     %tr
       %td.bg-default
         %strong= tm(ClientCard, :phone)
@@ -19,3 +49,8 @@
       %td.bg-default
         %strong= tm(ClientCard, :address)
       %td= client_card.address
+
+    %tr
+      %td.bg-default
+        %strong= tm(ClientCard, :city)
+      %td= client_card.city

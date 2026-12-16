@@ -1,8 +1,7 @@
 - if client_card.present?
-  .client-card-controls
+  .client-card-controls{ style: "margin-bottom: 5px;" }
     %strong.text-muted= "#{tm(ClientCard, :title_single)}:"
     = client_card.short_full_name
-    = client_card.main?
 
     = link_to edit_modal_client_cards_path(id: client_card.id), class: 'text-default', data: { tooltip: tm(ClientCard, :edit) }, remote: true do
       = ph_bold_icon(:pencil, 'text-primary')

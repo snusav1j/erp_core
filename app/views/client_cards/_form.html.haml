@@ -10,6 +10,18 @@
             %span.add-reference.flex
               = ph_bold_icon(:plus, 'text-primary')
         = f.input :client_type_id, as: :select, label: false, collection: ClientType.all.map { |ct| [ct.name, ct.id] }, required: false
+    .row
+      .col-md-4
+        = f.input :inn
+      .col-md-4
+        = f.input :kpp
+      .col-md-4
+        = f.input :bik
+    .row
+      .col-md-6
+        = f.input :checking_account
+      .col-md-6
+        = f.input :correspondent_account
     %br
     .row
       .col-md-4
@@ -19,7 +31,17 @@
       .col-md-4
         = f.input :middle_name
     .row
-      .col-md-6
+      .col-md-4
+        = f.input :director_last_name
+      .col-md-4
+        = f.input :director_first_name
+      .col-md-4
+        = f.input :director_middle_name
+    %br
+    .row
+      .col-md-4
         = f.input :address
-      .col-md-6
+      .col-md-4
+        = f.input :city
+      .col-md-4
         = f.input :phone
