@@ -29,7 +29,7 @@
             - if !hide_order_info
               %td
 
-                = link_to "#{tm(Order, :title_single)} №#{allocation.order.get_order_number}", order_path(allocation.order)
+                = link_to "#{tm(Order, :title_single)} №#{allocation.order.get_order_number}", order_path(allocation.order), class: 'remote-link'
               %td
                 - client = allocation.order.client
                 = client.name
