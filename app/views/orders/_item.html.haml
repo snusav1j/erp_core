@@ -31,6 +31,7 @@
     - else
       .text-muted.text-center= ph_icon(:minus)
 
+  %td= order.complexity
   %td.edit-cell-data
     = small_date(order.estimated_date)
     - if order.estimated_date.present?
