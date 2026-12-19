@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_16_145742) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_19_153705) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -110,6 +110,17 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_16_145742) do
     t.index ["source_type", "source_id"], name: "index_financial_operations_on_source"
   end
 
+  create_table "order_complexity_allocations", force: :cascade do |t|
+    t.bigint "order_id", null: false
+    t.date "allocation_date", null: false
+    t.integer "complexity", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["allocation_date"], name: "index_order_complexity_allocations_on_allocation_date"
+    t.index ["order_id", "allocation_date"], name: "index_order_complexity_allocations_on_order_and_date", unique: true
+    t.index ["order_id"], name: "index_order_complexity_allocations_on_order_id"
+  end
+
   create_table "orders", force: :cascade do |t|
     t.integer "order_status", null: false
     t.bigint "client_id", null: false
@@ -126,6 +137,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_16_145742) do
     t.date "final_date"
     t.datetime "contract_signed_date"
     t.bigint "manager_id"
+    t.integer "complexity"
+    t.integer "complexity_type", default: 0, null: false
     t.index ["client_id"], name: "index_orders_on_client_id"
     t.index ["manager_id"], name: "index_orders_on_manager_id"
   end
@@ -272,6 +285,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_16_145742) do
   add_foreign_key "client_cards", "clients"
   add_foreign_key "clients", "users", column: "manager_id"
   add_foreign_key "financial_operation_payments", "financial_operations"
+  add_foreign_key "order_complexity_allocations", "orders"
   add_foreign_key "orders", "clients"
   add_foreign_key "orders", "users", column: "manager_id"
   add_foreign_key "products", "units"

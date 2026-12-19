@@ -52,12 +52,20 @@
             %span= @order.order_amount
 
           %br
+          -# .align-center
+          -#   %span.text-muted= "#{tm(Order, :complexity)}:"
+          -#   %span= @order.complexity
+          .order-complexity
+            = render partial: '/order_complexity_allocations/table', locals: { grouped_allocations: @order.complexity_allocations.get_grouped, hide_order_info: true, order: @order }
+          %br
 
           .align-center
             %span.text-muted= "#{tm(Order, :estimated_date)}:"
             %span.align-center
-              - if @order.estimated_date
+              - if @order.estimated_date.present?
                 = small_date(@order.estimated_date)
+                = link_to move_order_estimated_date_modal_order_complexity_allocations_path(id: @order.id, from_order: true), class: 'btn btn-sm btn-warning', remote: true, data: { tooltip: tm(Order, :move_order_estimated_date) } do
+                  = ph_icon(:calendar_dots)
               - else
                 = ph_icon(:minus, 'text-center text-muted flex')
           .align-center
@@ -74,10 +82,12 @@
                 = small_date(@order.final_date)
               - else
                 = ph_icon(:minus, 'text-center text-muted flex')
-        
+      
+      .flex-column
         .order-files
           = render partial: '/attachments/table', locals: { source: @order, attachments: @order.attachments, edit: true }
-      
+
+
         - if @order.financial_operation.present?
           .order-payments
             .align-center{ style: "margin-bottom: 5px;" }= tm(FinancialOperation, :title_single)

@@ -174,6 +174,7 @@ ru:
     cancel: Отмена
     only_latin: Только латинские буквы A-Z
     close: Закрыть
+    move: Перенести
     paid: Оплачено
     payment: Платеж
     update: Обновить
@@ -313,13 +314,14 @@ ru:
       supplier: Поставщики
       version: История изменений
       user_setting: Настройки пользователя
-      client: Клиент
+      client: Клиенты
       client_type: Тип клиента
       order: Заказы
       product: Товары
       unit: Единицы измерения
       warehouse_stock: Остатки на складах
       stock_movement: Движения складов
+      order_complexity_allocation: Загруженность заказов
     attributes:
       task:
         statuses:
@@ -429,6 +431,13 @@ ru:
         event_destroy_record: Удалил запись
         records_changed_length: 'Изменено колонок: %{changed_length}'
         item_id: ID объекта
+      order_complexity_allocation:
+        title: Загруженность
+        title_single: Распределение сложности заказа
+        allocation_date: Дата
+        order: Заказ
+        order_id: ID заказа
+        complexity: Сложность
       order:
         title: Заказы
         title_single: Заказ
@@ -447,12 +456,18 @@ ru:
         measurement_required: Требуется замер
         calculation_required: Требуется расчет
         estimated_date: Ориентировочная дата
+        calculate_estimated_date: Подобрать ориентировочную дату
         work_start_date: Дата отдачи в работу
         final_date: Окончательная дата
         take_in_work: Взять заказ в работу
         manager_id: Менеджер
         manager: Менеджер
         contract_signed_date: Дата подписания
+        complexity: Сложность
+        max_complexity: Макс. сложность
+        move_order_estimated_date: Изменить ориентировочную дату
+        complexity_missing: Отсутствует сложность заказа
+        complexity_type: Тип сложности
 
         order_statuses:
           preliminary_calculation: Предварительный расчет
@@ -473,13 +488,16 @@ ru:
           cashless_purchase_and_sale: Безнал К-П
           cashless_contracting: Безнал подряда
           cash: Нал
-
+        complexity_types:
+          standart: Обычный
+          complex: Сложный
         payment_statuses:
           unpaid: Не оплачен
           partially_paid: Частично оплачен
           paid: Оплачен
 
         order_created: Заказ создан
+        order_estimated_dater_calculated: "Ориентировочная дата подобрана %{estimated_date}"
         order_updated: Заказ обновлен
         order_destroyed: Заказ удален
         order_in_work: Заказ взят в работу

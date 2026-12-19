@@ -1,10 +1,12 @@
 class Order < ApplicationRecord
   belongs_to :client
   belongs_to :manager, class_name: 'User', foreign_key: :manager_id, optional: true
-
-  has_many :attachments, as: :source, dependent: :destroy
+  
   has_one :financial_operation, as: :source, dependent: :restrict_with_error
 
+  has_many :attachments, as: :source, dependent: :destroy
+  has_many :complexity_allocations, class_name: "OrderComplexityAllocation", dependent: :delete_all
+  
   enum :order_status, {
     preliminary_calculation: 0,
     calculation: 1,
@@ -30,6 +32,11 @@ class Order < ApplicationRecord
     paid: 2
   }
 
+  enum :complexity_type, {
+    standart: 0,
+    complex: 1
+  }
+
   # validates :order_number, uniqueness: true
   validates :order_type, presence: true
   validates :client_id, presence: true
@@ -47,6 +54,57 @@ class Order < ApplicationRecord
   EDIT_TYPE_ESTIMATED_DATE = 'estimated_date'
   EDIT_TYPE_WORK_START_DATE = 'work_start_date'
   EDIT_TYPE_FINAL_DATE = 'final_date'
+
+  COMPLEXITY_MAX_DAILY_LOAD = 100
+  COMPLEXITY_RESERVED_PERCENT = 20
+  COMPLEXITY_STATUSES = [:contract_signed, :in_work, :in_production]
+
+  def self.complexity_daily_capacity
+    (COMPLEXITY_MAX_DAILY_LOAD * (100 - COMPLEXITY_RESERVED_PERCENT) / 100.0).floor
+  end
+
+  def get_order_number
+    self&.order_number || self.id
+  end
+
+  def calculate_estimated_date!
+    return false unless Order::COMPLEXITY_STATUSES.include?(self.order_status.to_sym)
+    return false if self.complexity.to_i <= 0
+
+    Order.transaction do
+      Order.lock.order(:id).load
+
+      self.complexity_allocations.delete_all
+
+      daily_load = OrderComplexityAllocation.group(:allocation_date).sum(:complexity)
+
+      last_allocation_date = OrderComplexityAllocation.allocate_order!(
+        order: self,
+        start_date: Date.current + 1,
+        daily_load: daily_load
+      )
+
+      self.update!(estimated_date: last_allocation_date)
+    end
+
+    true
+  end
+
+  def move_estimated_date!(new_date)
+    new_date = new_date.to_date
+
+    return false unless self.estimated_date.present?
+    return false if new_date == self.estimated_date
+
+    if new_date < self.estimated_date
+      return self.update(estimated_date: new_date)
+    end
+
+    OrderComplexityAllocation.recalculate_complexity_schedule!(
+      fixed_order: self,
+      fixed_date: new_date
+    )
+  end
 
   def measurement_confirmed?
     self.measurement_confirmed == true

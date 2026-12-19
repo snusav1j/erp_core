@@ -9,11 +9,10 @@
   %td= financial_operation.source_type_name
   %td
     - if financial_operation.order?
-      = financial_operation.source.order_number
-
+      = financial_operation.source&.order_number
   %td
     - if financial_operation.order?
-      = financial_operation.source.client.main_client_card.full_name
+      = financial_operation.source&.client&.main_client_card&.full_name
       
   %td= financial_operation.amount
   %td= financial_operation.paid_amount

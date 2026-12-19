@@ -1,0 +1,12 @@
+<% if @success %>
+  <% if @from_order.present? %>
+    $('.content-body').html("<%= j render template: '/orders/show', formats: [:html] %>");
+    $("tr.order-row[data-order-id='<%= @order.id %>']").replaceWith("<%= j render partial: '/orders/item', locals: { order: @order } %>");
+  <% else %>
+    $('#order-complexity-allocations-table').html("<%= j render partial: '/order_complexity_allocations/table', locals: { grouped_allocations: @grouped_allocations } %>");
+  <% end %>
+  toastr.primary({description: "<%= tm(Order, :order_estimated_dater_calculated, estimated_date: small_date(@order.estimated_date)) %>", life_time: 3500})
+  $('#move-order-estimated-date-modal').modal('hide');
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

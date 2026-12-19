@@ -1,5 +1,10 @@
 %tr.order-row{ data: { order_id: order.id } }
   %td.text-center.text-muted= order.id
+  %td
+    - if order.complex?
+      .color-badge-danger.color-badge{ data: { tooltip: tm(Order, "complexity_types.#{order.complexity_type}") } }=ph_icon(:warning_octagon)
+    - else
+      .color-badge-default.color-badge{ data: { tooltip: tm(Order, "complexity_types.#{order.complexity_type}") } }=ph_icon(:leaf)
   %td.edit-cell-data= render partial: 'orders/order_number_cell', locals: { order: order }
   %td= order.client.name
   %td= tm(Order, "order_types.#{order.order_type}")
@@ -28,7 +33,10 @@
 
   %td.edit-cell-data
     = small_date(order.estimated_date)
-    - if order.can_set_estimated_date?
+    - if order.estimated_date.present?
+      = link_to move_order_estimated_date_modal_order_complexity_allocations_path(id: order.id, from_order: true), class: 'text-warning edit-cell-data-btn', remote: true, data: { tooltip: tm(Order, :move_order_estimated_date) } do
+        = ph_icon(:calendar_dots)
+    - if order.can_set_estimated_date? && !order.estimated_date.present?
       = link_to edit_modal_orders_path(id: order.id, edit_type: Order::EDIT_TYPE_ESTIMATED_DATE), class: 'text-primary text-center edit-cell-data-btn', remote: true do
         = ph_bold_icon(:pencil_simple)
     - else

@@ -74,6 +74,31 @@ class OrdersController < ApplicationController
     respond_to :js
   end
 
+  def calculate_estimated_date
+    @order = Order.find(params[:id])
+    @calculated = @order.calculate_estimated_date! if !@order.complex?
+  end
+
+  def change_estimated_date
+    @order = Order.find(params[:id])
+    new_estimated_date = params[:order][:estimated_date]
+
+    @updated = @order.update(estimated_date: new_estimated_date)
+
+    if @updated
+      OrderComplexityAllocation.recalculate_complexity_schedule!
+      @order.reload
+    else
+      flash.now[:danger] = { description: @order.errors.full_messages.join(', ') }
+    end
+
+    respond_to :js
+  rescue StandardError => e
+    flash.now[:danger] = { description: e.message }
+    @updated = false
+    respond_to :js
+  end
+
   def update_attribute
     @order = current_company.orders.find(params[:id])
     @attribute = params[:attribute]
@@ -154,7 +179,7 @@ class OrdersController < ApplicationController
   private
 
   def order_params
-    params.require(:order).permit(:order_status, :client_id, :order_type, :payment_status, :order_number, :order_amount, :estimated_date, :work_start_date, :final_date)
+    params.require(:order).permit(:order_status, :client_id, :order_type, :payment_status, :order_number, :order_amount, :estimated_date, :work_start_date, :final_date, :complexity, :complexity_type)
   end
 
 end

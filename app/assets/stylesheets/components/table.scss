@@ -104,13 +104,13 @@ table.table {
     }
   }
 
-  tbody tr:hover {
+  tbody tr:not(.dop-title):hover {
     td {
       background: color-mix(in srgb, var(--surface-color) 50%, var(--background-color));
     }
   }
 
-  tbody tr.nested-tr:hover {
+  tbody tr.nested-tr:not(.dop-title):hover {
     td {
       background: color-mix(in srgb, var(--surface-color) 100%, var(--surface-color));
     }
@@ -304,4 +304,13 @@ td:has(> .popup-btn) {
 
 div:has(> .table-responsive) {
   max-width: fit-content;
+}
+.dop-title {
+  td{
+    padding: 2px 8px !important;
+    background: var(--surface-color-active);
+    *{
+      color: color-mix(in srgb, var(--text-color) 60%, var(--text-color-muted));
+    }
+  }
 }

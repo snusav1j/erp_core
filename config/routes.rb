@@ -25,6 +25,13 @@ Rails.application.routes.draw do
     end
   end
   
+  resources :order_complexity_allocations do
+    collection do
+      get :move_order_estimated_date_modal
+      patch :move_order_estimated_date
+    end
+  end
+  
   resources :orders do
     collection do
       get :new_modal
@@ -36,7 +43,9 @@ Rails.application.routes.draw do
       get :download_order_contract_modal
     end
     member do
+      get :calculate_estimated_date
       get :download_order_contract
+      patch :change_estimated_date
     end
   end
     

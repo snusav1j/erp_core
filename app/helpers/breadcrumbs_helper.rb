@@ -67,6 +67,9 @@ module BreadcrumbsHelper
     "warehouse_stocks" => {
       parents: ["warehouses"]
     },
+    "order_complexity_allocations" => {
+      parents: ["order"]
+    },
     "orders" => {
       field: [:client, :name],
       parents: ["clients"]
