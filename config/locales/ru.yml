@@ -536,7 +536,7 @@ ru:
         placeholder: Сборочный цех
         initial_name: Основной цех
         prompt: Выберите цех
-        change_warning: При смене цеха прежняя загрузка освободится. Выберите дату заново после сохранения.
+        change_warning: При смене цеха прежняя загрузка освободится. Выберите дату заново после сохранения
         max_daily_load: Макс. сложность в день
         reserved_percent: Резерв, %
         daily_capacity: Доступно в день
@@ -571,7 +571,7 @@ ru:
         production_area: Цех
         production_area_id: Цех
         estimated_date: Ориентировочная дата
-        calculate_estimated_date: Подобрать ориентировочную дату
+        calculate_estimated_date: Подобрать ориент. дату
         work_start_date: Дата отдачи в работу
         final_date: Окончательная дата
         take_in_work: Взять заказ в работу
@@ -580,7 +580,7 @@ ru:
         contract_signed_date: Дата подписания
         complexity: Сложность
         max_complexity: Макс. сложность
-        move_order_estimated_date: Изменить ориентировочную дату
+        move_order_estimated_date: Изменить ориент. дату
         complexity_missing: Отсутствует сложность заказа
         complexity_type: Тип сложности
 

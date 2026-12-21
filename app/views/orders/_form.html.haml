@@ -16,7 +16,7 @@
         .col-md-12
           = f.input :production_area_id, collection: ProductionArea.order(:name), include_blank: tm(ProductionArea, :prompt), required: true
           - if @order.estimated_date?
-            %small.text-muted= tm(ProductionArea, :change_warning)
+            .text-muted.text-small= tm(ProductionArea, :change_warning)
       .row-start
         .col-md-6
           = f.input :complexity_type, collection: Order.complexity_types.keys.map { |name| [tm(Order, "complexity_types.#{name}"), name] }, include_blank: false, disabled: @order.estimated_date.present?
