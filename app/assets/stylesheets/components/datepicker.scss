@@ -1,0 +1,64 @@
+body .flatpickr-calendar {
+  font-family: inherit;
+  background: var(--background-color);
+  color: var(--text-color);
+  border-radius: 8px;
+
+  &:not(.inline) {
+    box-sizing: border-box;
+    padding: 10px;
+    width: 328px;
+    max-width: calc(100vw - 24px);
+
+    .flatpickr-months {
+      position: relative;
+    }
+  }
+
+  .flatpickr-rContainer,
+  .flatpickr-days,
+  .dayContainer {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .flatpickr-month,
+  span.flatpickr-weekday,
+  .flatpickr-current-month select {
+    color: inherit;
+  }
+
+  .flatpickr-prev-month,
+  .flatpickr-next-month {
+    fill: currentColor;
+  }
+
+  .flatpickr-day {
+    color: var(--text-color);
+    border-radius: 7px;
+
+    &.prevMonthDay,
+    &.nextMonthDay,
+    &.flatpickr-disabled {
+      color: var(--text-color-disabled);
+    }
+
+    &.today {
+      border-color: var(--main-color);
+    }
+
+    &:not(.flatpickr-disabled):hover,
+    &:focus-visible,
+    &.selected {
+      background: var(--main-color-lighter);
+      border-color: var(--main-color);
+      color: var(--text-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--main-color);
+      outline-offset: -2px;
+    }
+  }
+}

@@ -1,0 +1,3 @@
+= filter_input :q, t('table_filters.client_query'), placeholder: t('table_filters.search')
+= filter_select :client_type_id, tm(ClientCard, :client_type), ClientType.order(:name).pluck(:name, :id)
+= manager_filter

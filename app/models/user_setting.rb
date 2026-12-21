@@ -1,6 +1,14 @@
 class UserSetting < ApplicationRecord
   belongs_to :user
 
+  def self.save_filters!(user, section, filters)
+    user.with_lock do
+      setting = user.user_setting || user.build_user_setting
+      setting.table_filters[section] = filters
+      setting.save!
+    end
+  end
+
   def set_table_per_page(entity, per_page)
     per_page = per_page.to_i
 

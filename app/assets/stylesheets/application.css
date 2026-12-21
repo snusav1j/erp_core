@@ -29,6 +29,8 @@
  *= require components/image_carousel
  *= require components/table
  *= require components/form_fields
+ *= require components/index_filters
+ *= require components/datepicker
  *= require components/popup
  
  *= require pages/users

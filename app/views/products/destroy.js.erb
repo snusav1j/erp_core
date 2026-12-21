@@ -2,7 +2,7 @@
 <% if @destroyed %>
   $("tr.product-row[data-product-id='<%= @product.id %>']").remove()
 
-  toastr.warning({description: "Товар удален", life_time: 2000})
+  toastr.warning({description: "<%= j tm(Product, :product_destroyed) %>", life_time: 2000})
 <% else %>
   <%= toastr_flash() %>
 <% end %>

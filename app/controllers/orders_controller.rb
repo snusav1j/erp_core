@@ -1,8 +1,8 @@
 class OrdersController < ApplicationController
 
-  def index
-    @orders = Order.all.order(created_at: :desc)
-  end
+  include FilteredIndex
+
+  FILTER_KEYS = %i[q order_status payment_status production_area_id manager_id].freeze
 
   def show
     @order = Order.find(params[:id])
@@ -55,7 +55,11 @@ class OrdersController < ApplicationController
 
   def update
     @order = Order.find(params[:id])
-    @updated = update_with_toastr(@order, order_params)
+    @order.with_lock do
+      attributes = order_params
+      attributes = attributes.except(:complexity, :complexity_type) if @order.estimated_date?
+      @updated = update_with_toastr(@order, attributes)
+    end
 
     @orders = Order.all if @updated
     respond_to :js
@@ -71,31 +75,6 @@ class OrdersController < ApplicationController
 
   def download_order_contract_modal
     @order = Order.find(params[:id])
-    respond_to :js
-  end
-
-  def calculate_estimated_date
-    @order = Order.find(params[:id])
-    @calculated = @order.calculate_estimated_date! if !@order.complex?
-  end
-
-  def change_estimated_date
-    @order = Order.find(params[:id])
-    new_estimated_date = params[:order][:estimated_date]
-
-    @updated = @order.update(estimated_date: new_estimated_date)
-
-    if @updated
-      OrderComplexityAllocation.recalculate_complexity_schedule!
-      @order.reload
-    else
-      flash.now[:danger] = { description: @order.errors.full_messages.join(', ') }
-    end
-
-    respond_to :js
-  rescue StandardError => e
-    flash.now[:danger] = { description: e.message }
-    @updated = false
     respond_to :js
   end
 
@@ -156,18 +135,14 @@ class OrdersController < ApplicationController
 
     if order.cashless? || order.cash?
       template = Sablon.template(Rails.root.join("public/templates/order_contract.docx").to_s)
-      document_name = "Договор_#{client_card.last_name}_#{order.order_number}.docx"
-
     elsif order.cashless_purchase_and_sale?
       template = Sablon.template(Rails.root.join("public/templates/order_contract_purchase_and_sale.docx").to_s)
-      document_name = "Договор_#{client_card.last_name}_#{order.order_number}.docx"
-
     elsif order.cashless_contracting?
       template = Sablon.template(Rails.root.join("public/templates/order_contract_contracting.docx").to_s)
-      document_name = "Договор_#{client_card.last_name}_#{order.order_number}.docx"
     end
 
-    Tempfile.create(["Договор_#{order.id}_", ".docx"], Rails.root.join("tmp")) do |file|
+    document_name = I18n.t('order_contract.filename', surname: client_card.last_name, number: order.order_number)
+    Tempfile.create(["contract_#{order.id}_", ".docx"], Rails.root.join("tmp")) do |file|
       file.close
 
       template.render_to_file(file.path, context)
@@ -178,8 +153,14 @@ class OrdersController < ApplicationController
 
   private
 
+  def filtered_records
+    orders = Order.where(@filters.except('q'))
+    orders = orders.matching_reference(search_pattern) if @filters['q']
+    orders.includes(:production_area, :client, :manager).order(created_at: :desc)
+  end
+
   def order_params
-    params.require(:order).permit(:order_status, :client_id, :order_type, :payment_status, :order_number, :order_amount, :estimated_date, :work_start_date, :final_date, :complexity, :complexity_type)
+    params.require(:order).permit(:order_status, :client_id, :order_type, :payment_status, :order_number, :order_amount, :production_area_id, :work_start_date, :final_date, :complexity, :complexity_type)
   end
 
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_19_153705) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_21_160000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -113,7 +113,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_19_153705) do
   create_table "order_complexity_allocations", force: :cascade do |t|
     t.bigint "order_id", null: false
     t.date "allocation_date", null: false
-    t.integer "complexity", null: false
+    t.decimal "complexity", precision: 12, scale: 2, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["allocation_date"], name: "index_order_complexity_allocations_on_allocation_date"
@@ -137,10 +137,22 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_19_153705) do
     t.date "final_date"
     t.datetime "contract_signed_date"
     t.bigint "manager_id"
-    t.integer "complexity"
+    t.decimal "complexity", precision: 12, scale: 2
     t.integer "complexity_type", default: 0, null: false
+    t.bigint "production_area_id", null: false
     t.index ["client_id"], name: "index_orders_on_client_id"
     t.index ["manager_id"], name: "index_orders_on_manager_id"
+    t.index ["production_area_id"], name: "index_orders_on_production_area_id"
+  end
+
+  create_table "production_areas", force: :cascade do |t|
+    t.string "name", null: false
+    t.decimal "max_daily_load", precision: 12, scale: 2, default: "100.0", null: false
+    t.integer "reserved_percent", default: 20, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_production_areas_on_name", unique: true
+    t.check_constraint "reserved_percent >= 0 AND reserved_percent <= 99 AND (max_daily_load * (100 - reserved_percent)::numeric) >= 1::numeric", name: "production_areas_positive_capacity"
   end
 
   create_table "products", force: :cascade do |t|
@@ -230,6 +242,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_19_153705) do
     t.jsonb "table_per_page", default: {}
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "table_filters", default: {}, null: false
     t.index ["user_id"], name: "index_user_settings_on_user_id"
   end
 
@@ -287,6 +300,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_19_153705) do
   add_foreign_key "financial_operation_payments", "financial_operations"
   add_foreign_key "order_complexity_allocations", "orders"
   add_foreign_key "orders", "clients"
+  add_foreign_key "orders", "production_areas"
   add_foreign_key "orders", "users", column: "manager_id"
   add_foreign_key "products", "units"
   add_foreign_key "stock_movements", "products"

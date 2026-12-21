@@ -7,7 +7,7 @@
             = ph_icon(:caret_left, 'text-default')
           .page-icon= ph_duotone_icon(:identification_card, 'text-primary')
           = tm(Client, :title)
-        %span.content-box-header-count.text-muted= @clients.length > 0 ? @clients.length : ''
+        %span.content-box-header-count.text-muted#filtered-count= @records.size
       = render_breadcrumbs
 
     .btn-group
@@ -15,7 +15,8 @@
         = ph_icon(:plus)
 
   .content-box-body
-    #clients-table= render partial: '/clients/table', locals: { clients: @clients }
+    .filtered-index{ id: "#{controller_name}-index", data: { url: url_for(action: :index, only_path: true) } }
+      = render 'shared/filtered_index'
 
 #client-modal-outer
 

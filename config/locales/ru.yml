@@ -1,4 +1,70 @@
 ru:
+  user_mailer:
+    reset_password:
+      greeting: "Здравствуйте, %{email}!"
+      requested: Вы запросили восстановление пароля.
+      action: Восстановить пароль
+      ignore: Если вы не запрашивали восстановление пароля, просто проигнорируйте это письмо.
+
+  table_filters:
+    client_query: Клиент, ФИО или телефон
+    order_query: Заказ, договор или клиент
+    area_name: Название цеха
+    area_filter: Фильтр по цеху
+    all_areas: Все цеха
+    min_amount: Сумма от
+    max_amount: Сумма до
+    search: Поиск...
+    apply: Применить
+    empty: Записей пока нет.
+    no_results: Ничего не найдено. Измените или сбросьте фильтры.
+
+  schedule:
+    order_title: "Заказ №%{number} - сложность %{complexity}"
+    order_number: "Заказ №%{number}"
+    area_capacity: "%{area} - лимит %{capacity} в день"
+    available: Свободно
+    partial: Есть заказы
+    full: Занято
+    own_days: Дни этого заказа можно выбрать повторно
+    selected: Выбрано
+    automatic: Выбрано автоматически
+    current_load: Текущая загрузка на выбранную дату
+    excluding_order: Без учета текущего заказа
+    no_other_orders: Других заказов нет
+    remaining: "Свободно %{amount}"
+    allocation: "Распределение заказа №%{number}"
+    add: Добавится
+    result: Станет
+    add_area: Добавьте цех для планирования
+    capacity: "Доступно %{capacity} из %{maximum} в день - Резерв %{reserve}%"
+    empty: Нет запланированных заказов
+
+  javascript:
+    loading: Загрузка...
+    filename_required: Введите имя файла
+    filter_failed: Не удалось применить фильтры. Повторите попытку.
+    refresh_failed: Не удалось обновить таблицу.
+    preview_failed: Не удалось получить загрузку. Попробуйте еще раз.
+    calendar_failed: Не удалось загрузить календарь. Обновите страницу.
+    save_failed: Не удалось сохранить дату. Повторите попытку.
+    load: "Занято %{used}/%{capacity}"
+    load_with_order: "Занято %{used}/%{capacity}, из них этот заказ - %{own}"
+
+  order_contract:
+    filename: "Договор_%{surname}_%{number}.docx"
+    download_title: "Скачать договор №%{number} от %{date}"
+
+  product_import:
+    file: Файл Excel
+    file_required: Загрузите файл Excel формата .xlsx
+    warehouse_required: Выберите склад
+    unit_required: "Строка %{row}: не указана единица измерения"
+    row_error: "Строка %{row} (%{article}): %{message}"
+    duplicate: ошибка создания записи
+    file_error: "Ошибка обработки файла: %{message}"
+    created: "Создано товаров: %{total}"
+
   task_mailer:
     hello: "Здравствуйте, %{name}!"
     deadline: "Срок: %{deadline}"
@@ -13,12 +79,29 @@ ru:
       subject: "Задача завершена: %{title}"
       body: "Задача «%{title}» завершена."
   helpers:
+    contract_amount:
+      rubles: [рубль, рубля, рублей]
+      formatted: "%{amount} (%{words}) %{currency} %{fraction} копеек"
     compact_duration:
       day_short: д
       hour_short: ч
       minute_short: мин
       second_short: сек
   model_errors:
+    attachment:
+      duplicate_measurement: Для этого источника уже существует файл замера
+    order:
+      below_paid: "не может быть меньше уже оплаченной суммы (%{paid})"
+    production_area:
+      zero_capacity: После вычета резерва должно оставаться не менее 0,01 единицы сложности
+      below_peak: "Уже запланировано до %{peak} единиц в день"
+    schedule:
+      ineligible: Заказ не участвует в распределении сложности
+      missing_complexity: Укажите положительную сложность заказа
+      manual_only: Для сложного заказа выберите дату вручную
+      past: Выберите сегодня или более позднюю дату
+      full: На выбранную дату нет свободной загрузки
+      stale: Загрузка изменилась. Выберите дату повторно
     financial_operation_payment:
       amount_exceeds_remaining: платежа превышает сумму договора
     
@@ -89,6 +172,10 @@ ru:
       new: Новый клиент
       show: Просмотр клиента
 
+    production_areas:
+      new: Новый цех
+      edit: Редактировать цех
+      index: Цеха
     client_types:
       edit: Редактировать тип клиента
       new: Новый тип клиента
@@ -316,6 +403,7 @@ ru:
       user_setting: Настройки пользователя
       client: Клиенты
       client_type: Тип клиента
+      production_area: Цех
       order: Заказы
       product: Товары
       unit: Единицы измерения
@@ -431,6 +519,21 @@ ru:
         event_destroy_record: Удалил запись
         records_changed_length: 'Изменено колонок: %{changed_length}'
         item_id: ID объекта
+      production_area:
+        title: Цеха
+        id: ID
+        name: Название
+        placeholder: Сборочный цех
+        initial_name: Основной цех
+        prompt: Выберите цех
+        change_warning: При смене цеха прежняя загрузка освободится. Выберите дату заново после сохранения.
+        max_daily_load: Макс. сложность в день
+        reserved_percent: Резерв, %
+        daily_capacity: Доступно в день
+        new: Новый цех
+        production_area_created: Цех создан
+        production_area_updated: Цех обновлен
+        production_area_destroyed: Цех удален
       order_complexity_allocation:
         title: Загруженность
         title_single: Распределение сложности заказа
@@ -455,6 +558,8 @@ ru:
         order_number: № договора
         measurement_required: Требуется замер
         calculation_required: Требуется расчет
+        production_area: Цех
+        production_area_id: Цех
         estimated_date: Ориентировочная дата
         calculate_estimated_date: Подобрать ориентировочную дату
         work_start_date: Дата отдачи в работу
@@ -532,12 +637,13 @@ ru:
         destroy: Удалить файл
         
         attachment_created: Файл добавлен
-        attachment_updated: Файл обновлён
-        attachment_destroyed: Файл удалён
+        attachment_updated: Файл обновлен
+        attachment_destroyed: Файл удален
 
         document_type_name_measurement: Замер
         document_type_name_calculation: Расчет
       financial_operation:
+        basis: Основание
         title: Финансовые операции
         title_single: Финансовая операция
         financial_operations: Финансовые операции
@@ -856,8 +962,8 @@ ru:
         less_than: должно быть меньше %{count}
         less_than_or_equal_to: должно быть меньше или равно %{count}
         other_than: не должно быть равно %{count}
-        odd: должно быть нечётным
-        even: должно быть чётным
+        odd: должно быть нечетным
+        even: должно быть четным
         in: имеет недопустимое значение
         inclusion: имеет недопустимое значение
         exclusion: зарезервировано
@@ -898,13 +1004,13 @@ ru:
             has_one: "Невозможно удалить заказ, так как с ним связана финансовая операция"
   devise:
     confirmations:
-      confirmed: Ваш адрес электронной почты успешно подтверждён.
+      confirmed: Ваш адрес электронной почты успешно подтвержден.
       send_instructions: Вы получите письмо с инструкциями по подтверждению адреса электронной почты через несколько минут.
       send_paranoid_instructions: Если ваш адрес электронной почты есть в нашей базе данных, вы получите письмо с инструкциями
         по подтверждению адреса электронной почты через несколько минут.
     failure:
       already_authenticated: Вы уже вошли в систему.
-      inactive: Ваш аккаунт ещё не активирован.
+      inactive: Ваш аккаунт еще не активирован.
       invalid: Неверный %{authentication_keys} или пароль.
       locked: Ваш аккаунт заблокирован.
       last_attempt: У вас осталась одна попытка перед блокировкой аккаунта.
@@ -921,13 +1027,13 @@ ru:
         instruction: Кто-то запросил ссылку для изменения вашего пароля. Вы можете изменить пароль, перейдя по ссылке ниже.
         action: Изменить пароль
         ignore: Если вы не запрашивали изменение пароля, просто проигнорируйте это письмо.
-        password_wont_change: Ваш пароль не изменится, пока вы не перейдёте по ссылке выше и не зададите новый пароль.
+        password_wont_change: Ваш пароль не изменится, пока вы не перейдете по ссылке выше и не зададите новый пароль.
       unlock_instructions:
         subject: Инструкции по разблокировке
       email_changed:
         subject: Электронная почта изменена
       password_change:
-        subject: Пароль изменён
+        subject: Пароль изменен
 
 
     omniauth_callbacks:
@@ -939,19 +1045,19 @@ ru:
       send_instructions: Вы получите письмо с инструкциями по сбросу пароля в течение нескольких минут.
       send_paranoid_instructions: Если ваш адрес электронной почты есть в нашей базе, вы получите ссылку для восстановления
         пароля в течение нескольких минут.
-      updated: Ваш пароль успешно изменён. Вы вошли в систему.
-      updated_not_active: Ваш пароль успешно изменён.
+      updated: Ваш пароль успешно изменен. Вы вошли в систему.
+      updated_not_active: Ваш пароль успешно изменен.
     registrations:
-      destroyed: Пока! Ваш аккаунт успешно удалён. Надеемся увидеть вас снова.
+      destroyed: Пока! Ваш аккаунт успешно удален. Надеемся увидеть вас снова.
       signed_up: Добро пожаловать! Вы успешно зарегистрировались.
-      signed_up_but_inactive: Вы успешно зарегистрировались, но мы не можем войти в систему, так как ваш аккаунт ещё не активирован.
+      signed_up_but_inactive: Вы успешно зарегистрировались, но мы не можем войти в систему, так как ваш аккаунт еще не активирован.
       signed_up_but_locked: Вы успешно зарегистрировались, но мы не можем войти в систему, так как ваш аккаунт заблокирован.
       signed_up_but_unconfirmed: На ваш адрес электронной почты отправлено сообщение с ссылкой для подтверждения. Пожалуйста,
         перейдите по ссылке для активации аккаунта.
       update_needs_confirmation: Вы успешно обновили аккаунт, но необходимо подтвердить новый адрес электронной почты. Проверьте
         почту и перейдите по ссылке для подтверждения.
-      updated: Ваш аккаунт успешно обновлён.
-      updated_but_not_signed_in: Ваш аккаунт успешно обновлён, но так как пароль был изменён, вам нужно войти снова.
+      updated: Ваш аккаунт успешно обновлен.
+      updated_but_not_signed_in: Ваш аккаунт успешно обновлен, но так как пароль был изменен, вам нужно войти снова.
     sessions:
       signed_in: Вход выполнен успешно.
       signed_out: Выход выполнен успешно.
@@ -963,9 +1069,9 @@ ru:
       unlocked: Ваш аккаунт успешно разблокирован. Пожалуйста, войдите в систему.
     errors:
       messages:
-        already_confirmed: уже был подтверждён, попробуйте войти
-        confirmation_period_expired: должен быть подтверждён в течение %{period}, пожалуйста, запросите новый
-        expired: истёк, пожалуйста, запросите новый
+        already_confirmed: уже был подтвержден, попробуйте войти
+        confirmation_period_expired: должен быть подтвержден в течение %{period}, пожалуйста, запросите новый
+        expired: истек, пожалуйста, запросите новый
         not_found: не найден
         not_locked: не был заблокирован
         not_saved:

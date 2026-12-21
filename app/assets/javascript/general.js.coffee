@@ -75,7 +75,16 @@ set_active_sidebar_item = (url, show_loader = false) ->
       active_sidebar_item.find('.sidebar-item-loader').show()
       active_sidebar_item.find('.sidebar-item-icon').hide()
 
+window.destroyFilterSelects = ->
+  $('.index-filters select.custom-select-native').each ->
+    $(this).data('customSelect')?.destroy()
+
 window.initCustomSelects = (pathname = window.location.pathname) ->
+  $('.index-filters select:not(.custom-select-native)').each ->
+    # Restore the server selection even when the browser kept an unsaved form value.
+    this.value = this.querySelector('option[selected]')?.value || ''
+    $(this).customSelect(width: '100%', plainText: true)
+
   # clients
   if pathname == '/clients' || pathname.match(/^\/clients\//)
     $('#filters_client_status_id').customSelect url: '/client_statuses/search_options', loadOnInit: true, search: true
@@ -104,6 +113,7 @@ load_content = (url, push_history = true) ->
       else
         $('#sidebar').remove()
 
+      destroyFilterSelects()
       $('#content').replaceWith(new_content)
 
       actual_url = xhr.responseURL || url
@@ -121,7 +131,7 @@ load_content = (url, push_history = true) ->
         carousel = $(this)
         reset_images_carousel_timer(carousel) unless carousel.data('images-carousel-timer')
 
-      $('.datepicker').datePicker()
+      $('input[type=date], .datepicker').datePicker()
       $('.datetime-picker').datetimePicker()
 
       $('.sidebar-item-loader').hide()
@@ -361,7 +371,7 @@ $(document).ready ->
 
     navigator.clipboard.writeText(text)
 
-    toastr.primary(message: 'Буфер обмена', description: 'Текст скопирован')
+    toastr.primary(message: $('body').data('clipboard'), description: $('body').data('copied'))
 
   $(document).on 'keyup change', 'input[min], input[max]', ->
     value = parseFloat($(this).val())

@@ -1,0 +1,12 @@
+.modal.fade#production-area-modal{ role: 'dialog', aria: { modal: true, labelledby: 'production-area-title' } }
+  .modal-dialog.modal-auto
+    .modal-content
+      .modal-header
+        %h4.modal-title#production-area-title= title
+        %button.close{ "aria-label" => tgm(:close), "data-dismiss" => "modal", "type" => "button" }
+          %span{"aria-hidden" => "true"}= ph_icon('x')
+      .modal-body
+        = render partial: '/production_areas/form'
+      .modal-footer
+        %button.btn.btn-default.pull-left{"data-dismiss" => "modal", :type => "button"}= tgm(:cancel)
+        %button.btn.btn-primary.pull-right{:type => "submit", form: 'production-area-form', data: { disable_with: "#{tgm(:saving)} #{disable_with_icon}".html_safe }}= tgm(:save)

@@ -7,7 +7,7 @@
             = ph_icon(:caret_left, 'text-default')
           .page-icon= ph_duotone_icon(:invoice, 'text-primary')
           = tm(Order, :title)
-        %span.content-box-header-count.text-muted= @orders.length > 0 ? @orders.length : ''
+        %span.content-box-header-count.text-muted#filtered-count= @records.size
       = render_breadcrumbs
 
     .btn-group
@@ -15,7 +15,8 @@
         = ph_icon(:plus)
 
   .content-box-body
-    #orders-table= render partial: '/orders/table', locals: { orders: @orders }
+    .filtered-index{ id: "#{controller_name}-index", data: { url: url_for(action: :index, only_path: true) } }
+      = render 'shared/filtered_index'
 
 #order-modal-outer
 #download-order-contract-modal-outer

@@ -7,10 +7,11 @@
             = ph_icon(:caret_left, 'text-default')
           .page-icon= ph_duotone_icon(:receipt, 'text-primary')
           = tm(FinancialOperation, :title)
-        %span.content-box-header-count.text-muted= @financial_operations.length > 0 ? @financial_operations.length : ''
+        %span.content-box-header-count.text-muted#filtered-count= @records.size
       = render_breadcrumbs
 
   .content-box-body
-    #financial-operations-table= render partial: '/financial_operations/table', locals: { financial_operations: @financial_operations }
+    .filtered-index{ id: "#{controller_name}-index", data: { url: url_for(action: :index, only_path: true) } }
+      = render 'shared/filtered_index'
 
 #financial-operation-payment-modal-outer

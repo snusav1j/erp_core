@@ -1,0 +1,19 @@
+%tr.production-area-row{ data: { production_area_id: production_area.id } }
+  %td.text-center
+    .text-muted= production_area.id
+  %td= production_area.name
+  %td= format_complexity(production_area.max_daily_load)
+  %td= "#{production_area.reserved_percent}%"
+  %td= format_complexity(production_area.daily_capacity)
+
+  %td
+    = popup(id: "production-area-buttons-#{production_area.id}", position: :right, class_name: 'btn btn-sm-flat btn-default') do
+      = link_to edit_modal_production_areas_path(id: production_area.id), class: 'popup-btn text-default', remote: true do
+        = ph_bold_icon(:pencil_simple)
+        = tgm(:edit)
+
+      %hr
+
+      = link_to production_area_path(production_area), method: :delete, class: 'popup-btn text-danger', remote: true, data: { confirm: tgm(:are_you_sure), disable_with: "#{disable_with_icon} #{tgm(:destroying)}".html_safe } do
+        = ph_bold_icon(:trash)
+        = tgm(:destroy)

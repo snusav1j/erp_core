@@ -1,55 +1,49 @@
-- if @edit_type == Order::EDIT_TYPE_ESTIMATED_DATE
-  - if @order.measurement_stage?
-    = simple_form_for :order, url: change_estimated_date_order_path(@order), method: :patch, remote: true, html: { id: 'order-form', novalidate: false } do |f|
-      = f.label tm(Order, :estimated_date)
-      %div{ class: @order.complex? ? '' : 'input-with-btn' }
-        = f.input :estimated_date, as: :date, html5: true, required: true, label: false, input_html: { style: "width: 100%;", value: @order.estimated_date }
-        - if !@order.estimated_date.present? && !@order.complex?
-          = link_to calculate_estimated_date_order_path(@order), class: 'btn btn-sm btn-primary', remote: true, data: { disable_with: disable_with_icon, tooltip: tm(Order, :calculate_estimated_date) } do
-            = ph_bold_icon(:calendar)
-
-- else
-  = simple_form_for @order, remote: true, html: { id: 'order-form', novalidate: false } do |f|
-    - if @edit_type.nil?
-      .form
-        - if @order.measurement_stage?
-          .row
-            .col-md-6
-              = f.input :order_number, required: true
-            .col-md-6
-              = f.input :order_amount, required: true
-        .row
+= simple_form_for @order, remote: true, html: { id: 'order-form', novalidate: false } do |f|
+  - if @edit_type.nil?
+    .form
+      - if @order.measurement_stage?
+        .row-start
           .col-md-6
-            = f.input :client_id, collection: Client.all.map { |client| [client.name, client.id] }, include_blank: false
+            = f.input :order_number, required: true
           .col-md-6
-            = f.input :order_type, collection: Order.order_types.keys.map { |name| [tm(Order, "order_types.#{name}"), name] }, include_blank: true
-        .row
-          .col-md-6
-            = f.input :complexity_type, collection: Order.complexity_types.keys.map { |name| [tm(Order, "complexity_types.#{name}"), name] }, include_blank: false, disabled: @order.estimated_date.present?
-          .col-md-6
-            = f.input :complexity, required: false, disabled: @order.estimated_date.present?
+            = f.input :order_amount, required: true
+      .row-start
+        .col-md-6
+          = f.input :client_id, collection: Client.all.map { |client| [client.name, client.id] }, include_blank: false
+        .col-md-6
+          = f.input :order_type, collection: Order.order_types.keys.map { |name| [tm(Order, "order_types.#{name}"), name] }, include_blank: true
+      .row-start
+        .col-md-12
+          = f.input :production_area_id, collection: ProductionArea.order(:name), include_blank: tm(ProductionArea, :prompt), required: true
+          - if @order.estimated_date?
+            %small.text-muted= tm(ProductionArea, :change_warning)
+      .row-start
+        .col-md-6
+          = f.input :complexity_type, collection: Order.complexity_types.keys.map { |name| [tm(Order, "complexity_types.#{name}"), name] }, include_blank: false, disabled: @order.estimated_date.present?
+        .col-md-6
+          = f.input :complexity, required: false, input_html: { min: 0.01, step: 0.01, inputmode: :decimal }, disabled: @order.estimated_date.present?
 
-    - else
-      - if @edit_type == Order::EDIT_TYPE_ORDER_NUMBER
-        - if @order.measurement_stage?
-          .row
-            .col-md-12
-              = f.input :order_number, required: true
+  - else
+    - if @edit_type == Order::EDIT_TYPE_ORDER_NUMBER
+      - if @order.measurement_stage?
+        .row-start
+          .col-md-12
+            = f.input :order_number, required: true
 
-      - if @edit_type == Order::EDIT_TYPE_ORDER_AMOUNT
-        - if @order.measurement_stage?
-          .row
-            .col-md-12
-              = f.input :order_amount, required: true
+    - if @edit_type == Order::EDIT_TYPE_ORDER_AMOUNT
+      - if @order.measurement_stage?
+        .row-start
+          .col-md-12
+            = f.input :order_amount, required: true
 
-      - if @edit_type == Order::EDIT_TYPE_WORK_START_DATE
-        - if @order.measurement_stage?
-          .row
-            .col-md-12
-              = f.input :work_start_date, as: :date, html5: true, required: true
+    - if @edit_type == Order::EDIT_TYPE_WORK_START_DATE
+      - if @order.measurement_stage?
+        .row-start
+          .col-md-12
+            = f.input :work_start_date, as: :date, html5: true, required: true
 
-      - if @edit_type == Order::EDIT_TYPE_FINAL_DATE
-        - if @order.measurement_stage?
-          .row
-            .col-md-12
-              = f.input :final_date, as: :date, html5: true, required: true
+    - if @edit_type == Order::EDIT_TYPE_FINAL_DATE
+      - if @order.measurement_stage?
+        .row-start
+          .col-md-12
+            = f.input :final_date, as: :date, html5: true, required: true

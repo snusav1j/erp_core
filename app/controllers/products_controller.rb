@@ -29,12 +29,12 @@ class ProductsController < ApplicationController
     @imported_warehouse_stocks = []
 
     unless file.present? && File.extname(file.original_filename).downcase == '.xlsx'
-      @import_errors << 'Загрузите файл Excel формата .xlsx'
+      @import_errors << I18n.t('product_import.file_required')
       return respond_to(:js)
     end
 
     unless Warehouse.exists?(id: warehouse_id)
-      @import_errors << 'Выберите склад'
+      @import_errors << I18n.t('product_import.warehouse_required')
       return respond_to(:js)
     end
 
@@ -59,7 +59,7 @@ class ProductsController < ApplicationController
 
       begin
         if unit_short_name.blank?
-          @import_errors << "Строка #{row_number}: не указана единица измерения"
+          @import_errors << I18n.t('product_import.unit_required', row: row_number)
           next
         end
 
@@ -85,18 +85,21 @@ class ProductsController < ApplicationController
           @imported_products << product
           @imported_warehouse_stocks << product.warehouse_stocks.find_by!(warehouse_id: warehouse_id)
         else
-          @import_errors << "Строка #{row_number} (#{article}): #{product.errors.full_messages.join(', ')}"
+          @import_errors << I18n.t('product_import.row_error', row: row_number, article: article,
+                                   message: product.errors.full_messages.join(', '))
         end
       rescue ActiveRecord::RecordInvalid => e
-        @import_errors << "Строка #{row_number} (#{article}): #{e.record.errors.full_messages.join(', ')}"
+        @import_errors << I18n.t('product_import.row_error', row: row_number, article: article,
+                                   message: e.record.errors.full_messages.join(', '))
       rescue ActiveRecord::RecordNotUnique
-        @import_errors << "Строка #{row_number} (#{article}): ошибка создания записи"
+        @import_errors << I18n.t('product_import.row_error', row: row_number, article: article,
+                                   message: I18n.t('product_import.duplicate'))
       end
     end
 
     respond_to :js
   rescue StandardError => e
-    @import_errors << "Ошибка обработки файла: #{e.message}"
+    @import_errors << I18n.t('product_import.file_error', message: e.message)
     respond_to :js
   end
 

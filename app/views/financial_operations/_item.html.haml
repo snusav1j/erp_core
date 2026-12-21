@@ -12,7 +12,8 @@
       = financial_operation.source&.order_number
   %td
     - if financial_operation.order?
-      = financial_operation.source&.client&.main_client_card&.full_name
+      - client = financial_operation.source&.client
+      = client&.main_client_card&.full_name.presence || client&.name
       
   %td= financial_operation.amount
   %td= financial_operation.paid_amount

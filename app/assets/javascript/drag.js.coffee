@@ -11,7 +11,6 @@ $ ->
   # === MOUSEDOWN ===
   $(document).on 'mousedown', 'table .draggable', (e) ->
 
-    # если клик по кнопке — выходим
     if $(e.target).closest('button, .btn, .btn-sm').length
       return
 
@@ -39,11 +38,9 @@ $ ->
     dx = Math.abs(e.clientX - startX)
     dy = Math.abs(e.clientY - startY)
 
-    # если drag ещё не начался — проверяем threshold
     unless dragged?
       return if dx < threshold and dy < threshold
 
-      # начинаем drag
       dragged = candidate
       rect = dragged[0].getBoundingClientRect()
 
@@ -57,7 +54,6 @@ $ ->
 
       dragged.addClass 'dragging'
 
-    # если уже тащим — двигаем
     if dragged?
       newLeft = e.clientX - offsetX
       newTop  = e.clientY - offsetY

@@ -9,7 +9,7 @@
         = simple_form_for :product_import, url: import_products_path, method: :post, html: { id: 'products-import-form', multipart: true } do |f|
           .row
             .col-md-12
-              = f.input :file, as: :file, label: 'Файл Excel', input_html: { accept: '.xlsx', required: true }
+              = f.input :file, as: :file, label: t('product_import.file'), input_html: { accept: '.xlsx', required: true }
 
           .row
             .col-md-12

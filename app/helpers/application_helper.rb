@@ -3,9 +3,11 @@ module ApplicationHelper
   
   def amount_with_words(amount)
     rubles = RuPropisju.rublej(amount)
-    words = rubles.sub(/\s+руб(?:ль|ля|лей)\s*.*$/i, '').capitalize
-    ruble_word = rubles[/руб(?:ль|ля|лей)/i]
-    "#{number_with_precision(amount, precision: 2, delimiter: ' ', separator: ',')} (#{words}) #{ruble_word} #{format('%02d', (amount.to_d * 100).round % 100)} копеек"
+    currency = Regexp.union(I18n.t!('helpers.contract_amount.rubles', locale: :ru))
+    words = rubles.sub(/\s+#{currency}\s*.*$/i, '').capitalize
+    I18n.t('helpers.contract_amount.formatted',
+           amount: number_with_precision(amount, precision: 2, delimiter: ' ', separator: ','),
+           words: words, currency: rubles[currency], fraction: format('%02d', (amount.to_d * 100).round % 100))
   end
 
   def amount_words(amount)
@@ -204,7 +206,6 @@ module ApplicationHelper
   end
 
   def pretty_decimal(number, separator = '.', delimiter = '')
-    # Используем NumberHelper через ActionView::Helpers::NumberHelper
     ActionController::Base.helpers.number_to_currency(number, precision: 2, delimiter: delimiter, unit: "", separator: separator)
   end
 

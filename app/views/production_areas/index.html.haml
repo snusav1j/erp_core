@@ -1,0 +1,21 @@
+.content-box
+  .content-box-header
+    %div
+      .align-center
+        .content-box-header-title.align-center
+          = link_to "#", class: "back-btn", aria: { label: tgm(:back) }, data: { tooltip: tgm(:back), disable_with: disable_with_icon.html_safe } do
+            = ph_icon(:caret_left, 'text-default')
+          .page-icon= ph_duotone_icon(:factory, 'text-primary')
+          = tm(ProductionArea, :title)
+        %span.content-box-header-count.text-muted#filtered-count= @records.size
+      = render_breadcrumbs
+
+    .btn-group
+      = link_to new_modal_production_areas_path, class: "btn btn-primary", aria: { label: tm(ProductionArea, :new) }, data: { tooltip: tm(ProductionArea, :new) }, remote: true do
+        = ph_icon(:plus)
+
+  .content-box-body
+    .filtered-index{ id: "#{controller_name}-index", data: { url: url_for(action: :index, only_path: true) } }
+      = render 'shared/filtered_index'
+
+#production-area-modal-outer

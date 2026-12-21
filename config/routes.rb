@@ -25,15 +25,26 @@ Rails.application.routes.draw do
     end
   end
   
-  resources :order_complexity_allocations do
+  resources :production_areas, except: [:new, :edit, :show] do
     collection do
+      patch :filter
+      get :new_modal
+      get :edit_modal
+    end
+  end
+
+  resources :order_complexity_allocations, only: :index do
+    collection do
+      patch :filter
       get :move_order_estimated_date_modal
+      get :preview
       patch :move_order_estimated_date
     end
   end
   
   resources :orders do
     collection do
+      patch :filter
       get :new_modal
       get :edit_modal
       get :confirm_measurement
@@ -43,13 +54,13 @@ Rails.application.routes.draw do
       get :download_order_contract_modal
     end
     member do
-      get :calculate_estimated_date
       get :download_order_contract
-      patch :change_estimated_date
     end
   end
     
-  resources :financial_operations, only: [:index]
+  resources :financial_operations, only: [:index] do
+    patch :filter, on: :collection
+  end
 
   resources :financial_operation_payments, only: [:index, :show, :create, :update, :destroy] do
     collection do
@@ -93,6 +104,7 @@ Rails.application.routes.draw do
 
   resources :clients do
     collection do
+      patch :filter
       get :new_modal
       get :edit_modal
     end

@@ -1,0 +1,10 @@
+= simple_form_for @production_area, remote: true, html: { id: 'production-area-form', novalidate: false } do |f|
+  .form
+    .row
+      .col-md-12
+        = f.input :name, required: true, placeholder: tm(ProductionArea, :placeholder)
+    .row-start
+      .col-md-6
+        = f.input :max_daily_load, required: true, input_html: { min: 0.01, step: 0.01, inputmode: :decimal }
+      .col-md-6
+        = f.input :reserved_percent, required: true, input_html: { min: 0, max: 99 }

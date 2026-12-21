@@ -4,7 +4,7 @@
 
   $('#product-modal').modal('hide');
 
-  toastr.success({description: "Товар успешно создан", life_time: 2000})
+  toastr.success({description: "<%= j tm(Product, :product_created) %>", life_time: 2000})
 <% else %>
   <%= toastr_flash() %>
 <% end %>

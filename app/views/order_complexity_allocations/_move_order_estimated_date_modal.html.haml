@@ -1,17 +1,37 @@
-.modal.fade#move-order-estimated-date-modal
-  .modal-dialog.modal-auto
+- area = @order.production_area
+- has_complexity = @order.complexity&.positive?
+.modal.fade#move-order-estimated-date-modal{ role: 'dialog', aria: { modal: true, labelledby: 'schedule-title' } }
+  .modal-dialog
     .modal-content
       .modal-header
-        %h4.modal-title= title
-        %button.close{ "aria-label" => "Close", "data-dismiss" => "modal", "type" => "button" }
-          %span{"aria-hidden" => "true"}= ph_icon('x')
-
+        %h4.modal-title#schedule-title
+          %div
+            - if has_complexity
+              %strong= t('schedule.order_title', number: @order.get_order_number, complexity: format_complexity(@order.complexity))
+            - else
+              %strong= t('schedule.order_number', number: @order.get_order_number)
+          %div
+            %strong.text-small.text-muted= t('schedule.area_capacity', area: area.name, capacity: format_complexity(area.daily_capacity))
+        %button.close{ aria: { label: tgm(:close) }, data: { dismiss: 'modal' }, type: 'button' }
+          = ph_icon('x')
       .modal-body
-        = simple_form_for :order, url: move_order_estimated_date_order_complexity_allocations_path, method: :patch, remote: true, html: { id: 'move-order-estimated-date-form' } do |f|
-          = hidden_field_tag :from_order, @from_order if @from_order.present?
-          = f.input :id, as: :hidden, input_html: { value: @order.id }
-          = f.input :estimated_date, as: :date, label: tm(Order, :estimated_date), html5: true, input_html: { value: @order.estimated_date }
-
+        - if has_complexity
+          #schedule-calendar{ data: schedule_calendar_data(@order) }
+            %input{ type: 'hidden' }
+            .schedule-legend
+              %span.none= t('schedule.available')
+              %span.partial= t('schedule.partial')
+              %span.full= t('schedule.full')
+            -# if @order_load.keys.any? { |date| date >= Date.current }
+              .schedule-order-note= t('schedule.own_days')
+          #schedule-preview
+          #schedule-error.text-danger{ role: 'alert' }
+        - else
+          %p.text-danger= tm(Order, :complexity_missing)
       .modal-footer
-        %button.btn.btn-default.pull-left{"data-dismiss" => "modal", :type => "button"}= tgm(:cancel)
-        %button.btn.btn-primary.pull-right{:type => "submit", form: 'move-order-estimated-date-form'}= tgm(:move)
+        %button.btn.btn-default#schedule-cancel{ type: 'button', data: { dismiss: 'modal' } }= tgm(:cancel)
+        - if has_complexity
+          - unless @order.complex?
+            %button.btn.btn-primary#schedule-auto{ type: 'button' }= tm(Order, :calculate_estimated_date)
+          %button.btn.btn-default#schedule-back{ type: 'button' }= tgm(:back)
+          %button.btn.btn-primary#schedule-save{ type: 'submit', form: 'schedule-form', data: { disable_with: tgm(:saving) } }= tgm(:save)

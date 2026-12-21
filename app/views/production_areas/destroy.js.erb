@@ -1,0 +1,6 @@
+<% if @destroyed %>
+  $("tr.production-area-row[data-production-area-id='<%= @production_area.id %>']").remove()
+  toastr.warning({description: "<%= tm(ProductionArea, :production_area_destroyed) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>;
+<% end %>

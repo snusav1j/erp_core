@@ -4,7 +4,7 @@
 
   $('#product-modal').modal('hide');
 
-  toastr.primary({description: "Товар успешно обновлен", life_time: 2000})
+  toastr.primary({description: "<%= j tm(Product, :product_updated) %>", life_time: 2000})
 <% else %>
   <%= toastr_flash() %>
 <% end %>

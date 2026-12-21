@@ -6,7 +6,7 @@
   pointer-events: none;
   box-shadow: var(--box-shadow-sm);
   border-radius: var(--xxl-border-radius);
-  // только opacity + visibility, без transform — чтобы при репозиционировании на скролле ничего не прыгало
+  // Avoid transforms while repositioning on scroll.
   transition: opacity 0.1s ease, visibility 0.1s ease;
 
   &.is-open {

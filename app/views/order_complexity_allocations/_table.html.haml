@@ -1,42 +1,37 @@
-- hide_order_info = local_assigns[:hide_order_info] == true
 - order = local_assigns[:order]
-
+- capacity = (order ? order.production_area : area).daily_capacity
 .table-responsive
   %table.table
     %thead
       %tr
-        - if !hide_order_info
+        - if order
+          %th= tm(OrderComplexityAllocation, :allocation_date)
+        - else
           %th= tm(OrderComplexityAllocation, :order)
           %th= tm(Order, :client_id)
           %th= tm(Order, :estimated_date)
-        %th
-          .flex
-            = tm(OrderComplexityAllocation, :complexity)
-            - if order
-              = ph_icon(:equals, 'text-muted')
-              %strong= order.complexity if order
-        -# - if !hide_order_info
-        -#   %th
+        %th= tm(OrderComplexityAllocation, :complexity)
+        - unless order
+          %th
     %tbody
-      - grouped_allocations.each do |allocation_date, allocations|
-        %tr.dop-title
-          %td{ colspan: 5 }
-            .flex.justify-center
-              = ph_icon(:calendar)
-              = "#{allocation_date.day} #{I18n.t('date.month_names')[allocation_date.month]} #{allocation_date.year} г."
+      - grouped_allocations.each do |date, allocations|
+        - unless order
+          - total = allocations.sum(&:complexity)
+          %tr.dop-title
+            %td{ colspan: 5 }
+              .flex.justify-center
+                = small_date(date)
+                %strong{ class: total >= capacity ? 'text-danger' : 'text-primary' }= load_ratio(total, capacity)
+                = t('schedule.remaining', amount: format_complexity([capacity - total, 0].max))
         - allocations.each do |allocation|
+          - item = allocation.order
           %tr
-            - if !hide_order_info
-              %td
-
-                = link_to "#{tm(Order, :title_single)} №#{allocation.order.get_order_number}", order_path(allocation.order), class: 'remote-link'
-              %td
-                - client = allocation.order.client
-                = client.name
-                -# %span.text-muted= "(#{client.main_client_card.full_name})"
-              %td= small_date(allocation.order.estimated_date)
-            %td= "#{allocation.complexity}/#{Order.complexity_daily_capacity}"
-            -# - if !hide_order_info
-            -#   %td
-            -#     = link_to move_order_estimated_date_modal_order_complexity_allocations_path(id: allocation.order.id), class: 'btn btn-sm btn-warning', remote: true, data: { tooltip: tm(Order, :move_order_estimated_date) } do
-            -#       = ph_icon(:calendar_dots)
+            - if order
+              %td= small_date(date)
+            - else
+              %td= link_to t('schedule.order_number', number: item.get_order_number), order_path(item), class: 'remote-link'
+              %td= item.client.name
+              %td= small_date(item.estimated_date)
+            %td= load_ratio(allocation.complexity, capacity)
+            - unless order
+              %td= render 'orders/schedule_link', order: item, source: 'summary'

@@ -164,21 +164,27 @@
   background: color-mix(in srgb, var(--primary-color) 15%, var(--background-color)) !important;
   border-radius: 50%;
   font-weight: 500;
-  width: 35px; height: 35px;
-  min-width: 35px; min-height: 35px;
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  min-height: 35px;
   display: flex;
   align-items: center;
   justify-content: center;
   user-select: none;
 }
 .user-icon.sm-icon{
-  width: 20px; height: 20px;
-  min-width: 20px; min-height: 20px;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
   font-size: 10px;
 }
 .user-icon.kanban-icon{
-  width: 28px; height: 28px;
-  min-width: 28px; min-height: 28px;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
   font-size: 11px;
 }
 // .user-icon {

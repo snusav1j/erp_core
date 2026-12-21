@@ -1,0 +1,57 @@
+- first = @portions.keys.first
+- capacity = @order.production_area.daily_capacity
+- used = @daily_load.fetch(first, 0)
+.schedule-choice{ tabindex: -1 }
+  %span= @start_date ? t('schedule.selected') : t('schedule.automatic')
+  %strong= small_date(first)
+%h5= t('schedule.current_load')
+- if @order.estimated_date?
+  -# %p.text-muted= t('schedule.excluding_order')
+%table.table.schedule-bookings
+  %thead
+    %tr
+      %th= tm(OrderComplexityAllocation, :order)
+      %th= tm(Order, :client)
+      %th= tm(Order, :complexity)
+  %tbody
+    - if @bookings.empty?
+      %tr
+        %td.text-muted{ colspan: 3 }= t('schedule.no_other_orders')
+    - @bookings.each do |booking|
+      %tr
+        %td= "№#{booking.order.get_order_number}"
+        %td= booking.order.client.name
+        %td= format_complexity(booking.complexity)
+  %tfoot
+    %tr
+      %td{ colspan: 2 }= t('schedule.remaining', amount: format_complexity(capacity - used))
+      %td
+        %strong= load_ratio(used, capacity)
+%h5= t('schedule.allocation', number: @order.get_order_number)
+.table-responsive
+  %table.table.schedule-portions
+    %thead
+      %tr
+        %th= tm(OrderComplexityAllocation, :allocation_date)
+        %th= t('schedule.full')
+        %th= t('schedule.add')
+        %th= t('schedule.result')
+    %tbody
+      - @portions.each do |date, amount|
+        - load = @daily_load.fetch(date, 0)
+        %tr
+          %td= small_date(date)
+          %td= format_complexity(load)
+          %td
+            %strong= "+#{format_complexity(amount)}"
+          %td= load_ratio(load + amount, capacity)
+.schedule-result
+  %span= tm(Order, :estimated_date)
+  %strong= small_date(@portions.keys.last)
+= form_tag move_order_estimated_date_order_complexity_allocations_path, method: :patch, remote: true, id: 'schedule-form' do
+  = hidden_field_tag :id, @order.id
+  = hidden_field_tag :source, params[:source]
+  = hidden_field_tag :production_area_id, params[:production_area_id]
+  = hidden_field_tag :start_date, @start_date
+  = hidden_field_tag :automatic, @start_date.nil? ? '1' : '0'
+  = hidden_field_tag :expected, OrderComplexityAllocation.signature(@order, @portions)

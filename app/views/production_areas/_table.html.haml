@@ -1,0 +1,15 @@
+.table-responsive
+  %table.table
+    %thead
+      %tr
+        %th.text-center
+          .text-muted= tm(ProductionArea, :id)
+        %th= tm(ProductionArea, :name)
+        %th= tm(ProductionArea, :max_daily_load)
+        %th= tm(ProductionArea, :reserved_percent)
+        %th= tm(ProductionArea, :daily_capacity)
+        %th
+
+    %tbody#production-areas-list
+      - production_areas.each do |production_area|
+        = render partial: '/production_areas/item', locals: { production_area: production_area }

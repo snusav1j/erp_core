@@ -80,6 +80,11 @@ class CustomSelect
 
   bind: ->
     @control.attr('tabindex', '0')
+    @control.attr(role: 'button', 'aria-expanded': 'false')
+    label = @select[0].labels?[0]
+    if label?.id
+      @value.attr('id', "#{@instanceId}-value")
+      @control.attr('aria-labelledby', "#{label.id} #{@instanceId}-value")
 
     @dropdown.on 'wheel.customSelect', (e) =>
       element = e.target.closest('.custom-select__options')
@@ -197,6 +202,7 @@ class CustomSelect
         $(this).removeClass('is-open')
 
     @wrapper.addClass('is-open')
+    @control.attr('aria-expanded', 'true')
     @searchInput?.val('')
     @highlightedIndex = -1
 
@@ -226,6 +232,7 @@ class CustomSelect
 
   close: ->
     @wrapper.removeClass('is-open')
+    @control.attr('aria-expanded', 'false')
     @searchInput?.val('')
     @keyboardSearch = ''
     clearTimeout(@keyboardSearchTimer)
@@ -278,9 +285,18 @@ class CustomSelect
     @updateHighlight(options)
 
   handleKeydown: (e) ->
-    return unless @wrapper.hasClass('is-open')
+    return if @select.prop('disabled')
+
+    unless @wrapper.hasClass('is-open')
+      if e.key in ['Enter', ' ', 'ArrowDown', 'ArrowUp']
+        e.preventDefault()
+        @open()
+      return
 
     switch e.key
+      when 'Tab'
+        @close()
+
       when 'ArrowDown'
         e.preventDefault()
         @moveHighlight(1)
@@ -910,7 +926,10 @@ class CustomSelect
 
     text = $('<span></span>')
     text.addClass("#{baseClass}-text") if baseClass
-    text.html(item.value)
+    if @options.plainText
+      text.text(item.value)
+    else
+      text.html(item.value)
 
     info.append(text)
 

@@ -1,0 +1,6 @@
+- if order.can_set_estimated_date?
+  - label = tm(Order, :move_order_estimated_date)
+  = link_to move_order_estimated_date_modal_order_complexity_allocations_path(id: order.id, source: source, production_area_id: @area&.id), class: 'btn btn-sm btn-default', remote: true, aria: { label: label }, data: { tooltip: label } do
+    = ph_icon(:calendar_dots, 'text-primary')
+- elsif order.estimated_date.blank?
+  = ph_icon(:minus, 'text-muted')

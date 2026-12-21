@@ -52,11 +52,15 @@
             %span= @order.order_amount
 
           %br
-          -# .align-center
-          -#   %span.text-muted= "#{tm(Order, :complexity)}:"
-          -#   %span= @order.complexity
-          .order-complexity
-            = render partial: '/order_complexity_allocations/table', locals: { grouped_allocations: @order.complexity_allocations.get_grouped, hide_order_info: true, order: @order }
+          .align-center
+            %span.text-muted= tm(Order, :production_area)
+            %strong= @order.production_area.name
+          .align-center
+            %span.text-muted= tm(Order, :complexity)
+            %strong= format_complexity(@order.complexity) || '-'
+          - if @order.estimated_date?
+            .order-complexity
+              = render partial: '/order_complexity_allocations/table', locals: { grouped_allocations: @order.complexity_allocations.get_grouped, order: @order }
           %br
 
           .align-center
@@ -64,10 +68,7 @@
             %span.align-center
               - if @order.estimated_date.present?
                 = small_date(@order.estimated_date)
-                = link_to move_order_estimated_date_modal_order_complexity_allocations_path(id: @order.id, from_order: true), class: 'btn btn-sm btn-warning', remote: true, data: { tooltip: tm(Order, :move_order_estimated_date) } do
-                  = ph_icon(:calendar_dots)
-              - else
-                = ph_icon(:minus, 'text-center text-muted flex')
+              = render 'orders/schedule_link', order: @order, source: 'show'
           .align-center
             %span.text-muted= "#{tm(Order, :work_start_date)}:"
             %span.align-center

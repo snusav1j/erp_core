@@ -33,3 +33,6 @@
 //= require clients
 //= require attachments
 //= require client_types
+//= require production_areas
+//= require order_schedule
+//= require index_filters

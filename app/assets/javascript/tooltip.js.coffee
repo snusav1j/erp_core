@@ -53,14 +53,15 @@ $(document).on 'mouseenter', '[data-tooltip]', ->
   , 0
 
 
-$(document).on 'mouseleave', '[data-tooltip]', ->
+hideTooltip = ->
   tooltip?.remove()
   tooltip = null
 
+$(document).on 'mouseleave', '[data-tooltip]', hideTooltip
+$(document).on 'tooltip:hide hidden.modal', hideTooltip
 
 $(document).on 'click', (e) ->
   return if $(e.target).closest('[data-tooltip]').length
   return if tooltip and $(e.target).closest(tooltip).length
 
-  tooltip?.remove()
-  tooltip = null
+  hideTooltip()

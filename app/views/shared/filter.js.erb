@@ -1,0 +1,13 @@
+(function () {
+  const panel = $('#<%= controller_name %>-index');
+  if (!panel.length) return;
+  const focused = panel.find(':focus').attr('id');
+  window.destroyFilterSelects();
+  panel.html("<%= j render partial: 'shared/filtered_index', formats: [:html] %>");
+  window.initCustomSelects();
+  <% if @records %>
+    $('#filtered-count').text(<%= @records.size %>);
+  <% end %>
+  if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
+  window.fix_table_scroll();
+})();

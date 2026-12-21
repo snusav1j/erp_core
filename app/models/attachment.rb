@@ -46,7 +46,7 @@ class Attachment < ApplicationRecord
     return unless self.source
 
     if self.source.attachments.where(document_type: TYPE_MEASUREMENT).where.not(id: self.id).exists?
-      self.errors.add(:base, 'Для этого источника уже существует файл замера')
+      self.errors.add(:base, I18n.t('model_errors.attachment.duplicate_measurement'))
     end
   end
 

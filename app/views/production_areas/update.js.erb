@@ -1,0 +1,7 @@
+<% if @updated %>
+  $("tr.production-area-row[data-production-area-id='<%= @production_area.id %>']").replaceWith("<%= j render partial: '/production_areas/item', locals: { production_area: @production_area } %>");
+  $('#production-area-modal').modal('hide');
+  toastr.primary({description: "<%= tm(ProductionArea, :production_area_updated) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>

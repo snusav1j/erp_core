@@ -16,4 +16,4 @@ $(document).on 'submit', '#attachment-form', (e) ->
       headers:
         'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
   else
-    toastr.danger({description: 'Введите имя файла'})
+    toastr.danger({description: $('body').data('messages').filename_required})

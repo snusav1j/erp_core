@@ -1,42 +1,73 @@
-
 class OrderComplexityAllocationsController < ApplicationController
-  def index
-    @grouped_allocations = build_grouped_allocations
+  include FilteredIndex
+
+  FILTER_KEYS = %i[production_area_id].freeze
+
+  before_action :set_order, except: [:index, :filter]
+  skip_after_action :save_last_page, only: :preview
+
+  def move_order_estimated_date_modal
+    first_visible_day = Date.current.beginning_of_month
+    @other_load = OrderComplexityAllocation.daily_load(@order, from: first_visible_day)
+    @order_load = @order.complexity_allocations.where(allocation_date: first_visible_day..)
+                        .pluck(:allocation_date, :complexity).to_h
+    respond_to :js
+  end
+
+  def preview
+    @start_date = requested_date
+    @daily_load = OrderComplexityAllocation.daily_load(@order)
+    @portions = OrderComplexityAllocation.plan(@order, start_date: @start_date, load: @daily_load)
+    @bookings = OrderComplexityAllocation.other_bookings(@order)
+                                         .where(allocation_date: @portions.keys.first)
+                                         .includes(order: :client).order(:id)
+    render partial: 'preview'
+  rescue Date::Error, OrderComplexityAllocation::SchedulingError => e
+    render plain: e.message, status: :unprocessable_entity
   end
 
   def move_order_estimated_date
-    @order = Order.find(params[:order][:id])
-    @new_estimated_date = params[:order][:estimated_date]
-    @from_order = params[:from_order] == 'true'
-
-    @success = OrderComplexityAllocation.update_order_estimated_date!(order: @order, new_date: @new_estimated_date)
-
-    if !@from_order
-      @grouped_allocations = build_grouped_allocations if @success
+    @success = OrderComplexityAllocation.update_order_estimated_date!(
+      order: @order, new_date: requested_date, expected: params.require(:expected)
+    )
+    if @success
+      load_schedule(params[:production_area_id]) if params[:source] == 'summary'
+      setup_crud_breadcrumbs(@order) if params[:source] == 'show'
     else
-      @order = @order.reload
-      setup_crud_breadcrumbs(@order)
+      @error = @order.errors.full_messages.to_sentence
     end
-
-    flash.now[:danger] = { description: @order.errors.full_messages.join(', ') } unless @success || @order.errors.empty?
-
     respond_to :js
-  rescue StandardError => e
-    flash.now[:danger] = { description: e.message }
-    @success = false
-    respond_to :js
-  end
-
-  def move_order_estimated_date_modal
-    @order = Order.find(params[:id])
-    @from_order = params[:from_order]
-
+  rescue Date::Error, ActiveRecord::RecordInvalid => e
+    @error = e.message
     respond_to :js
   end
 
   private
 
-  def build_grouped_allocations
-    OrderComplexityAllocation.get_grouped
+  def set_order
+    @order = Order.find(params[:id])
+  end
+
+  def requested_date
+    return if params[:automatic] == '1'
+
+    Date.iso8601(params[:start_date].to_s)
+  end
+
+  def load_filtered_index
+    load_schedule(params.fetch(:production_area_id, @filters['production_area_id']))
+  end
+
+  def load_schedule(area_id)
+    @areas = ProductionArea.order(:name)
+    @area = @areas.find_by(id: area_id) if area_id.present?
+    @filters = @area ? { 'production_area_id' => @area.id.to_s } : {}
+    @schedules = (@area ? [@area] : @areas).index_with { {} }
+    allocations = @area ? @area.complexity_allocations : OrderComplexityAllocation.all
+    allocations.get_grouped.each do |date, entries|
+      entries.group_by { |entry| entry.order.production_area }.each do |area, items|
+        @schedules[area][date] = items
+      end
+    end
   end
 end

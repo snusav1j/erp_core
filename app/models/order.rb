@@ -1,4 +1,5 @@
 class Order < ApplicationRecord
+  belongs_to :production_area, optional: false
   belongs_to :client
   belongs_to :manager, class_name: 'User', foreign_key: :manager_id, optional: true
   
@@ -40,10 +41,12 @@ class Order < ApplicationRecord
   # validates :order_number, uniqueness: true
   validates :order_type, presence: true
   validates :client_id, presence: true
+  validates :complexity, numericality: { greater_than: 0, less_than: 10_000_000_000 }, allow_nil: true
   validate :order_amount_not_less_than_paid_amount, if: :will_save_change_to_order_amount?
 
   before_validation :set_default_statuses, on: :create
 
+  before_update :reset_schedule_on_area_change, if: :will_save_change_to_production_area_id?
   after_update :set_contract_signing_status
   after_update :advance_status_by_dates
   after_update :update_financial_operation_amount
@@ -51,16 +54,15 @@ class Order < ApplicationRecord
   EDIT_TYPE_ORDER_NUMBER = 'order_number'
   EDIT_TYPE_ORDER_AMOUNT = 'order_amount'
 
-  EDIT_TYPE_ESTIMATED_DATE = 'estimated_date'
   EDIT_TYPE_WORK_START_DATE = 'work_start_date'
   EDIT_TYPE_FINAL_DATE = 'final_date'
 
-  COMPLEXITY_MAX_DAILY_LOAD = 100
-  COMPLEXITY_RESERVED_PERCENT = 20
   COMPLEXITY_STATUSES = [:contract_signed, :in_work, :in_production]
 
-  def self.complexity_daily_capacity
-    (COMPLEXITY_MAX_DAILY_LOAD * (100 - COMPLEXITY_RESERVED_PERCENT) / 100.0).floor
+  def self.matching_reference(pattern)
+    joins(:client).where(
+      "clients.name ILIKE :q OR orders.order_number::text ILIKE :q OR orders.id::text ILIKE :q", q: pattern
+    )
   end
 
   def get_order_number
@@ -68,42 +70,7 @@ class Order < ApplicationRecord
   end
 
   def calculate_estimated_date!
-    return false unless Order::COMPLEXITY_STATUSES.include?(self.order_status.to_sym)
-    return false if self.complexity.to_i <= 0
-
-    Order.transaction do
-      Order.lock.order(:id).load
-
-      self.complexity_allocations.delete_all
-
-      daily_load = OrderComplexityAllocation.group(:allocation_date).sum(:complexity)
-
-      last_allocation_date = OrderComplexityAllocation.allocate_order!(
-        order: self,
-        start_date: Date.current + 1,
-        daily_load: daily_load
-      )
-
-      self.update!(estimated_date: last_allocation_date)
-    end
-
-    true
-  end
-
-  def move_estimated_date!(new_date)
-    new_date = new_date.to_date
-
-    return false unless self.estimated_date.present?
-    return false if new_date == self.estimated_date
-
-    if new_date < self.estimated_date
-      return self.update(estimated_date: new_date)
-    end
-
-    OrderComplexityAllocation.recalculate_complexity_schedule!(
-      fixed_order: self,
-      fixed_date: new_date
-    )
+    OrderComplexityAllocation.update_order_estimated_date!(order: self)
   end
 
   def measurement_confirmed?
@@ -163,7 +130,7 @@ class Order < ApplicationRecord
   end
 
   def can_set_estimated_date?
-    self.contract_signed?
+    COMPLEXITY_STATUSES.include?(order_status&.to_sym)
   end
 
   def can_set_work_start_date?
@@ -176,6 +143,11 @@ class Order < ApplicationRecord
 
   private
 
+  def reset_schedule_on_area_change
+    complexity_allocations.delete_all
+    self.estimated_date = nil
+  end
+
   def set_default_statuses
     self.order_status ||= :preliminary_calculation
     self.payment_status ||= :unpaid
@@ -187,7 +159,7 @@ class Order < ApplicationRecord
     paid_amount = self.financial_operation.paid_amount
 
     if self.order_amount.to_d < paid_amount
-      errors.add(:order_amount, "не может быть меньше уже оплаченной суммы (#{paid_amount})")
+      errors.add(:order_amount, I18n.t('model_errors.order.below_paid', paid: paid_amount))
     end
   end
 

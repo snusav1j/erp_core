@@ -7,7 +7,7 @@
 <% end %>
 
 <% if @created_count > 0 %>
-  toastr.success('Создано товаров: <%= @created_count %>');
+  toastr.success('<%= j t('product_import.created', total: @created_count) %>');
 <% end %>
 
 $('#import-products-modal').modal('hide');

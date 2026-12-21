@@ -3,6 +3,7 @@ module BreadcrumbsHelper
     "clients" => {
       field: [:name]
     },
+    "production_areas" => { field: [:name] },
     "client_types" => {
       field: [:name],
       parents: ["clients"]

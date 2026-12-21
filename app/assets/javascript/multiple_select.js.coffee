@@ -27,7 +27,6 @@
 
 )(jQuery)
 
-# События вне плагина, тоже глобальные — оставляем без изменений
 $(document).on 'click', '.selectMultiple ul li', (e) ->
 
   select = $(this).parent().parent()

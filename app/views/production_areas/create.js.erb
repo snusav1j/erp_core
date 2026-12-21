@@ -1,0 +1,9 @@
+<% if @created %>
+  $("#production-areas-list").prepend("<%= j render partial: '/production_areas/item', locals: { production_area: @production_area } %>");
+
+  $('#production-area-modal').modal('hide');
+
+  toastr.success({description: "<%= tm(ProductionArea, :production_area_created) %>", life_time: 2000})
+<% else %>
+  <%= toastr_flash() %>
+<% end %>
