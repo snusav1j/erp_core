@@ -8,7 +8,7 @@ jQuery.fn.modal = (action) ->
       $modal.addClass('show')
       $('body').addClass('modal-open')
       $modal.css(display: 'block', opacity: 0)
-      $modal.find('.modal-dialog').css(transform: 'translateY(-30px)')
+      $modal.find('.modal-dialog').css(transform: 'translateY(-20px)')
 
       setTimeout ->
         $modal.css(opacity: 1)
@@ -19,14 +19,14 @@ jQuery.fn.modal = (action) ->
 
     when 'hide'
       $modal.css(opacity: 0)
-      $modal.find('.modal-dialog').css(transform: 'translateY(-30px)')
+      $modal.find('.modal-dialog').css(transform: 'translateY(-20px)')
 
       setTimeout =>
         $modal.removeClass('show').css(display: 'none')
         if !$('.modal.show').length
           $('body').removeClass('modal-open')
         $modal.trigger('hidden.modal')
-      , 350
+      , 250
 
   this
 

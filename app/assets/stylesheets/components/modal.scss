@@ -7,7 +7,7 @@
   z-index: 9999;
   background: rgba(0, 0, 0, .5);
   opacity: 0;
-  transition: opacity .25s ease;
+  transition: opacity .15s ease;
 }
 
 .modal.show {
@@ -20,8 +20,8 @@
   max-width: 900px;
   margin: 4% auto;
   pointer-events: auto;
-  transform: translateY(-30px);
-  transition: transform .35s cubic-bezier(.25, .8, .25, 1);
+  transform: translateY(-20px);
+  transition: transform .25s ease;
 }
 
 #confirm-alert-modal {
