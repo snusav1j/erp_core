@@ -1,10 +1,12 @@
 - if @schedules.empty?
   = link_to t('schedule.add_area'), production_areas_path
+
 - @schedules.each do |area, grouped|
-  %section.area-schedule
-    %h3= area.name
-    %p.text-muted= t('schedule.capacity', capacity: format_complexity(area.daily_capacity), maximum: format_complexity(area.max_daily_load), reserve: area.reserved_percent)
-    - if grouped.empty?
-      %p= t('schedule.empty')
-    - else
+  - if !grouped.empty?
+    %section.area-schedule
+      - if !@area.present?
+        %h3.flex{ style:  'gap: 5px; margin-bottom: 5px;' }
+          = area.name
+          .text-muted= t('schedule.capacity', capacity: format_complexity(area.daily_capacity), maximum: format_complexity(area.max_daily_load), reserve: area.reserved_percent)
+
       = render 'order_complexity_allocations/table', grouped_allocations: grouped, area: area

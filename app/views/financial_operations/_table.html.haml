@@ -3,8 +3,7 @@
     %thead
       %tr
         %th.nosort
-        = sortable_header :basis, tm(FinancialOperation, :basis)
-        = sortable_header :order_number, tm(Order, :order_number)
+        %th.nosort{ colspan: 2 }
         = sortable_header :client, tm(Order, :client)
         = sortable_header :amount, tm(FinancialOperation, :amount)
         = sortable_header :paid_amount, tm(FinancialOperation, :paid_amount)

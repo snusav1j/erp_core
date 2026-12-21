@@ -7,13 +7,13 @@
         - if order
           %th= tm(OrderComplexityAllocation, :allocation_date)
         - else
-          = sortable_header :order, tm(OrderComplexityAllocation, :order)
-          = sortable_header :client, tm(Order, :client_id)
-          = sortable_header :estimated_date, tm(Order, :estimated_date)
+          %th= tm(OrderComplexityAllocation, :order)
+          %th= tm(Order, :client_id)
+          %th= tm(Order, :estimated_date)
         - if order
           %th= tm(OrderComplexityAllocation, :complexity)
         - else
-          = sortable_header :complexity, tm(OrderComplexityAllocation, :complexity)
+          %th= tm(OrderComplexityAllocation, :complexity)
           %th.nosort
     %tbody
       - grouped_allocations.each do |date, allocations|

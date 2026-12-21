@@ -44,7 +44,8 @@ ru:
     add: Добавится
     result: Станет
     add_area: Добавьте цех для планирования
-    capacity: "Доступно %{capacity} из %{maximum} в день - Резерв %{reserve}%"
+    # capacity: "Доступно %{capacity} из %{maximum} в день - Резерв %{reserve}%"
+    capacity: "(Макс. сложность: %{capacity})"
     empty: Нет заказов
 
   javascript:

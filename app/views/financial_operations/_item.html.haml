@@ -5,9 +5,9 @@
       %span.financial-operation-toggle
         %span.caret-right= ph_bold_icon(:caret_right, 'text-primary flex')
         %span.caret-down= ph_bold_icon(:caret_down, 'text-primary flex')
-  -# %td.text-center.text-muted= financial_operation.id
-  %td= financial_operation.source_type_name
-  %td
+  %td{ colspan: 2 }
+    = financial_operation.source_type_name
+
     - if financial_operation.order?
       = financial_operation.source&.order_number
   %td
