@@ -52,10 +52,7 @@ class ClientsController < ApplicationController
     if @filters['client_type_id']
       clients = clients.where(id: cards.where(client_type_id: @filters['client_type_id']).select(:client_id))
     end
-    if @filters['q']
-      matching = cards.where("concat_ws(' ', last_name, first_name, middle_name, phone) ILIKE ?", search_pattern)
-      clients = clients.where('clients.name ILIKE ?', search_pattern).or(clients.where(id: matching.select(:client_id)))
-    end
+    clients = clients.matching_query(@filters['q']) if @filters['q']
     clients
   end
 

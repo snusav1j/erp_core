@@ -6,7 +6,7 @@ class ApplicationRecord < ActiveRecord::Base
 
   before_validation :strip_string_attributes
 
-  PER_PAGE = 15
+  PER_PAGE = 30
   PER_PAGE_COLLECTION = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50]
 
   def self.table_per_page(user)

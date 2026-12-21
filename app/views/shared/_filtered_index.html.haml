@@ -3,16 +3,17 @@
     - [[nil, t('table_filters.all_areas')], *@areas.map { |area| [area.id, area.name] }].each do |id, name|
       - selected = @area&.id == id
       = link_to name, filter_order_complexity_allocations_path(filters: { production_area_id: id }), method: :patch, remote: true, class: "btn btn-sm #{selected ? 'btn-primary' : 'btn-default'}", aria: { current: selected ? 'true' : nil }
-  #area-schedules= render 'order_complexity_allocations/schedules'
+  #area-schedules{ data: { refresh_url: table_page_path(@page) } }= render 'order_complexity_allocations/schedules'
 - else
   - if controller.class::FILTER_KEYS.any?
-    - endpoint = url_for(action: :filter, only_path: true)
-    = form_tag endpoint, method: :patch, remote: true, class: 'index-filters', role: 'search', data: { active: @filters.any? } do
+    - endpoint = url_for(action: :filter, only_path: true, **@sort_params)
+    = form_tag endpoint, method: :patch, remote: true, class: 'index-filters', role: 'search', autocomplete: 'off', data: { active: @filters.any? } do
       = render "#{controller_name}/filters"
       .filter-actions
         = button_tag t('table_filters.apply'), class: 'btn btn-primary', data: { disable_with: t('javascript.loading') }
-        = link_to tgm(:reset), endpoint, method: :patch, remote: true, class: 'btn btn-default'
-  %div{ id: "#{controller_name.dasherize}-table" }
+        = link_to tgm(:reset), url_for(action: :filter, reset: 1, only_path: true), method: :patch, remote: true, class: 'btn btn-default'
+  %div{ id: "#{controller_name.dasherize}-table", data: { refresh_url: table_page_path(@page) } }
     = render partial: "#{controller_name}/table", locals: { controller_name.to_sym => @records }
-    %p.filtered-empty= @filters.any? ? t('table_filters.no_results') : t('table_filters.empty')
+    -# %p.filtered-empty= @filters.any? ? t('table_filters.no_results') : t('table_filters.empty')
+= render 'shared/pagination' if @per_page
 .filter-error.text-danger{ role: 'alert' }

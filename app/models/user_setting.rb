@@ -1,9 +1,12 @@
 class UserSetting < ApplicationRecord
   belongs_to :user
 
-  def self.save_filters!(user, section, filters)
+  def self.save_filters!(user, section, filters, previous: nil)
     user.with_lock do
       setting = user.user_setting || user.build_user_setting
+      # A concurrent reset or form submission takes precedence over cleanup on page load.
+      next if previous && setting.table_filters[section] != previous
+
       setting.table_filters[section] = filters
       setting.save!
     end

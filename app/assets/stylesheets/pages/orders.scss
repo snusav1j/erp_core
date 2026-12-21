@@ -118,6 +118,14 @@
     }
   }
 
+  .schedule-choice:focus-visible {
+    outline: 0;
+
+    span {
+      font-weight: 500;
+    }
+  }
+
   .schedule-result {
     margin-top: 16px;
     font-size: 16px;
@@ -267,12 +275,8 @@
     border-color: currentColor;
   }
 
-  .flatpickr-day:focus-visible {
-    outline: 2px solid currentColor;
-  }
-
   button:focus-visible {
-    outline: 2px solid var(--main-color);
+    border-color: var(--text-color-muted) !important;
   }
 }
 
@@ -289,11 +293,7 @@
   .area-schedule table.table {
     width: 100%;
 
-    thead {
-      position: absolute;
-      clip-path: inset(50%);
-    }
-
+    thead,
     tbody {
       display: block;
     }
@@ -301,6 +301,27 @@
     tr {
       display: grid;
       grid-template-columns: 1fr auto auto;
+    }
+
+    thead tr {
+      grid-template-columns: minmax(0, 1fr) auto;
+      background: var(--surface-color);
+      font-size: 12px;
+    }
+
+    thead th {
+      &:nth-child(2) {
+        grid-row: 2;
+      }
+
+      &:nth-child(4) {
+        grid-row: 1;
+        grid-column: 2;
+      }
+
+      &.nosort {
+        display: none;
+      }
     }
 
     tr.dop-title {

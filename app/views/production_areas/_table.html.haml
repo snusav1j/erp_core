@@ -2,13 +2,12 @@
   %table.table
     %thead
       %tr
-        %th.text-center
-          .text-muted= tm(ProductionArea, :id)
-        %th= tm(ProductionArea, :name)
-        %th= tm(ProductionArea, :max_daily_load)
-        %th= tm(ProductionArea, :reserved_percent)
-        %th= tm(ProductionArea, :daily_capacity)
-        %th
+        = sortable_header :id, tm(ProductionArea, :id)
+        = sortable_header :name, tm(ProductionArea, :name)
+        = sortable_header :max_daily_load, tm(ProductionArea, :max_daily_load)
+        = sortable_header :reserved_percent, tm(ProductionArea, :reserved_percent)
+        = sortable_header :daily_capacity, tm(ProductionArea, :daily_capacity)
+        %th.nosort
 
     %tbody#production-areas-list
       - production_areas.each do |production_area|

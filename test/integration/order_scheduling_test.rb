@@ -26,6 +26,7 @@ class OrderSchedulingTest < ActionDispatch::IntegrationTest
   end
 
   test "fractional complexity survives creation, editing, preview, confirmation and summary" do
+    travel_to Date.new(2026, 12, 24) # Thursday
     post orders_path, params: { order: @attributes.merge(production_area_id: @area.id, complexity: "32.4") }, xhr: true
     assert_response :success
     order = Order.last
@@ -35,7 +36,7 @@ class OrderSchedulingTest < ActionDispatch::IntegrationTest
     assert_equal "32.45".to_d, order.reload.complexity
     order.update!(order_status: :contract_signed, manager: @manager)
     other = Order.create!(@attributes.merge(production_area: @area, order_status: :contract_signed, complexity: "47.6"))
-    assert other.calculate_estimated_date!
+    assert OrderComplexityAllocation.update_order_estimated_date!(order: other, new_date: Date.tomorrow)
 
     params = { id: order.id, start_date: Date.tomorrow.iso8601 }
     get preview_order_complexity_allocations_path, params: params
@@ -46,7 +47,7 @@ class OrderSchedulingTest < ActionDispatch::IntegrationTest
     expected = css_select('input[name=expected]').first['value']
     patch move_order_estimated_date_order_complexity_allocations_path, params: params.merge(expected: expected), xhr: true
     assert_response :success
-    assert_equal Date.tomorrow + 1, order.reload.estimated_date
+    assert_equal Date.tomorrow.next_weekday, order.reload.estimated_date
     assert_equal order.complexity, order.complexity_allocations.sum(:complexity)
 
     get order_complexity_allocations_path
@@ -67,18 +68,56 @@ class OrderSchedulingTest < ActionDispatch::IntegrationTest
     assert_not_includes calendar, "schedule-order-note"
     own_load = JSON.parse(calendar[/data-order-load=[^{]*(\{[^}]*\})/, 1])
     other_load = JSON.parse(calendar[/data-other-load=[^{]*(\{[^}]*\})/, 1])
-    assert_equal({ Date.tomorrow.iso8601 => 7000, (Date.tomorrow + 1).iso8601 => 2000 }, own_load)
-    assert_equal({ Date.tomorrow.iso8601 => 1000 }, other_load)
+    first_day = Date.current.next_weekday
+    assert_equal({ first_day.iso8601 => 7000, first_day.next_weekday.iso8601 => 2000 }, own_load)
+    assert_equal({ first_day.iso8601 => 1000 }, other_load)
 
-    get preview_order_complexity_allocations_path, params: { id: order.id, start_date: Date.tomorrow.iso8601 }
+    get preview_order_complexity_allocations_path, params: { id: order.id, start_date: first_day.iso8601 }
     assert_response :success
     assert_select '.schedule-bookings tfoot strong', text: '10/80'
     assert_select '.schedule-portions tr:first-child strong', text: '+70'
-    assert_equal Date.tomorrow + 1, order.reload.estimated_date
+    assert_equal first_day.next_weekday, order.reload.estimated_date
+  end
+
+  test "automatic scheduling skips the weekend but a manual Saturday start can finish on Sunday" do
+    travel_to Date.new(2026, 12, 24) # Thursday
+    order = Order.create!(@attributes.merge(production_area: @area, order_status: :contract_signed, manager: @manager))
+    friday = Date.tomorrow
+    saturday = friday + 1
+    sunday = friday + 2
+    monday = friday + 3
+
+    automatic = { id: order.id, automatic: 1 }
+    get preview_order_complexity_allocations_path, params: automatic
+    assert_response :success
+    assert_select ".schedule-portions tbody tr", count: 2
+    assert_select ".schedule-portions tbody tr:first-child td:first-child", text: friday.strftime("%d.%m.%Y")
+    assert_select ".schedule-result strong", text: monday.strftime("%d.%m.%Y")
+    assert_empty order.complexity_allocations
+    expected = css_select("input[name=expected]").first["value"]
+    patch move_order_estimated_date_order_complexity_allocations_path, params: automatic.merge(expected: expected), xhr: true
+    assert_response :success
+    assert_equal monday, order.reload.estimated_date
+    assert_equal({ friday => 80, monday => 10 }, order.complexity_allocations.pluck(:allocation_date, :complexity).to_h)
+
+    manual = { id: order.id, start_date: saturday.iso8601 }
+    get preview_order_complexity_allocations_path, params: manual
+    assert_response :success
+    assert_select ".schedule-choice strong", text: saturday.strftime("%d.%m.%Y")
+    assert_select ".schedule-result strong", text: sunday.strftime("%d.%m.%Y")
+    assert_select ".schedule-portions tbody tr", count: 2
+    assert_equal({ friday => 80, monday => 10 }, order.complexity_allocations.pluck(:allocation_date, :complexity).to_h)
+    assert_equal monday, order.reload.estimated_date
+    expected = css_select("input[name=expected]").first["value"]
+    patch move_order_estimated_date_order_complexity_allocations_path, params: manual.merge(expected: expected), xhr: true
+    assert_response :success
+    assert_equal sunday, order.reload.estimated_date
+    assert_equal({ saturday => 80, sunday => 10 }, order.complexity_allocations.pluck(:allocation_date, :complexity).to_h)
   end
 
   test "preview and confirmation distinguish the same day number across new year" do
-    december = Date.new(Date.current.year + 1, 12, 30)
+    travel_to Date.new(2026, 12, 21)
+    december = Date.new(2026, 12, 30)
     january = december.next_month
     attributes = @attributes.merge(production_area: @area, order_status: :contract_signed, manager: @manager)
     other = Order.create!(attributes.merge(complexity: 42))
@@ -105,6 +144,7 @@ class OrderSchedulingTest < ActionDispatch::IntegrationTest
   end
 
   test "complex orders require a manual preview and confirmation" do
+    travel_to Date.new(2026, 12, 24) # Thursday
     order = Order.create!(@attributes.merge(production_area: @area, order_status: :contract_signed, complexity_type: :complex, manager: @manager))
     get preview_order_complexity_allocations_path, params: { id: order.id, automatic: 1 }
     assert_response :unprocessable_entity
@@ -117,12 +157,12 @@ class OrderSchedulingTest < ActionDispatch::IntegrationTest
     assert_select ".schedule-choice", text: /Выбрано/
     assert_select ".schedule-bookings tbody", text: /Других заказов нет/
     assert_select ".schedule-portions tbody tr", count: 2
-    assert_select ".schedule-result", text: /#{Regexp.escape((Date.tomorrow + 1).strftime("%d.%m.%Y"))}/
+    assert_select ".schedule-result strong", text: Date.tomorrow.next_weekday.strftime("%d.%m.%Y")
     assert_empty order.complexity_allocations
     expected = css_select('input[name=expected]').first['value']
     patch move_order_estimated_date_order_complexity_allocations_path, params: params.merge(expected: expected), xhr: true
     assert_response :success
-    assert_equal Date.tomorrow + 1, order.reload.estimated_date
+    assert_equal Date.tomorrow.next_weekday, order.reload.estimated_date
     assert_equal 90, order.complexity_allocations.sum(:complexity)
   end
 end

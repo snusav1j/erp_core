@@ -6,7 +6,7 @@ class OrderComplexityAllocationTest < ActiveSupport::TestCase
   setup do
     @area = ProductionArea.create!(name: "Сборка")
     @client = Client.create!(name: "Клиент")
-    @day = Date.tomorrow
+    @day = Date.current.next_weekday
   end
 
   def build_order(amount, area: @area, type: :standart)
@@ -20,8 +20,26 @@ class OrderComplexityAllocationTest < ActiveSupport::TestCase
     assert build_order(80).calculate_estimated_date!
     order = build_order(54, area: other)
     assert order.calculate_estimated_date!
-    assert_equal @day + 1, order.estimated_date
+    assert_equal @day.next_weekday, order.estimated_date
     assert_equal ["53.1".to_d, "0.9".to_d], order.complexity_allocations.order(:allocation_date).pluck(:complexity)
+  end
+
+  test "automatic booking from Friday or the weekend starts on Monday and skips a full Monday" do
+    friday = Date.new(2026, 12, 25)
+    monday = friday + 3
+    order = build_order("32.45")
+
+    (friday..friday + 2).each do |day|
+      travel_to(day) do
+        assert_equal({ monday => order.complexity }, OrderComplexityAllocation.plan(order))
+      end
+    end
+
+    travel_to(friday) do
+      assert OrderComplexityAllocation.update_order_estimated_date!(order: build_order(80), new_date: monday)
+      assert order.calculate_estimated_date!
+      assert_equal monday + 1, order.reload.estimated_date
+    end
   end
 
   test "fractional capacity rounds down to hundredths and protects the peak" do
@@ -44,21 +62,63 @@ class OrderComplexityAllocationTest < ActiveSupport::TestCase
   end
 
   test "manual preview skips full days and does not change any reservations" do
+    travel_to Date.new(2026, 12, 23) # Wednesday
+    thursday = Date.tomorrow
+    friday = thursday + 1
+    monday = thursday + 4
     fixed = build_order(60)
     fixed.calculate_estimated_date!
     full = build_order(80)
-    assert OrderComplexityAllocation.update_order_estimated_date!(order: full, new_date: @day + 1)
+    assert OrderComplexityAllocation.update_order_estimated_date!(order: full, new_date: friday)
     order = build_order(70, type: :complex)
     assert_not order.calculate_estimated_date!
-    plan = OrderComplexityAllocation.plan(order, start_date: @day)
-    assert_equal({ @day => 20, @day + 2 => 50 }, plan)
+    plan = OrderComplexityAllocation.plan(order, start_date: thursday)
+    assert_equal({ thursday => 20, monday => 50 }, plan)
     assert_nil order.reload.estimated_date
-    assert OrderComplexityAllocation.update_order_estimated_date!(order: order, new_date: @day)
-    assert_equal @day + 2, order.estimated_date
-    assert_equal plan, OrderComplexityAllocation.plan(order, start_date: @day)
-    assert_not OrderComplexityAllocation.update_order_estimated_date!(order: order, new_date: @day + 1)
+    assert OrderComplexityAllocation.update_order_estimated_date!(order: order, new_date: thursday)
+    assert_equal monday, order.estimated_date
+    assert_equal plan, OrderComplexityAllocation.plan(order, start_date: thursday)
+    assert_not OrderComplexityAllocation.update_order_estimated_date!(order: order, new_date: friday)
     assert_equal plan, order.complexity_allocations.pluck(:allocation_date, :complexity).to_h
-    assert_equal @day, fixed.reload.estimated_date
+    assert_equal thursday, fixed.reload.estimated_date
+  end
+
+  test "a manual start uses available Friday capacity and carries only the remainder to Monday" do
+    travel_to Date.new(2026, 12, 24)
+    thursday = Date.current
+    friday = thursday + 1
+    monday = thursday + 4
+    assert OrderComplexityAllocation.update_order_estimated_date!(order: build_order(60), new_date: friday)
+
+    plan = OrderComplexityAllocation.plan(build_order("100.45"), start_date: thursday)
+    assert_equal({ thursday => 80, friday => 20, monday => "0.45".to_d }, plan)
+  end
+
+  test "a manual weekend start uses the rest of that weekend but skips subsequent weekends" do
+    travel_to Date.new(2026, 12, 25)
+    saturday = Date.tomorrow
+    sunday = saturday + 1
+    order = build_order("960.45", type: :complex)
+
+    [saturday, sunday].each do |start|
+      plan = OrderComplexityAllocation.plan(order, start_date: start)
+      assert_equal (start..sunday).to_a, plan.keys.select(&:on_weekend?)
+      assert_equal order.complexity, plan.values.sum
+      assert_equal "0.45".to_d, plan.values.last
+    end
+  end
+
+  test "a manual Saturday start respects Sunday capacity and continues on Monday" do
+    travel_to Date.new(2026, 12, 26)
+    saturday = Date.current
+    sunday = saturday + 1
+    monday = saturday + 2
+    order = build_order(100)
+
+    assert OrderComplexityAllocation.update_order_estimated_date!(order: build_order(75), new_date: sunday)
+    assert_equal({ saturday => 80, sunday => 5, monday => 15 }, OrderComplexityAllocation.plan(order, start_date: saturday))
+    assert OrderComplexityAllocation.update_order_estimated_date!(order: build_order(5), new_date: sunday)
+    assert_equal({ saturday => 80, monday => 20 }, OrderComplexityAllocation.plan(order, start_date: saturday))
   end
 
   test "stale preview cannot overwrite an existing booking" do

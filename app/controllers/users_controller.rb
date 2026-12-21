@@ -54,6 +54,8 @@ class UsersController < ApplicationController
   end
 
   def search_options
+    return render_manager_options if params[:context] == 'manager_filter'
+
     users = User.all
 
     if params[:q].present?
@@ -99,6 +101,16 @@ class UsersController < ApplicationController
   end
 
   private
+
+  def render_manager_options
+    users = User.order(:last_name, :first_name, :id)
+    params[:q].to_s.split.first(8).each do |word|
+      pattern = "%#{User.sanitize_sql_like(word)}%"
+      users = users.where("concat_ws(' ', last_name, first_name, middle_name, email) ILIKE ?", pattern)
+    end
+
+    render json: { collection: users.limit(25).map { |user| { key: user.id, value: user.fullname } } }
+  end
 
   def get_entity
     @entity = 'User'

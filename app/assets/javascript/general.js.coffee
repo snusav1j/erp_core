@@ -76,19 +76,23 @@ set_active_sidebar_item = (url, show_loader = false) ->
       active_sidebar_item.find('.sidebar-item-icon').hide()
 
 window.destroyFilterSelects = ->
-  $('.index-filters select.custom-select-native').each ->
+  $('.filtered-index select.custom-select-native').each ->
     $(this).data('customSelect')?.destroy()
 
-window.initCustomSelects = (pathname = window.location.pathname) ->
-  $('.index-filters select:not(.custom-select-native)').each ->
+window.initCustomSelects = ->
+  $('.filtered-index select:not(.custom-select-native)').each ->
     # Restore the server selection even when the browser kept an unsaved form value.
     this.value = this.querySelector('option[selected]')?.value || ''
-    $(this).customSelect(width: '100%', plainText: true)
-
-  # clients
-  if pathname == '/clients' || pathname.match(/^\/clients\//)
-    $('#filters_client_status_id').customSelect url: '/client_statuses/search_options', loadOnInit: true, search: true
-    $('#filters_manager_id').customSelect url: '/users/search_options', loadOnInit: false, search: true
+    options = { width: '100%', plainText: true }
+    if this.id == 'per_page'
+      options.autoPosition = true
+      options.width = 68
+      options.clearable = false
+    if this.dataset.searchUrl
+      options.url = this.dataset.searchUrl
+      options.search = true
+      options.loadOnOpen = true
+    $(this).customSelect(options)
 
 load_content = (url, push_history = true) ->
   set_active_sidebar_item(url, $('.sidebar-item-loader:visible').length > 0)
@@ -123,7 +127,7 @@ load_content = (url, push_history = true) ->
         history.pushState({ erp_core: true }, null, actual_url)
 
       set_active_sidebar_item(actual_url)
-      initCustomSelects(actual_path)
+      initCustomSelects()
       fix_table_scroll()
       fix_images_carousel_scroll()
       fix_text_area_height()
@@ -206,7 +210,7 @@ $(document).on 'ajaxComplete', ->
 
 $(document).ready ->
   set_active_sidebar_item(window.location.href)
-  initCustomSelects(window.location.pathname)
+  initCustomSelects()
   fix_table_scroll()
   fix_images_carousel_scroll()
   fix_text_area_height()

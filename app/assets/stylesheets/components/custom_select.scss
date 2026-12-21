@@ -207,6 +207,24 @@
   display: block;
 }
 
+.custom-select.is-open.opens-up {
+  .custom-select__control {
+    border-radius: 0 0 var(--df-border-radius) var(--df-border-radius) !important;
+  }
+
+  .custom-select__dropdown {
+    top: auto;
+    bottom: 100%;
+    border-top: 1px solid var(--border-color) !important;
+    border-bottom: 0;
+    border-radius: var(--df-border-radius) var(--df-border-radius) 0 0;
+  }
+}
+
+.custom-select__status:not(:empty) {
+  margin-top: 10px;
+}
+
 .custom-select__search {
   padding: 8px;
   background: var(--surface-color);

@@ -31,7 +31,6 @@ class OrderComplexityAllocationsController < ApplicationController
       order: @order, new_date: requested_date, expected: params.require(:expected)
     )
     if @success
-      load_schedule(params[:production_area_id]) if params[:source] == 'summary'
       setup_crud_breadcrumbs(@order) if params[:source] == 'show'
     else
       @error = @order.errors.full_messages.to_sentence
@@ -55,7 +54,8 @@ class OrderComplexityAllocationsController < ApplicationController
   end
 
   def load_filtered_index
-    load_schedule(params.fetch(:production_area_id, @filters['production_area_id']))
+    area_id = params[:production_area_id] if action_name == 'index' || params.key?(:per_page)
+    load_schedule(area_id || @filters['production_area_id'])
   end
 
   def load_schedule(area_id)
@@ -64,7 +64,9 @@ class OrderComplexityAllocationsController < ApplicationController
     @filters = @area ? { 'production_area_id' => @area.id.to_s } : {}
     @schedules = (@area ? [@area] : @areas).index_with { {} }
     allocations = @area ? @area.complexity_allocations : OrderComplexityAllocation.all
-    allocations.get_grouped.each do |date, entries|
+    dates = paginate_records(allocations.select(:allocation_date).distinct.order(:allocation_date))
+    bookings = sorted_records(allocations.where(allocation_date: dates.pluck(:allocation_date)))
+    bookings.get_grouped.sort.each do |date, entries|
       entries.group_by { |entry| entry.order.production_area }.each do |area, items|
         @schedules[area][date] = items
       end

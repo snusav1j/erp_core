@@ -2,15 +2,14 @@
   %table.table
     %thead
       %tr
-        %th.text-center
-          .text-muted= tm(Client, :id)
-        %th= tm(Client, :name)
-        %th= tm(ClientCard, :client_type)
-        %th= tm(ClientCard, :full_name)
-        %th= tm(ClientCard, :phone)
-        %th= tm(ClientCard, :address)
-        %th= tm(Client, :manager_id)
-        %th{ colspan: 2 }
+        = sortable_header :id, tm(Client, :id)
+        = sortable_header :name, tm(Client, :name)
+        = sortable_header :client_type, tm(ClientCard, :client_type)
+        = sortable_header :full_name, tm(ClientCard, :full_name)
+        = sortable_header :phone, tm(ClientCard, :phone)
+        = sortable_header :address, tm(ClientCard, :address)
+        = sortable_header :manager, tm(Client, :manager_id)
+        %th.nosort{ colspan: 2 }
 
     %tbody#clients-list
       - clients.each do |client|

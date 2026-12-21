@@ -7,7 +7,7 @@
             = ph_icon(:caret_left, 'text-default')
           .page-icon= ph_duotone_icon(:factory, 'text-primary')
           = tm(ProductionArea, :title)
-        %span.content-box-header-count.text-muted#filtered-count= @records.size
+        %span.content-box-header-count.text-muted#filtered-count= @total_count
       = render_breadcrumbs
 
     .btn-group

@@ -42,7 +42,7 @@ class CustomSelect
 
     if @ajax?.loadOnInit
       @loadAjax('')
-    else if @ajax and @hasSelectedValues()
+    else if @ajax and !@options.loadOnOpen and @hasSelectedValues()
       @loadSelectedAjax()
     else if @ajax and @hasQueryInputValue()
       @loadInitialQueryInput()
@@ -70,7 +70,12 @@ class CustomSelect
       @searchWrapper = $('<div class="custom-select__search"></div>')
       @searchInput = $('<input type="text" class="custom-select__search-input">')
 
+      @searchInput.attr('autocomplete', 'off')
       @searchWrapper.append(@searchInput)
+      if @options.loadOnOpen
+        @searchInput.attr('aria-label', @select[0].labels?[0]?.textContent)
+        @searchStatus = $('<div class="custom-select__status text-small text-muted" role="status"></div>')
+        @searchWrapper.append(@searchStatus)
       @dropdown.append(@searchWrapper)
 
     @wrapper.append(@control)
@@ -206,7 +211,9 @@ class CustomSelect
     @searchInput?.val('')
     @highlightedIndex = -1
 
-    if @ajax
+    if @options.loadOnOpen
+      @searchOptions()
+    else if @ajax
       if @queryInputs.length
         collection = @searchCollection
 
@@ -225,12 +232,22 @@ class CustomSelect
       @renderCollection(@collection)
       @setWidth(@collection)
 
+    if @options.autoPosition
+      bounds = @wrapper[0].getBoundingClientRect()
+      panel = @wrapper.closest('.content-box-body')[0]?.getBoundingClientRect()
+      above = bounds.top - (panel?.top || 0)
+      below = (panel?.bottom || window.innerHeight) - bounds.bottom
+      @wrapper.toggleClass('opens-up', below < @dropdown.outerHeight() and above > below)
+
     if @search
       @searchInput?.focus()
     else
       @control.focus()
 
   close: ->
+    if @options.loadOnOpen
+      clearTimeout(@searchTimer)
+      @abortAjaxRequest()
     @wrapper.removeClass('is-open')
     @control.attr('aria-expanded', 'false')
     @searchInput?.val('')
@@ -418,6 +435,16 @@ class CustomSelect
 
     query = $.trim(@searchInput?.val() || '')
 
+    if @options.loadOnOpen
+      @abortAjaxRequest()
+      @renderCollection([])
+      @searchStatus.text($('body').data('messages').loading)
+      if query
+        @searchTimer = setTimeout (=> @loadAjax(query)), @searchDelay
+      else
+        @loadAjax('')
+      return
+
     if @ajax
       if query.length == 0
         @abortAjaxRequest()
@@ -532,6 +559,7 @@ class CustomSelect
 
         collection = @normalizeCollection(collection || [])
 
+        @searchStatus?.text(if collection.length then '' else $('body').data('messages').search_empty)
         @lastLoadedQuery = query
 
         if query == ''
@@ -565,6 +593,7 @@ class CustomSelect
       error: (xhr, status) =>
         return if status == 'abort'
 
+        @searchStatus?.text($('body').data('messages').search_failed)
         @searchCollection = [] if query != ''
         @highlightedIndex = -1
 
@@ -787,6 +816,8 @@ class CustomSelect
 
   getVisibleCollection: ->
     return @collection unless @ajax
+    if @options.loadOnOpen
+      return if @searchInput.val().trim() then @searchCollection else @collection
 
     if @queryInputs.length
       return @searchCollection if @searchCollection.length
@@ -1136,7 +1167,10 @@ class CustomSelect
         @clearValue(item.key)
 
       selected.append(content)
-      selected.append(close)
+      if @options.clearable == false
+        selected.append('<span class="ph ph-caret-down text-muted" aria-hidden="true"></span>')
+      else
+        selected.append(close)
 
       @value.append(selected)
 

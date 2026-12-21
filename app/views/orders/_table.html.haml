@@ -2,25 +2,25 @@
   %table.table.table-hover
     %thead
       %tr
-        %th.text-center.text-muted= tm(Order, :id)
-        %th
-        %th= tm(Order, :order_number)
-        %th= tm(Order, :client)
-        %th= tm(Order, :order_type)
-        %th= tm(Order, :order_status)
-        %th= tm(Order, :order_amount)
-        %th= tm(Order, :payment_status)
-        %th= tm(Order, :calculation_file)
-        %th= tm(Order, :measurement_file)
-        %th= tm(Order, :production_area)
-        %th= tm(Order, :complexity)
-        %th= tm(Order, :estimated_date)
-        %th= tm(Order, :work_start_date)
-        %th= tm(Order, :final_date)
-        %th= tm(Order, :manager_id)
-        %th
-        %th
-        %th
+        = sortable_header :id, tm(Order, :id)
+        %th.nosort
+        = sortable_header :order_number, tm(Order, :order_number)
+        = sortable_header :client, tm(Order, :client)
+        = sortable_header :order_type, tm(Order, :order_type)
+        %th.nosort= tm(Order, :order_status)
+        = sortable_header :order_amount, tm(Order, :order_amount)
+        %th.nosort= tm(Order, :payment_status)
+        %th.nosort= tm(Order, :calculation_file)
+        %th.nosort= tm(Order, :measurement_file)
+        = sortable_header :production_area, tm(Order, :production_area)
+        = sortable_header :complexity, tm(Order, :complexity)
+        = sortable_header :estimated_date, tm(Order, :estimated_date)
+        = sortable_header :work_start_date, tm(Order, :work_start_date)
+        = sortable_header :final_date, tm(Order, :final_date)
+        = sortable_header :manager, tm(Order, :manager_id)
+        %th.nosort
+        %th.nosort
+        %th.nosort
     %tbody#orders-list
       - orders.each do |order|
         = render 'item', order: order

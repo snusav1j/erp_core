@@ -59,10 +59,10 @@ class Order < ApplicationRecord
 
   COMPLEXITY_STATUSES = [:contract_signed, :in_work, :in_production]
 
-  def self.matching_reference(pattern)
-    joins(:client).where(
-      "clients.name ILIKE :q OR orders.order_number::text ILIKE :q OR orders.id::text ILIKE :q", q: pattern
-    )
+  def self.matching_reference(query)
+    pattern = "%#{sanitize_sql_like(query)}%"
+    where("orders.order_number::text ILIKE :q OR orders.id::text ILIKE :q", q: pattern)
+      .or(where(client_id: Client.matching_query(query).select(:id)))
   end
 
   def get_order_number

@@ -7,7 +7,7 @@
             = ph_icon(:caret_left, 'text-default')
           .page-icon= ph_duotone_icon(:receipt, 'text-primary')
           = tm(FinancialOperation, :title)
-        %span.content-box-header-count.text-muted#filtered-count= @records.size
+        %span.content-box-header-count.text-muted#filtered-count= @total_count
       = render_breadcrumbs
 
   .content-box-body

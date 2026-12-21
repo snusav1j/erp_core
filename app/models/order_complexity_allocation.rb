@@ -18,13 +18,12 @@ class OrderComplexityAllocation < ApplicationRecord
 
   class SchedulingError < StandardError; end
 
-  # A manual date must have room for the first portion. Auto starts tomorrow.
   def self.plan(order, start_date: nil, load: nil)
     raise SchedulingError, I18n.t('model_errors.schedule.ineligible') unless order.can_set_estimated_date?
     raise SchedulingError, I18n.t('model_errors.schedule.missing_complexity') unless order.complexity&.positive?
     raise SchedulingError, I18n.t('model_errors.schedule.manual_only') if !start_date && order.complex?
 
-    date = start_date || Date.tomorrow
+    date = start_date || Date.current.next_weekday
     raise SchedulingError, I18n.t('model_errors.schedule.past') if date < Date.current
 
     capacity = order.production_area.daily_capacity
@@ -41,7 +40,8 @@ class OrderComplexityAllocation < ApplicationRecord
         portions[date] = amount
         remaining -= amount
       end
-      date += 1
+      # Only a manual start can be Saturday. Its Sunday is available too.
+      date = date.saturday? ? date.next_day : date.next_weekday
     end
     portions
   end

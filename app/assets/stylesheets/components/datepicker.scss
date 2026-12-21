@@ -45,11 +45,16 @@ body .flatpickr-calendar {
     }
 
     &.today {
-      border-color: var(--main-color);
+      border-color: transparent;
+      font-weight: 600;
     }
 
-    &:not(.flatpickr-disabled):hover,
-    &:focus-visible,
+    &:not(.flatpickr-disabled):hover {
+      background: var(--surface-color-hover);
+      border-color: var(--border-color);
+      color: var(--text-color);
+    }
+
     &.selected {
       background: var(--main-color-lighter);
       border-color: var(--main-color);
@@ -57,8 +62,7 @@ body .flatpickr-calendar {
     }
 
     &:focus-visible {
-      outline: 2px solid var(--main-color);
-      outline-offset: -2px;
+      border-color: currentColor;
     }
   }
 }

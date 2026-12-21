@@ -2,14 +2,14 @@
   %table.table
     %thead
       %tr
-        %th
-        %th= tm(FinancialOperation, :basis)
-        %th= tm(Order, :order_number)
-        %th= tm(Order, :client)
-        %th= tm(FinancialOperation, :amount)
-        %th= tm(FinancialOperation, :paid_amount)
-        %th= tm(FinancialOperation, :remaining_amount)
-        %th
+        %th.nosort
+        = sortable_header :basis, tm(FinancialOperation, :basis)
+        = sortable_header :order_number, tm(Order, :order_number)
+        = sortable_header :client, tm(Order, :client)
+        = sortable_header :amount, tm(FinancialOperation, :amount)
+        = sortable_header :paid_amount, tm(FinancialOperation, :paid_amount)
+        = sortable_header :remaining_amount, tm(FinancialOperation, :remaining_amount)
+        %th.nosort
 
     %tbody#financial-operations-list
       - financial_operations.each do |financial_operation|

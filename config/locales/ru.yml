@@ -7,16 +7,23 @@ ru:
       ignore: Если вы не запрашивали восстановление пароля, просто проигнорируйте это письмо.
 
   table_filters:
-    client_query: Клиент, ФИО или телефон
+    per_page: На странице
+    days_per_page: Дней на странице
+    range: "%{first}-%{last} из %{total}"
+    pagination: Страницы таблицы
+    previous: Предыдущая страница
+    next: Следующая страница
+    page: "Страница %{number}"
+    client_query: Название или данные клиента
     order_query: Заказ, договор или клиент
     area_name: Название цеха
     area_filter: Фильтр по цеху
     all_areas: Все цеха
     min_amount: Сумма от
     max_amount: Сумма до
-    search: Поиск...
+    search: Поиск
     apply: Применить
-    empty: Записей пока нет.
+    empty: Записей нет
     no_results: Ничего не найдено. Измените или сбросьте фильтры.
 
   schedule:
@@ -38,11 +45,13 @@ ru:
     result: Станет
     add_area: Добавьте цех для планирования
     capacity: "Доступно %{capacity} из %{maximum} в день - Резерв %{reserve}%"
-    empty: Нет запланированных заказов
+    empty: Нет заказов
 
   javascript:
-    loading: Загрузка...
+    loading: Загрузка
     filename_required: Введите имя файла
+    search_empty: Ничего не найдено
+    search_failed: Не удалось загрузить список
     filter_failed: Не удалось применить фильтры. Повторите попытку.
     refresh_failed: Не удалось обновить таблицу.
     preview_failed: Не удалось получить загрузку. Попробуйте еще раз.

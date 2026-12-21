@@ -2,7 +2,7 @@ class OrdersController < ApplicationController
 
   include FilteredIndex
 
-  FILTER_KEYS = %i[q order_status payment_status production_area_id manager_id].freeze
+  FILTER_KEYS = %i[q complexity_type order_status payment_status production_area_id manager_id].freeze
 
   def show
     @order = Order.find(params[:id])
@@ -155,7 +155,7 @@ class OrdersController < ApplicationController
 
   def filtered_records
     orders = Order.where(@filters.except('q'))
-    orders = orders.matching_reference(search_pattern) if @filters['q']
+    orders = orders.matching_reference(@filters['q']) if @filters['q']
     orders.includes(:production_area, :client, :manager).order(created_at: :desc)
   end
 

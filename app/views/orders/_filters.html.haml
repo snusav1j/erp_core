@@ -1,5 +1,6 @@
 = filter_input :q, t('table_filters.order_query'), placeholder: t('table_filters.search')
 = filter_select :production_area_id, tm(Order, :production_area), ProductionArea.order(:name).pluck(:name, :id)
+= filter_select :complexity_type, tm(Order, :complexity_type), Order.complexity_types.keys.map { |key| [tm(Order, "complexity_types.#{key}"), key] }
 = filter_select :order_status, tm(Order, :order_status), Order.order_statuses.keys.map { |key| [tm(Order, "order_statuses.#{key}"), key] }
 = payment_filter
 = manager_filter

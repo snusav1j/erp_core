@@ -37,6 +37,14 @@
           .align-center
             %span.text-muted= "#{tm(Order, :client_id)}:"
             %span= @order.client.name
+
+          .align-center
+            %span.text-muted= "#{tm(Client, :full_name)}:"
+            %span= @order.client.main_client_card.full_name
+
+          .align-center
+            %span.text-muted= "#{tm(Client, :address)}:"
+            %span= @order.client.main_client_card.address
           %br
 
           .align-center

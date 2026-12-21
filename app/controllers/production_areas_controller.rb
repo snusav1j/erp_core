@@ -41,6 +41,10 @@ class ProductionAreasController < ApplicationController
 
   private
 
+  def paginate_index?
+    false
+  end
+
   def filtered_records
     return ProductionArea.all unless @filters['q']
 

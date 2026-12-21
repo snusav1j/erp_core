@@ -2,7 +2,7 @@
   <% if params[:source] == 'show' %>
     $('.content-body').html("<%= j render template: '/orders/show', formats: [:html] %>");
   <% elsif params[:source] == 'summary' %>
-    $('#area-schedules').html("<%= j render partial: 'order_complexity_allocations/schedules', formats: [:html] %>");
+    window.refreshFilteredIndex();
   <% else %>
     $("tr.order-row[data-order-id='<%= @order.id %>']").replaceWith("<%= j render partial: '/orders/item', locals: { order: @order } %>");
   <% end %>
