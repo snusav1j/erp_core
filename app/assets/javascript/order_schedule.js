@@ -14,7 +14,7 @@ $(document).on('shown.modal', '#move-order-estimated-date-modal', function () {
     pending = true;
     calendar.attr('aria-busy', 'true');
     modal.find('#schedule-auto').prop('disabled', true);
-    error.text(messages.loading);
+    // error.text(messages.loading);
     $.get(url, params, null, 'html').done(function (html) {
       modal.addClass('is-preview');
       $(document).trigger('tooltip:hide');
