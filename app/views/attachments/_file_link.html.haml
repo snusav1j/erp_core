@@ -1,0 +1,6 @@
+- mime = attachment.file.content_type
+- preview = %w[image/jpeg image/png image/gif image/webp image/avif application/pdf].include?(mime)
+- data = preview ? { preview_url: rails_blob_path(attachment.file, disposition: 'inline'), mime: mime } : {}
+= link_to rails_blob_path(attachment.file, disposition: 'attachment'), class: 'flex align-center', data: data do
+  = attachment.full_file_name
+  = ph_bold_icon(preview ? :eye : :download, 'text-primary flex')

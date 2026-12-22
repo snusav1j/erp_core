@@ -7,15 +7,4 @@
       = link_to new_modal_attachments_path(source_type: source.class.name, source_id: source.id), class: 'flex text-primary', remote: true do
         = ph_bold_icon(:plus)
 
-  #attachments-table
-    - if attachments.present?
-      %table.table.mw-table
-        %thead
-          %tr
-            %th.text-center.text-muted{ style: 'max-width: 30px; width: 30px;' }= tm(Attachment, :id)
-            %th= tm(Attachment, :name)
-            %th{ style: 'max-width: 30px; width: 30px;' }
-            %th{ style: 'max-width: 30px; width: 30px;' }
-
-        %tbody
-          = render partial: '/attachments/item', collection: attachments, as: :attachment
+  #attachments-table= render 'attachments/rows', attachments: attachments

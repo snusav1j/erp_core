@@ -5,7 +5,7 @@ class UserSetting < ApplicationRecord
     user.with_lock do
       setting = user.user_setting || user.build_user_setting
       # A concurrent reset or form submission takes precedence over cleanup on page load.
-      next if previous && setting.table_filters[section] != previous
+      next if previous && setting.table_filters.fetch(section, {}) != previous
 
       setting.table_filters[section] = filters
       setting.save!

@@ -66,15 +66,15 @@ class TableFiltersTest < ActionDispatch::IntegrationTest
     assert_response :success
     get financial_operations_path
     assert_select "#financial-operations-list tr", count: 1
-    assert_select "#financial-operations-list td", text: "712"
+    assert_select "#financial-operations-list td[colspan='2']", text: /712\z/
   end
 
   test "workload remembers the selected area and falls back after removal" do
     patch filter_order_complexity_allocations_path, params: { filters: { production_area_id: @other.id } }, xhr: true
     assert_response :success
     get order_complexity_allocations_path
-    assert_select ".area-schedule", count: 1
-    assert_select ".area-schedule h3", text: "Покраска"
+    assert_select ".area-filter a[aria-current=true]", text: @other.name
+    assert_select ".area-schedule", count: 0
     @other.destroy!
     get order_complexity_allocations_path
     assert_select ".area-filter a[aria-current=true]", text: "Все цеха"
@@ -294,8 +294,10 @@ class TableFiltersTest < ActionDispatch::IntegrationTest
   test "all table header sorts work with joins and computed columns" do
     FinancialOperation.create!(source: @order, amount: 1250)
     @order.complexity_allocations.create!(allocation_date: Date.current, complexity: 5)
-    [clients_path, orders_path, financial_operations_path, production_areas_path,
-     order_complexity_allocations_path(production_area_id: @area.id)].each do |path|
+    get order_complexity_allocations_path(production_area_id: @area.id)
+    assert_select ".area-schedule tbody .dop-title", count: 1
+    assert_select ".area-schedule th.sortable", count: 0
+    [clients_path, orders_path, financial_operations_path, production_areas_path].each do |path|
       get path
       links = css_select("th.sortable a").map { |link| link["href"] }
       assert_not_empty links
@@ -319,6 +321,70 @@ class TableFiltersTest < ActionDispatch::IntegrationTest
     assert_select ".dop-title:first-child", text: /15\/160/
     get order_complexity_allocations_path(page: 2)
     assert_select ".dop-title", count: 1
+  end
+
+  test "saved page is clamped after deletion and reset on new filters or page size" do
+    extra = 4.times.map { |i| Client.create!(name: "Client #{i}", manager: @user) }
+    patch filter_clients_path, params: { per_page: 5 }, xhr: true
+    get clients_path(page: 2), xhr: true
+    get orders_path
+    get clients_path
+    assert_select "#clients-list tr", count: 1
+    extra.last.destroy!
+    get clients_path
+    assert_select "#clients-list tr", count: 5
+    assert_select ".pagination", count: 0
+    Client.create!(name: "Another", manager: @user)
+    get clients_path
+    assert_select "#clients-list tr", count: 5
+    get clients_path(page: 2)
+    patch filter_clients_path, params: { filters: { q: @client.name } }, xhr: true
+    get clients_path
+    assert_select "#clients-list td", text: @client.name
+    patch filter_clients_path(reset: 1), xhr: true
+    get clients_path
+    assert_select "#clients-list tr", count: 5
+    get clients_path(page: 2)
+    patch filter_clients_path, params: { per_page: 10 }, xhr: true
+    get clients_path
+    assert_select "#clients-list tr", count: 6
+  end
+
+  test "order details tolerate missing cards and reuse the contract action" do
+    get orders_path
+    assert_select "td:first-child a.remote-link[href=?]", order_path(@order)
+    get order_path(@order)
+    assert_response :success
+    assert_select ".order-details .order-overview"
+    type = ClientType.create!(name: "Test")
+    card = @client.client_cards.create!(first_name: "Test", client_type: type)
+    get order_path(@order)
+    assert_select "a[href=?]", download_order_contract_order_path(@order, client_card_id: card.id)
+    @client.client_cards.create!(first_name: "Second", client_type: type)
+    get order_path(@order)
+    assert_select "a[href=?][data-remote=true]", download_order_contract_modal_orders_path(id: @order.id)
+  end
+
+  test "page persists without previous settings and is separate from the query" do
+    29.times { |i| Client.create!(name: "Example #{i}", manager: @user) }
+    get clients_path(page: 2), xhr: true
+    get clients_path
+    assert_select "#clients-list tr", count: 1
+    assert_select ".index-filters[data-active=false]"
+    assert_equal 2, @user.reload.user_setting.table_filters.dig("clients", "page")
+  end
+
+  test "PDF links support inline preview and unsupported files keep direct downloads" do
+    [["a.pdf", "application/pdf", "%PDF-1.4"], ["a.zip", "application/zip", "PK"]].each do |filename, mime, body|
+      attachment = @order.attachments.build(name: filename, document_type: Attachment::TYPE_ALL)
+      attachment.file.attach(io: StringIO.new(body), filename: filename, content_type: mime, identify: false)
+      attachment.save!
+    end
+    get order_path(@order)
+    assert_response :success
+    assert_select ".order-files a[data-preview-url][data-mime='application/pdf']", count: 1
+    assert_select ".order-files a[href*='disposition=attachment']:not([data-preview-url])", count: 1
+    assert_select "#attachment-preview .modal-footer a"
   end
 
   private

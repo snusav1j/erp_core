@@ -52,10 +52,16 @@
     -#   .sidebar-group-body{ class: group_class }= render partial: '/layouts/sidebar_items/warehouse'
 
     .sidebar-group
-      - group_class = active_group_class([orders_path, production_areas_path, order_complexity_allocations_path])
+      - group_class = active_group_class([orders_path])
       .sidebar-group-header{ class: group_class }
         = ts(:sales)
       .sidebar-group-body{ class: group_class }= render partial: '/layouts/sidebar_items/sales'
+
+    .sidebar-group
+      - group_class = active_group_class([production_areas_path, order_complexity_allocations_path])
+      .sidebar-group-header{ class: group_class }
+        = ts(:production)
+      .sidebar-group-body{ class: group_class }= render partial: '/layouts/sidebar_items/production'
 
     .sidebar-group
       - group_class = active_group_class([financial_operations_path, financial_operation_payments_path])

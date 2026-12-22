@@ -23,3 +23,11 @@
 #order-products-modal-outer
 
 #move-order-estimated-date-modal-outer
+%dialog#attachment-preview{ aria: { labelledby: 'attachment-preview-title' } }
+  .modal-header
+    %h4.modal-title#attachment-preview-title
+    %button.close{ type: 'button', aria: { label: tgm(:close) } }= ph_icon(:x)
+  .modal-body{ data: { error: t('order_details.preview_error') } }
+  .modal-footer
+    %button.btn.btn-default{ type: 'button' }= tgm(:close)
+    %a.btn.btn-primary= tgm(:download)

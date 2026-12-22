@@ -1,117 +1,82 @@
-.content-box
-  .content-box-header{ data: { entity: @entity } }
-    .justify-space-between
-      %div
-        .align-center
-          .content-box-header-title.align-center
-            = link_to "#", class: "back-btn", data: { tooltip: tgm(:back), disable_with: disable_with_icon.html_safe } do
-              = ph_icon(:caret_left, 'text-default')
-            .page-icon= ph_duotone_icon(:invoice, 'text-primary')
-            = tm(Order, :title_single)
-
-            - if @order.order_number.present?
-              %span.text-muted= "##{@order.order_number}"
-
-            - if @order.partially_paid?
-              .flex.align-center
-                %span{ class: @order.paid_class }= tm(Order, "payment_statuses.#{@order.payment_status}")
-                %span.flex{ data: { tooltip: "#{@order.financial_operation.paid_amount}/#{@order.financial_operation.amount}" } }= ph_icon(:info, 'text-primary text-small')
-
-            - else
-              %span{ class: @order.paid_class }= tm(Order, "payment_statuses.#{@order.payment_status}")
-
-        = render_breadcrumbs
-      .flex-column.hide-on-mobile
-        .justify-end
-          .align-center
-            .text-muted= tgm(:created)
-            = small_datetime(@order.created_at)
-        .align-center.justify-end
-          .text-muted= "#{tm(Order, :manager)}:"
-          = user_image(user: @order.manager, class_name: 'sm-icon', title: true)
-
-  .order-content-box-body
-    .order-block
-      .order-info
-        %div
-          .align-center
-            %span.text-muted= "#{tm(Order, :client_id)}:"
-            %span= @order.client.name
-
-          .align-center
-            %span.text-muted= "#{tm(Client, :full_name)}:"
-            %span= @order.client.main_client_card.full_name
-
-          .align-center
-            %span.text-muted= "#{tm(Client, :address)}:"
-            %span= @order.client.main_client_card.address
-          %br
-
-          .align-center
-            %span.text-muted= "#{tm(Order, :order_type)}:"
-            %span= tm(Order, "order_types.#{@order.order_type}")
-
-          .align-center
-            %span.text-muted= "#{tm(Order, :order_status)}:"
-            %span= tm(Order, "order_statuses.#{@order.order_status}")
-
-          .align-center
-            %span.text-muted= "#{tm(Order, :order_amount)}:"
-            %span= @order.order_amount
-
-          %br
-          .align-center
-            %span.text-muted= tm(Order, :production_area)
-            %strong= @order.production_area.name
-          .align-center
-            %span.text-muted= tm(Order, :complexity)
-            %strong= format_complexity(@order.complexity) || '-'
-          - if @order.estimated_date?
-            .order-complexity
-              = render partial: '/order_complexity_allocations/table', locals: { grouped_allocations: @order.complexity_allocations.get_grouped, order: @order }
-          %br
-
-          .align-center
-            %span.text-muted= "#{tm(Order, :estimated_date)}:"
-            %span.align-center
-              - if @order.estimated_date.present?
-                = small_date(@order.estimated_date)
-              = render 'orders/schedule_link', order: @order, source: 'show'
-          .align-center
-            %span.text-muted= "#{tm(Order, :work_start_date)}:"
-            %span.align-center
-              - if @order.work_start_date
-                = small_date(@order.work_start_date)
-              - else
-                = ph_icon(:minus, 'text-center text-muted flex')
-          .align-center
-            %span.text-muted= "#{tm(Order, :final_date)}:"
-            %span.align-center
-              - if @order.final_date
-                = small_date(@order.final_date)
-              - else
-                = ph_icon(:minus, 'text-center text-muted flex')
-      
-      .flex-column
-        .order-files
-          = render partial: '/attachments/table', locals: { source: @order, attachments: @order.attachments, edit: true }
-
-
-        - if @order.financial_operation.present?
-          .order-payments
-            .align-center{ style: "margin-bottom: 5px;" }= tm(FinancialOperation, :title_single)
-            .table-responsive
-              %table.table
-                %thead
-                  %tr
-                    %th
-                    -# %th.text-center.text-muted= tm(FinancialOperation, :id)
-                    %th
-                    %th
-                    %th
-                    %th= tm(FinancialOperation, :amount)
-                    %th= tm(FinancialOperation, :paid_amount)
-                    %th= tm(FinancialOperation, :remaining_amount)
-                    %th
-
-                %tbody#financial-operations-list= render partial: '/financial_operations/item', locals: { financial_operation: @order.financial_operation, expanded: true }
+- card = @order.client.main_client_card
+- operation = @order.financial_operation
+.content-box.order-details
+  .content-box-header
+    %div
+      .content-box-header-title.align-center
+        = link_to '#', class: 'back-btn', aria: { label: tgm(:back) } do
+          = ph_icon(:caret_left)
+        .page-icon= ph_duotone_icon(:invoice, 'text-primary')
+        = t('schedule.order_number', number: @order.get_order_number)
+      = render_breadcrumbs
+    = render 'orders/contract_link', order: @order, button_class: 'btn btn-primary'
+  .content-box-body
+    .order-overview
+      %section
+        %h3= t('order_details.summary')
+        %dl
+          %dt= tm(Order, :order_status)
+          %dd= tm(Order, "order_statuses.#{@order.order_status}")
+          %dt= tm(Order, :order_type)
+          %dd= tm(Order, "order_types.#{@order.order_type}")
+          %dt= tm(Order, :manager)
+          %dd= @order.manager&.fullname || '-'
+          %dt= tgm(:created)
+          %dd= small_datetime(@order.created_at)
+      %section
+        %h3= tm(Order, :client)
+        %dl
+          %dt= tm(Client, :name)
+          %dd= @order.client.name
+          %dt= tm(ClientCard, :full_name)
+          %dd= card&.full_name.presence || '-'
+          %dt= tm(ClientCard, :phone)
+          %dd= card&.phone.presence || '-'
+          %dt= tm(ClientCard, :address)
+          %dd= card&.address.presence || '-'
+      %section
+        %h3= t('order_details.production')
+        %dl
+          %dt= tm(Order, :production_area)
+          %dd= @order.production_area.name
+          %dt= tm(Order, :complexity_type)
+          %dd= tm(Order, "complexity_types.#{@order.complexity_type}")
+          %dt= tm(Order, :complexity)
+          %dd= format_complexity(@order.complexity) || '-'
+        - if @order.estimated_date?
+          = render 'order_complexity_allocations/table', grouped_allocations: @order.complexity_allocations.get_grouped, order: @order
+      %section
+        %h3= t('order_details.dates')
+        %dl
+          %dt= tm(Order, :estimated_date)
+          %dd.align-center
+            = @order.estimated_date ? small_date(@order.estimated_date) : '-'
+            = render 'orders/schedule_link', order: @order, source: 'show'
+          - %i[work_start_date final_date].each do |field|
+            %dt= tm(Order, field)
+            %dd= @order[field] ? small_date(@order[field]) : '-'
+      %section.order-contract
+        %h3= t('order_details.contract')
+        %dl
+          %dt= tm(Order, :order_number)
+          %dd= @order.order_number || '-'
+          %dt= tm(Order, :order_amount)
+          %dd= @order.order_amount || '-'
+          %dt= tm(Order, :payment_status)
+          %dd
+            %span{ class: @order.paid_class }= tm(Order, "payment_statuses.#{@order.payment_status}")
+        - if operation
+          .table-responsive
+            %table.table
+              %thead
+                %tr
+                  %th
+                  %th{ colspan: 2 }= tm(FinancialOperation, :basis)
+                  %th= tm(Order, :client)
+                  - %i[amount paid_amount remaining_amount].each do |field|
+                    %th= tm(FinancialOperation, field)
+                  %th
+              %tbody#financial-operations-list= render 'financial_operations/item', financial_operation: operation, expanded: true
+      %section.order-files
+        = render 'attachments/table', source: @order, attachments: @order.attachments, edit: true
+#download-order-contract-modal-outer

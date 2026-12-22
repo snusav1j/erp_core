@@ -110,7 +110,13 @@
   }
 
   .pagination {
-    gap: 3px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--df-border-radius);
+    overflow: hidden;
+
+    > * + * {
+      border-left: 1px solid var(--border-color);
+    }
 
     > * {
       display: inline-flex;
@@ -118,8 +124,7 @@
       justify-content: center;
       min-width: 32px;
       height: 32px;
-      padding: 0 6px;
-      border-radius: var(--df-border-radius);
+      padding: 0 7px;
     }
 
     a:hover {

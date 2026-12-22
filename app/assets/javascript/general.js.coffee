@@ -1,3 +1,17 @@
+window.focusAtEnd = (field) ->
+  return unless field
+  field.focus(preventScroll: true)
+  if field.selectionStart != null
+    field.setSelectionRange(field.value.length, field.value.length)
+
+$(document).one 'focusin', 'input[autofocus], textarea[autofocus]', ->
+  window.focusAtEnd(this)
+
+$(document).on 'shown.modal', '.modal', ->
+  first = $(this).find('input:visible:enabled, textarea:visible:enabled, select:visible:enabled, .custom-select__control:visible').first()
+  if first.is('textarea, input[type=text], input[type=tel], input[type=search], input[type=password]') && !first.prop('readonly')
+    window.focusAtEnd(first[0])
+
 window.init_input_with_prefix = ->
   $('.input-with-prefix').each ->
     input = $(this)

@@ -1,0 +1,8 @@
+- if order.can_download_contract?
+  - cards = order.client.client_cards
+  - if cards.any?
+    - multiple = cards.size > 1
+    - path = multiple ? download_order_contract_modal_orders_path(id: order.id) : download_order_contract_order_path(order, client_card_id: cards.first.id)
+    = link_to path, class: button_class, remote: multiple do
+      = ph_bold_icon(:download)
+      = tgm(:order_contract_download)

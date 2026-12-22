@@ -1,5 +1,5 @@
 %tr.order-row{ data: { order_id: order.id } }
-  %td.text-center.text-muted= order.id
+  %td.text-center= link_to order.id, order_path(order), class: 'remote-link text-muted'
   %td
     - if order.complex?
       .color-badge-danger.color-badge{ data: { tooltip: tm(Order, "complexity_types.#{order.complexity_type}") } }=ph_icon(:warning_octagon)
@@ -69,7 +69,7 @@
 
       = link_to order_path(order), class: 'popup-btn text-default remote-link', data: { disable_with: "#{disable_with_icon} #{tc(:show)}".html_safe } do
         = ph_bold_icon(:eye, 'text-primary')
-        = tc(:show)
+        = t('controller.orders.show')
 
       = link_to edit_modal_orders_path(id: order.id), class: 'popup-btn text-default', remote: true do
         = ph_bold_icon(:pencil_simple)
@@ -80,15 +80,7 @@
         = tm(Attachment, :title)
         %span.text-small.text-muted.attachments-length{ data: { source_id: order.id } }= "(#{order.attachments.size})"
 
-      - if order.can_download_contract?
-        - if order.client.client_cards.length > 1
-          = link_to download_order_contract_modal_orders_path(id: order.id), class: 'popup-btn text-default', remote: true do
-            = ph_bold_icon(:download, 'text-success')
-            = tgm(:order_contract_download)
-        - elsif order.client.client_cards.present?
-          = link_to download_order_contract_order_path(id: order.id, client_card_id: order.client.client_cards.first.id), class: 'popup-btn text-default' do
-            = ph_bold_icon(:download, 'text-success')
-            = tgm(:order_contract_download)
+      = render 'orders/contract_link', order: order, button_class: 'popup-btn text-default'
 
       -# = link_to versions_modal_path(model: "Order", id: order.id), class: 'popup-btn text-default', remote: true do
       -#   = ph_bold_icon(:clock_counter_clockwise)

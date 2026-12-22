@@ -32,6 +32,7 @@
 //= require users
 //= require clients
 //= require attachments
+//= require attachment_preview
 //= require client_types
 //= require production_areas
 //= require order_schedule

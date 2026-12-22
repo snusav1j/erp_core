@@ -6,6 +6,11 @@
     url.searchParams.delete('production_area_id');
     history.replaceState(history.state, '', url);
   <% end %>
+  if (location.search && new URLSearchParams(location.search).has('page')) {
+    const current = new URL(location.href);
+    current.searchParams.delete('page');
+    history.replaceState(history.state, '', current);
+  }
   const focused = panel.find(':focus').attr('id');
   const scroll = panel.find('.table-responsive').map((_, table) => table.scrollLeft).get();
   const expanded = panel.find('.financial-operation-row.is-expanded').map((_, row) => row.dataset.financialOperationId).get();
@@ -20,6 +25,6 @@
   <% if @records %>
     $('#filtered-count').text(<%= @total_count %>);
   <% end %>
-  if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
+  if (focused) window.focusAtEnd(document.getElementById(focused));
   window.fix_table_scroll();
 })();

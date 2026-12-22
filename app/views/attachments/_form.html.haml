@@ -15,7 +15,7 @@
     - if @attachment.has_file?
       .row
         .col-md-12
-          = link_to @attachment.file.filename, rails_blob_path(@attachment.file, disposition: 'attachment'), target: '_blank'
+          = render 'attachments/file_link', attachment: @attachment
 
     .row
       .col-md-12

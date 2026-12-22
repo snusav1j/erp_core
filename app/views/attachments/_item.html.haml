@@ -2,9 +2,7 @@
   %td.text-center.text-muted= attachment.id
   %td
     - if attachment.has_file?
-      = link_to rails_blob_path(attachment.file, disposition: 'attachment'), class: 'flex align-center', target: '_blank' do
-        = attachment.full_file_name
-        = ph_bold_icon(:download, 'text-primary flex ')
+      = render 'attachments/file_link', attachment: attachment
 
   %td= comment_icon(attachment.comment)
 

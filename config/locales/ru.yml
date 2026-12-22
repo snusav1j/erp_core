@@ -6,6 +6,13 @@ ru:
       action: Восстановить пароль
       ignore: Если вы не запрашивали восстановление пароля, просто проигнорируйте это письмо.
 
+  order_details:
+    production: Производство
+    contract: Договор и оплата
+    dates: Сроки
+    summary: Сведения о заказе
+    empty_files: Нет прикрепленных файлов
+    preview_error: Не удалось открыть файл. Скачайте его для просмотра.
   table_filters:
     per_page: На странице
     days_per_page: Дней на странице
@@ -121,6 +128,7 @@ ru:
       system: Система
       crm: Клиенты
       sales: Продажи
+      production: Производство
       finance: Финансы
       warehouse: Склад
       products: Товары
@@ -197,7 +205,7 @@ ru:
     orders:
       edit: Редактировать заказ
       new: Новый заказ
-      show: Просмотр заказа
+      show: Открыть заказ
       update: Обновить заказ
       destroy: Удалить заказ
       create: Создать заказ
@@ -818,7 +826,7 @@ ru:
         first_name: Имя
         last_name: Фамилия
         middle_name: Отчество
-        address: Юр. дрес
+        address: Юр. адрес
         phone: Телефон
 
 

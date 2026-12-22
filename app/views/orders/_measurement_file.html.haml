@@ -9,9 +9,7 @@
 - elsif attachment.has_file?
   .flex.align-center
 
-    = link_to rails_blob_path(attachment.file, disposition: 'attachment'), class: 'flex align-center', target: '_blank' do
-      = attachment.full_file_name
-      = ph_bold_icon(:download, 'text-primary flex')
+    = render 'attachments/file_link', attachment: attachment
     
     - if !order.measurement_confirmed?
       = link_to attachment_path(attachment), class: 'text-danger flex', remote: true, method: :delete, data: { tooltip: tm(Order, :destroy_measurement), confirm: tgm(:are_you_sure) } do

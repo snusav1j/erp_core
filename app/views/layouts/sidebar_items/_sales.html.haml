@@ -4,17 +4,3 @@
       = ph_duotone_icon(:invoice, 'sidebar-item-icon')
       = disable_with_icon('sidebar-item-loader').html_safe
       .sidebar-title= tm(Order, :title)
-
-.sidebar-item{ class: active_item_class(order_complexity_allocations_path) }
-  = link_to order_complexity_allocations_path do
-    .flex-row.align-center
-      = ph_duotone_icon(:battery_high, 'sidebar-item-icon')
-      = disable_with_icon('sidebar-item-loader').html_safe
-      .sidebar-title= tm(OrderComplexityAllocation, :title)
-
-.sidebar-item{ class: active_item_class(production_areas_path) }
-  = link_to production_areas_path do
-    .flex-row.align-center
-      = ph_duotone_icon(:factory, 'sidebar-item-icon')
-      = disable_with_icon('sidebar-item-loader').html_safe
-      .sidebar-title= tm(ProductionArea, :title)

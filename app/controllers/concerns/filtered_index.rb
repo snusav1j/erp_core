@@ -5,6 +5,9 @@ module FilteredIndex
     no_store
     load_saved_filters
     load_filtered_index
+    if @saved_settings != table_settings && @filters == @stored_filters
+      UserSetting.save_filters!(current_user, controller_name, table_settings, previous: @saved_settings)
+    end
     respond_to do |format|
       format.html
       format.js { render 'shared/filter' }
@@ -20,7 +23,7 @@ module FilteredIndex
       @filters = params[:reset] == '1' ? {} : valid_filters(submitted)
     end
     load_filtered_index
-    UserSetting.save_filters!(current_user, controller_name, @filters) unless params.key?(:per_page)
+    UserSetting.save_filters!(current_user, controller_name, table_settings)
     respond_to do |format|
       format.js { render 'shared/filter' }
       format.html { redirect_to url_for(action: :index), status: :see_other }
@@ -40,11 +43,15 @@ module FilteredIndex
   end
 
   def load_saved_filters
-    saved = current_user.user_setting&.table_filters&.dig(controller_name) || {}
+    @saved_settings = current_user.user_setting&.table_filters&.dig(controller_name) || {}
+    saved = @saved_settings.except('page')
     @filters = valid_filters(saved)
-    if @filters != saved
-      UserSetting.save_filters!(current_user, controller_name, @filters, previous: saved)
-    end
+    @stored_filters = @filters
+    @saved_page = @saved_settings['page'] if @filters == saved
+  end
+
+  def table_settings
+    @page.to_i > 1 ? @filters.merge('page' => @page) : @filters
   end
 
   def load_filtered_index
@@ -65,7 +72,8 @@ module FilteredIndex
     @per_page = current_user.user_setting&.get_table_per_page(controller_name.classify) || ApplicationRecord::PER_PAGE
     @total_count = records.count
     @total_pages = [@total_count.fdiv(@per_page).ceil, 1].max
-    @page = params[:page].to_i.clamp(1, @total_pages)
+    requested = action_name == 'index' ? params.fetch(:page, @saved_page) : 1
+    @page = requested.to_s.to_i.clamp(1, @total_pages)
     records.page(@page).per(@per_page)
   end
 

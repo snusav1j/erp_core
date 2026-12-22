@@ -43,6 +43,7 @@ $ ->
 
   $(document).on 'keydown.modal', (e) ->
     return unless e.key is 'Escape'
+    return if document.querySelector('dialog[open]')
 
     return if $('.modal.show .popup.is-open').length
     return if $('.modal.show .custom-select.is-open').length
